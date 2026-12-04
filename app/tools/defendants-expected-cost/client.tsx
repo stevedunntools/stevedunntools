@@ -71,7 +71,7 @@ export default function DefendantsExpectedCostClient() {
             <PercentSlider
               value={damagesProbability}
               onChange={setDamagesProbability}
-              min={1}
+              min={0}
               max={100}
               label="Probability of plaintiff prevailing on damages"
               aria-label="Probability of plaintiff prevailing on damages"
@@ -97,7 +97,7 @@ export default function DefendantsExpectedCostClient() {
             <PercentSlider
               value={feeProbability}
               onChange={setFeeProbability}
-              min={1}
+              min={0}
               max={100}
               label="Probability of fee shifting — use the same percentage as above if fee shifting is presumed"
               aria-label="Probability of fee shifting"
