@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { OgLogoBars } from "@/lib/og-logo-bars";
 
 export const dynamic = "force-static";
 
@@ -18,13 +19,7 @@ export async function GET() {
         }}
       >
         {/* Logo bars */}
-        <div style={{ display: "flex", alignItems: "flex-end", gap: "8px", marginBottom: "32px" }}>
-          <div style={{ width: "20px", height: "40px", borderRadius: "4px", backgroundColor: "#4A90D9", opacity: 0.3 }} />
-          <div style={{ width: "20px", height: "55px", borderRadius: "4px", backgroundColor: "#4A90D9", opacity: 0.45 }} />
-          <div style={{ width: "20px", height: "70px", borderRadius: "4px", backgroundColor: "#4A90D9", opacity: 0.6 }} />
-          <div style={{ width: "20px", height: "85px", borderRadius: "4px", backgroundColor: "#4A90D9", opacity: 0.78 }} />
-          <div style={{ width: "20px", height: "100px", borderRadius: "4px", backgroundColor: "#4A90D9", opacity: 0.95 }} />
-        </div>
+        <OgLogoBars marginBottom={32} />
 
         {/* Title */}
         <div style={{ display: "flex", fontSize: "64px", fontWeight: 700, color: "white", marginBottom: "16px" }}>

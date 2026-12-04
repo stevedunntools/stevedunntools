@@ -13,6 +13,7 @@ import {
   GREEN,
   pointsToPath,
   generateYTicks,
+  generateRoundTicks,
   formatTickLabel,
 } from "@/lib/chart-utils";
 import {
@@ -56,6 +57,14 @@ export const RED_FILL = "rgba(220,38,38,0.15)";
 export const RED_STROKE = "rgba(220,38,38,0.4)";
 export const GREEN_FILL = "rgba(22,163,74,0.30)";
 export const AMBER = "#B45309";
+
+// White halo behind chart labels so they stay readable over lines and bands.
+const LABEL_HALO = {
+  stroke: "white",
+  strokeWidth: 4,
+  strokeLinejoin: "round",
+  paintOrder: "stroke",
+} as const;
 
 // ---------------------------------------------------------------------------
 // Chart component
@@ -170,15 +179,27 @@ export function NegotiationChart({
 
   const yTicks = useMemo(() => generateYTicks(yMin, yMax), [yMin, yMax]);
 
-  const xTicks = useMemo(() => {
-    if (rounds === 0) return [];
-    const maxTicks = 12;
-    const stride = Math.max(1, Math.ceil(rounds / maxTicks));
-    const ticks: number[] = [];
-    for (let r = 1; r <= rounds; r += stride) ticks.push(r);
-    if (ticks[ticks.length - 1] !== rounds) ticks.push(rounds);
-    return ticks;
-  }, [rounds]);
+  // A name at the end of each party's line. The party whose latest offer sits
+  // higher on the chart is labeled above its dot and the other below, so the
+  // two labels move apart rather than collide as the lines converge.
+  const endLabels = useMemo(() => {
+    const pEnd = pMidpoints[pMidpoints.length - 1];
+    const dEnd = dMidpoints[dMidpoints.length - 1];
+    const pOnTop = !pEnd || !dEnd || pEnd.y <= dEnd.y;
+    const label = (pt: { x: number; y: number }, text: string, color: string, above: boolean) => ({
+      text,
+      color,
+      x: pt.x > CHART_W - 90 ? pt.x - 9 : pt.x + 9,
+      y: above ? pt.y - 9 : pt.y + 17,
+      anchor: pt.x > CHART_W - 90 ? ("end" as const) : ("start" as const),
+    });
+    return [
+      ...(pEnd ? [label(pEnd, "Plaintiff", BLUE, pOnTop)] : []),
+      ...(dEnd ? [label(dEnd, "Defendant", RED, !pOnTop)] : []),
+    ];
+  }, [pMidpoints, dMidpoints]);
+
+  const xTicks = useMemo(() => generateRoundTicks(rounds), [rounds]);
 
   const TOOLTIP_W = 200;
   const TOOLTIP_H = 76;
@@ -395,6 +416,22 @@ export function NegotiationChart({
         </>
       )}
 
+      {/* End-of-line labels, so the two lines read without the legend */}
+      {endLabels.map((l) => (
+        <text
+          key={`end-${l.text}`}
+          x={l.x}
+          y={l.y}
+          textAnchor={l.anchor}
+          fontSize="11"
+          fontWeight="600"
+          fill={l.color}
+          {...LABEL_HALO}
+        >
+          {l.text}
+        </text>
+      ))}
+
       {/* Settlement line */}
       {settlement !== null && offers.length > 0 && (
         <g>
@@ -541,8 +578,7 @@ export function NegotiationChart({
                   fontSize: 12,
                   lineHeight: 1.35,
                   color: "#111827",
-                  fontFamily:
-                    "ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif",
+                  fontFamily: "var(--font-inter), ui-sans-serif, system-ui, sans-serif",
                 }}
               >
                 {hover.kind === "offer" && (

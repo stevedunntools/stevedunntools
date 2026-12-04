@@ -33,7 +33,7 @@ export default function OfferHistory({ offers, onRemove }: OfferHistoryProps) {
                     <td className="py-2 pr-3">
                       <span
                         className={`inline-block px-2 py-0.5 text-xs font-medium rounded-full text-white ${
-                          m.party === "plaintiff" ? "bg-[#4A90D9]" : "bg-[#DC2626]"
+                          m.party === "plaintiff" ? "bg-brand-accent" : "bg-brand-error"
                         }`}
                       >
                         {m.party === "plaintiff" ? "P" : "D"}

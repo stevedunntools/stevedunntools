@@ -7,7 +7,7 @@ import { useMemo } from "react";
 import { useSessionState, clearSessionKeys, dateSerializer, useHydrated } from "@/lib/use-session-state";
 import { Card, CardContent } from "@/components/ui/card";
 import DateInput from "@/components/date-input";
-import { addMonthsClamped } from "@/lib/date-utils";
+import { addMonthsClamped, formatLongDate } from "@/lib/date-utils";
 import MobileResultBar from "@/components/mobile-result-bar";
 
 export default function DaysBetweenDatesClient() {
@@ -132,8 +132,8 @@ export default function DaysBetweenDatesClient() {
       </div>
 
       <PrintInputs items={[
-        { label: "Start date", value: startDate?.toLocaleDateString() },
-        { label: "End date", value: endDate?.toLocaleDateString() },
+        { label: "Start date", value: startDate ? formatLongDate(startDate) : "" },
+        { label: "End date", value: endDate ? formatLongDate(endDate) : "" },
         { label: "Include end day", value: includeEndDay ? "yes" : "no" },
       ]} />
       {/* Results */}

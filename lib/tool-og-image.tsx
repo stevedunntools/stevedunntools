@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
+import { OgLogoBars } from "@/lib/og-logo-bars";
 
 /**
  * Shared renderer for per-tool Open Graph images. Each app/tools/<slug>/
- * opengraph-image.tsx delegates here so all 14 cards share the branding of
+ * opengraph-image.tsx delegates here so every card shares the branding of
  * app/og-image.png/route.tsx (navy #2D3047, accent #4A90D9, logo bars,
  * "Steve Dunn TOOLS" wordmark).
  */
@@ -38,13 +39,7 @@ export function renderToolOgImage(title: string, tagline: string): ImageResponse
         }}
       >
         {/* Logo bars */}
-        <div style={{ display: "flex", alignItems: "flex-end", gap: "8px", marginBottom: "40px" }}>
-          <div style={{ width: "20px", height: "40px", borderRadius: "4px", backgroundColor: ACCENT, opacity: 0.3 }} />
-          <div style={{ width: "20px", height: "55px", borderRadius: "4px", backgroundColor: ACCENT, opacity: 0.45 }} />
-          <div style={{ width: "20px", height: "70px", borderRadius: "4px", backgroundColor: ACCENT, opacity: 0.6 }} />
-          <div style={{ width: "20px", height: "85px", borderRadius: "4px", backgroundColor: ACCENT, opacity: 0.78 }} />
-          <div style={{ width: "20px", height: "100px", borderRadius: "4px", backgroundColor: ACCENT, opacity: 0.95 }} />
-        </div>
+        <OgLogoBars marginBottom={40} />
 
         {/* Tool name */}
         <div

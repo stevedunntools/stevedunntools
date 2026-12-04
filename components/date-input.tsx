@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useMemo, useId } from "react";
-import { MONTHS, daysInMonth } from "@/lib/date-utils";
+import { MONTHS, daysInMonth, parseTextDate } from "@/lib/date-utils";
+import { useHydrated } from "@/lib/use-session-state";
 
 interface DateInputProps {
   value: Date | null;
@@ -17,32 +18,14 @@ const selectClass =
 const textClass =
   "w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm border border-brand-border rounded-md bg-white text-brand-primary placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent";
 
-const currentYear = new Date().getFullYear();
-const YEARS = Array.from({ length: 51 }, (_, i) => currentYear - 25 + i); // 25 years back, 25 forward
+/** 25 years back, 25 forward from the year the page is being used in. */
+function yearRange(): number[] {
+  const currentYear = new Date().getFullYear();
+  return Array.from({ length: 51 }, (_, i) => currentYear - 25 + i);
+}
 
 function formatDate(d: Date): string {
   return `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
-}
-
-function parseTextDate(s: string): Date | null {
-  const trimmed = s.trim();
-  if (!trimmed) return null;
-
-  // Try M/D/YYYY or M-D-YYYY
-  const match = trimmed.match(/^(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{2,4})$/);
-  if (match) {
-    const m = parseInt(match[1]) - 1;
-    const d = parseInt(match[2]);
-    let y = parseInt(match[3]);
-    if (y < 100) y += 2000;
-    // Reject days the month doesn't have (2/30, 4/31, 2/29 in a non-leap
-    // year) instead of silently clamping — a deadline computed from a date
-    // the user never entered is worse than an error message.
-    if (m >= 0 && m <= 11 && d >= 1 && y >= 1900 && d <= daysInMonth(y, m)) {
-      return new Date(y, m, d);
-    }
-  }
-  return null;
 }
 
 export default function DateInput({
@@ -113,20 +96,25 @@ export default function DateInput({
       setYear(-1);
       onChange(null);
     } else {
-      setError("Enter a date as MM/DD/YYYY");
+      setError("Enter a date like 1/15/2026, 2026-01-15, or Jan 15, 2026");
     }
   }
 
   const maxDays = month >= 0 && year > 0 ? daysInMonth(year, month) : 31;
 
-  // Include the selected year even when it falls outside the standard range
-  // (the text input accepts any year back to 1900).
+  // The year list is built on the client after mount, not at module load:
+  // pages are prerendered at build time, so a list computed then would be a
+  // year stale every January and would not match what the browser renders.
+  // The selected year is always included, even when it falls outside the
+  // standard range (the text input accepts any year back to 1900).
+  const hydrated = useHydrated();
   const yearOptions = useMemo(() => {
-    if (year > 0 && !YEARS.includes(year)) {
-      return [...YEARS, year].sort((a, b) => a - b);
+    const years = hydrated ? yearRange() : [];
+    if (year > 0 && !years.includes(year)) {
+      return [...years, year].sort((a, b) => a - b);
     }
-    return YEARS;
-  }, [year]);
+    return years;
+  }, [hydrated, year]);
 
   return (
     <div>

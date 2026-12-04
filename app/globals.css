@@ -15,6 +15,11 @@
   /* Darker accent for body-size text — #4A90D9 is only 3.3:1 on white,
      which fails WCAG AA below large-text sizes */
   --color-brand-accent-text: #2F6DB3;
+  /* Call-to-action buttons ("Book a mediation", "Check availability").
+     White text is 4.4:1 on the resting color and 5.3:1 on hover. Change
+     booking-button colors here, nowhere else. */
+  --color-brand-cta: #3A7BC2;
+  --color-brand-cta-hover: #2F6DB3;
   --color-brand-bg: #F7F8FA;
   --color-brand-card: #EDF1F7;
   --color-brand-muted: #6B7280;
@@ -88,6 +93,9 @@
 }
 
 :root {
+  /* The site has one (light) theme. Declaring it keeps native form controls,
+     scrollbars and the date/select popups light for dark-mode visitors. */
+  color-scheme: light;
   --background: #F7F8FA;
   --foreground: #2D3047;
   --card: #EDF1F7;
@@ -173,17 +181,6 @@
 
   /* Hide labels for form inputs (but preserve table labels) */
   [data-slot="card"] label {
-    display: none !important;
-  }
-
-  /* Hide tool page title and description */
-  [data-print-hide],
-  .print\:hidden {
-    display: none !important;
-  }
-
-  /* Hide trash icons */
-  [aria-label*="Remove"] {
     display: none !important;
   }
 

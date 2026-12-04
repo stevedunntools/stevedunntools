@@ -43,7 +43,7 @@ export default function EmploymentContingencyClient() {
       {/* Inputs */}
       <div className="lg:col-span-3 space-y-6 print:hidden">
         <ToolCard title="Settlement" contentClassName="space-y-4">
-            <div className="max-w-[calc(50%-0.5rem)]">
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
               <label
                 htmlFor="emp-contingency-settlement"
                 className="block text-sm font-medium text-brand-primary mb-1.5"
@@ -69,7 +69,7 @@ export default function EmploymentContingencyClient() {
               </span>
             </label>
             {hasNotCovered && (
-              <div className="max-w-[calc(50%-0.5rem)]">
+              <div className="sm:max-w-[calc(50%-0.5rem)]">
                 <label
                   htmlFor="emp-contingency-not-covered"
                   className="block text-sm font-medium text-brand-primary mb-1.5"
@@ -98,7 +98,7 @@ export default function EmploymentContingencyClient() {
           </ToolCard>
 
         <ToolCard title="Costs">
-            <div className="max-w-[calc(50%-0.5rem)]">
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
               <label
                 htmlFor="emp-contingency-costs"
                 className="block text-sm font-medium text-brand-primary mb-1.5"

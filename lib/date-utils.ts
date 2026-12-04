@@ -13,6 +13,9 @@ function observedDate(d: Date): Date {
   return d;
 }
 
+/** Juneteenth National Independence Day was signed into law on June 17, 2021. */
+const JUNETEENTH_FIRST_YEAR = 2021;
+
 /** Get all U.S. federal holidays for a given year */
 export function getFederalHolidays(year: number): Date[] {
   const holidays: Date[] = [];
@@ -29,8 +32,8 @@ export function getFederalHolidays(year: number): Date[] {
   // Memorial Day — Last Monday of May
   holidays.push(lastWeekday(year, 4, 1));
 
-  // Juneteenth — June 19
-  holidays.push(observedDate(new Date(year, 5, 19)));
+  // Juneteenth — June 19, a federal holiday since 2021
+  if (year >= JUNETEENTH_FIRST_YEAR) holidays.push(observedDate(new Date(year, 5, 19)));
 
   // Independence Day — July 4
   holidays.push(observedDate(new Date(year, 6, 4)));
@@ -180,4 +183,64 @@ export function addMonthsClamped(start: Date, years: number, months: number): Da
   const targetMonth = ((monthIndex % 12) + 12) % 12;
   const day = Math.min(start.getDate(), daysInMonth(targetYear, targetMonth));
   return new Date(targetYear, targetMonth, day);
+}
+
+/** "January 15, 2026" — the one written date format used on screen and in print. */
+export function formatLongDate(d: Date): string {
+  return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+}
+
+/**
+ * Two-digit years pivot at 50: "1/1/26" is 2026, "1/1/99" is 1999. Dates in
+ * this field are filing dates, incidents and deadlines, so a year more than
+ * a few decades ahead is never what was meant.
+ */
+function expandYear(y: number, digits: number): number {
+  if (digits > 2) return y;
+  return y < 50 ? 2000 + y : 1900 + y;
+}
+
+/** A real calendar date from 1900 on, or null (2/30, 4/31, 2/29 in a common year). */
+function validDate(y: number, m: number, d: number): Date | null {
+  if (m < 0 || m > 11 || d < 1 || y < 1900 || y > 9999) return null;
+  // Reject days the month doesn't have instead of silently clamping — a
+  // deadline computed from a date the user never entered is worse than an
+  // error message.
+  if (d > daysInMonth(y, m)) return null;
+  return new Date(y, m, d);
+}
+
+function monthFromName(name: string): number {
+  const n = name.toLowerCase().replace(/\.$/, "");
+  if (n.length < 3) return -1;
+  // "sept" is the one common abbreviation that is not a three-letter prefix.
+  return MONTHS.findIndex((m) => m.toLowerCase().startsWith(n) || (n === "sept" && m === "September"));
+}
+
+/**
+ * Parse a typed date. Accepts M/D/YYYY (also with dashes or dots, and a
+ * two-digit year), ISO YYYY-MM-DD, and written dates such as "Jan 15, 2026",
+ * "January 15 2026" or "15 Jan 2026". Returns null for anything else.
+ */
+export function parseTextDate(s: string): Date | null {
+  const trimmed = s.trim();
+  if (!trimmed) return null;
+
+  const iso = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (iso) return validDate(parseInt(iso[1]), parseInt(iso[2]) - 1, parseInt(iso[3]));
+
+  const numeric = trimmed.match(/^(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{2}|\d{4})$/);
+  if (numeric) {
+    return validDate(expandYear(parseInt(numeric[3]), numeric[3].length), parseInt(numeric[1]) - 1, parseInt(numeric[2]));
+  }
+
+  // "Jan 15, 2026" / "January 15 2026" / "Jan. 15th, 2026"
+  const monthFirst = trimmed.match(/^([A-Za-z]+\.?)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})$/);
+  if (monthFirst) return validDate(parseInt(monthFirst[3]), monthFromName(monthFirst[1]), parseInt(monthFirst[2]));
+
+  // "15 Jan 2026" / "15 January, 2026"
+  const dayFirst = trimmed.match(/^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+\.?),?\s+(\d{4})$/);
+  if (dayFirst) return validDate(parseInt(dayFirst[3]), monthFromName(dayFirst[2]), parseInt(dayFirst[1]));
+
+  return null;
 }

@@ -7,7 +7,7 @@ import { useMemo } from "react";
 import { useSessionState, clearSessionKeys, dateSerializer, useHydrated } from "@/lib/use-session-state";
 import { Card, CardContent } from "@/components/ui/card";
 import DateInput from "@/components/date-input";
-import { addBusinessDays, addMonthsClamped, countBusinessDays, MONTHS } from "@/lib/date-utils";
+import { addBusinessDays, addMonthsClamped, countBusinessDays, formatLongDate } from "@/lib/date-utils";
 import { textFieldClass as inputClass, selectFieldClass as selectClass } from "@/lib/field-styles";
 import MobileResultBar from "@/components/mobile-result-bar";
 
@@ -103,9 +103,7 @@ export default function AddSubtractDateClient() {
   // flash stale headline numbers on first paint.
   const displayResult = hydrated ? result : null;
 
-  function formatDate(d: Date): string {
-    return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
-  }
+  const formatDate = formatLongDate;
 
   function dayOfWeek(d: Date): string {
     return d.toLocaleDateString("en-US", { weekday: "long" });
@@ -245,7 +243,7 @@ export default function AddSubtractDateClient() {
       </div>
 
       <PrintInputs items={[
-        { label: "Start date", value: startDate?.toLocaleDateString() },
+        { label: "Start date", value: startDate ? formatLongDate(startDate) : "" },
         { label: "Direction", value: direction },
         { label: "Years", value: years },
         { label: "Months", value: months },

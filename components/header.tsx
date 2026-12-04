@@ -13,28 +13,13 @@ import {
 
 import { navGroups } from "@/lib/navigation";
 import BookingLink from "@/components/booking-link";
+import LogoMark from "@/components/logo-mark";
+import { categorySlug } from "@/lib/tools";
 
 function Logo({ onClick }: { onClick?: () => void }) {
   return (
     <Link href="/" onClick={onClick} className="flex items-center gap-2.5 group">
-      <svg
-        width="32"
-        height="28"
-        viewBox="0 0 32 28"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0"
-        aria-hidden="true"
-      >
-        <rect x="1"  y="18" width="4" height="9"  rx="1" fill="#4A90D9" opacity="0.3" />
-        <rect x="7"  y="16" width="4" height="11" rx="1" fill="#4A90D9" opacity="0.45" />
-        <rect x="13" y="14" width="4" height="13" rx="1" fill="#4A90D9" opacity="0.6" />
-        <rect x="19" y="12" width="4" height="15" rx="1" fill="#4A90D9" opacity="0.78" />
-        <rect x="25" y="10" width="4" height="17" rx="1" fill="#4A90D9" opacity="0.95" />
-        <path d="M1 12 L9 9.5 L15 7.5" stroke="#4A90D9" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M15 7.5 L21 5.5 L29 3" stroke="#DC2626" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="15" cy="7.5" r="2.25" fill="#16A34A" />
-      </svg>
+      <LogoMark className="shrink-0" />
       <span className="text-lg font-semibold tracking-tight text-white">
         Steve Dunn <span className="text-brand-accent font-bold">TOOLS</span>
       </span>
@@ -49,7 +34,7 @@ function DesktopNav() {
   const baseId = useId();
 
   function menuId(label: string) {
-    return `${baseId}-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-menu`;
+    return `${baseId}-${categorySlug(label)}-menu`;
   }
 
   function menuItems(label: string): HTMLAnchorElement[] {
@@ -87,9 +72,15 @@ function DesktopNav() {
         return (
           <div
             key={group.label}
-            className="relative group"
+            className="relative"
             onMouseEnter={() => setOpenMenu(group.label)}
             onMouseLeave={() => setOpenMenu(null)}
+            onBlur={(e) => {
+              // Close once keyboard focus has left the trigger and its menu.
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setOpenMenu((current) => (current === group.label ? null : current));
+              }
+            }}
           >
             <button
               ref={(el) => {
@@ -121,9 +112,7 @@ function DesktopNav() {
             </button>
             <div
               className={`absolute left-0 top-full pt-1 transition-all z-50 ${
-                isOpen
-                  ? "opacity-100 visible"
-                  : "opacity-0 invisible group-focus-within:opacity-100 group-focus-within:visible"
+                isOpen ? "opacity-100 visible" : "opacity-0 invisible"
               }`}
             >
               <div
@@ -166,7 +155,7 @@ function DesktopNav() {
       })}
       <BookingLink
         placement="header"
-        className="ml-3 inline-flex items-center rounded-md bg-brand-accent-hover px-3.5 py-2 text-sm font-semibold text-white hover:bg-brand-accent-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+        className="ml-3 inline-flex items-center rounded-md bg-brand-cta px-3.5 py-2 text-sm font-semibold text-white hover:bg-brand-cta-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
       >
         Book a mediation
       </BookingLink>
@@ -205,7 +194,7 @@ function MobileNav() {
           <BookingLink
             placement="menu"
             onClick={() => setOpen(false)}
-            className="flex items-center justify-center rounded-md bg-brand-accent-hover px-3 py-2.5 mb-3 text-sm font-semibold text-white hover:bg-brand-accent-text transition-colors"
+            className="flex items-center justify-center rounded-md bg-brand-cta px-3 py-2.5 mb-3 text-sm font-semibold text-white hover:bg-brand-cta-hover transition-colors"
           >
             Book a mediation
           </BookingLink>

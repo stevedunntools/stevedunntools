@@ -1,16 +1,11 @@
 import Link from "next/link";
-import { navGroups, toolDescriptions } from "@/lib/navigation";
-import { CATEGORIES, TOOLS, toolHref } from "@/lib/tools";
+import { CATEGORIES, TOOLS, categorySlug, toolHref, type ToolCategory } from "@/lib/tools";
 import {
   Card,
   CardHeader,
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
-
-const toolIcons = Object.fromEntries(TOOLS.map((t) => [toolHref(t.slug), t.icon]));
-
-const categoryDescriptions = Object.fromEntries(CATEGORIES.map((c) => [c.label, c.description]));
 
 interface CategoryStyle {
   card: string;
@@ -20,7 +15,7 @@ interface CategoryStyle {
   titleHover: string;
 }
 
-const categoryStyles: Record<string, CategoryStyle> = {
+const categoryStyles: Record<ToolCategory, CategoryStyle> = {
   "Negotiation Tools": {
     card: "bg-category-negotiation-50/50 border-category-negotiation-200/70",
     hover: "hover:border-category-negotiation-400",
@@ -52,8 +47,6 @@ const categoryStyles: Record<string, CategoryStyle> = {
   },
 };
 
-const toolCategories = navGroups.filter((g) => g.label !== "About");
-
 /**
  * All tools grouped by category, rendered as cards. Shared by the homepage
  * and the /tools hub so the two never drift apart.
@@ -61,51 +54,38 @@ const toolCategories = navGroups.filter((g) => g.label !== "About");
 export default function ToolCardGrid() {
   return (
     <>
-      {toolCategories.map((group) => {
-        const styles = categoryStyles[group.label];
+      {CATEGORIES.map((category) => {
+        const styles = categoryStyles[category.label];
+        const tools = TOOLS.filter((t) => t.category === category.label);
         return (
-          <div key={group.label} id={group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")} className="mb-12 last:mb-0 scroll-mt-24">
+          <div key={category.label} id={categorySlug(category.label)} className="mb-12 last:mb-0 scroll-mt-24">
             <div className="mb-5">
               <h2 className="text-lg font-semibold tracking-tight text-brand-primary">
-                {group.label}
+                {category.label}
               </h2>
-              {categoryDescriptions[group.label] && (
-                <p className="mt-1 text-sm text-brand-muted">
-                  {categoryDescriptions[group.label]}
-                </p>
-              )}
+              <p className="mt-1 text-sm text-brand-muted">{category.description}</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {group.links.map((tool) => {
-                const Icon = toolIcons[tool.href];
+              {tools.map((tool) => {
+                const Icon = tool.icon;
                 return (
                   <Link
-                    key={tool.href}
-                    href={tool.href}
+                    key={tool.slug}
+                    href={toolHref(tool.slug)}
                     className="group rounded-xl focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:outline-none"
                   >
-                    <Card
-                      className={`h-full ${styles?.card ?? "bg-brand-card border-brand-border"} ${styles?.hover ?? "hover:border-brand-accent"} hover:shadow-md transition-all duration-200`}
-                    >
+                    <Card className={`h-full ${styles.card} ${styles.hover} hover:shadow-md transition-all duration-200`}>
                       <CardHeader>
                         <div className="flex items-start gap-3">
-                          {Icon && (
-                            <div
-                              className={`shrink-0 w-10 h-10 rounded-lg ${styles?.iconBg ?? "bg-brand-accent/10 group-hover:bg-brand-accent/15"} flex items-center justify-center transition-colors`}
-                            >
-                              <Icon
-                                className={`h-5 w-5 ${styles?.iconColor ?? "text-brand-accent"}`}
-                              />
-                            </div>
-                          )}
-                          <CardTitle
-                            className={`text-brand-primary ${styles?.titleHover ?? "group-hover:text-brand-accent"} transition-colors pt-1.5`}
-                          >
+                          <div className={`shrink-0 w-10 h-10 rounded-lg ${styles.iconBg} flex items-center justify-center transition-colors`}>
+                            <Icon className={`h-5 w-5 ${styles.iconColor}`} />
+                          </div>
+                          <CardTitle className={`text-brand-primary ${styles.titleHover} transition-colors pt-1.5`}>
                             {tool.label}
                           </CardTitle>
                         </div>
                         <CardDescription className="text-brand-muted mt-3">
-                          {toolDescriptions[tool.href] ?? "Coming soon."}
+                          {tool.cardDescription}
                         </CardDescription>
                       </CardHeader>
                     </Card>

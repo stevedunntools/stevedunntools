@@ -8,6 +8,8 @@ import {
   addBusinessDays,
   addMonthsClamped,
   daysInMonth,
+  formatLongDate,
+  parseTextDate,
 } from "./date-utils";
 
 function d(year: number, month: number, day: number) {
@@ -140,5 +142,62 @@ describe("addMonthsClamped", () => {
 
   it("leaves mid-month dates untouched", () => {
     expect(addMonthsClamped(d(2026, 3, 15), 1, 6)).toEqual(d(2027, 9, 15));
+  });
+});
+
+describe("Juneteenth", () => {
+  it("is a federal holiday from 2021 on, not before", () => {
+    expect(getFederalHolidays(2020)).toHaveLength(10);
+    expect(getFederalHolidays(2021)).toHaveLength(11);
+    expect(isFederalHoliday(d(2020, 5, 19))).toBe(false); // Fri June 19, 2020
+    expect(isFederalHoliday(d(2021, 5, 18))).toBe(true); // observed Fri June 18, 2021
+    expect(isFederalHoliday(d(2026, 5, 19))).toBe(true);
+  });
+
+  it("no longer shortens business-day counts before 2021", () => {
+    // Mon June 15 → Mon June 22, 2020: five weekdays, none a holiday
+    expect(countBusinessDays(d(2020, 5, 15), d(2020, 5, 22))).toBe(5);
+  });
+});
+
+describe("formatLongDate", () => {
+  it("writes the month out", () => {
+    expect(formatLongDate(d(2026, 0, 15))).toBe("January 15, 2026");
+  });
+});
+
+describe("parseTextDate", () => {
+  it("reads M/D/YYYY with slashes, dashes or dots", () => {
+    expect(parseTextDate("1/15/2026")).toEqual(d(2026, 0, 15));
+    expect(parseTextDate("01-15-2026")).toEqual(d(2026, 0, 15));
+    expect(parseTextDate("1.15.2026")).toEqual(d(2026, 0, 15));
+  });
+  it("pivots two-digit years at 50", () => {
+    expect(parseTextDate("1/1/26")).toEqual(d(2026, 0, 1));
+    expect(parseTextDate("1/1/49")).toEqual(d(2049, 0, 1));
+    expect(parseTextDate("1/1/50")).toEqual(d(1950, 0, 1));
+    expect(parseTextDate("1/1/99")).toEqual(d(1999, 0, 1));
+  });
+  it("reads ISO dates", () => {
+    expect(parseTextDate("2026-01-15")).toEqual(d(2026, 0, 15));
+    expect(parseTextDate("2026-1-5")).toEqual(d(2026, 0, 5));
+  });
+  it("reads written dates", () => {
+    expect(parseTextDate("Jan 15, 2026")).toEqual(d(2026, 0, 15));
+    expect(parseTextDate("January 15 2026")).toEqual(d(2026, 0, 15));
+    expect(parseTextDate("Sept. 3, 2026")).toEqual(d(2026, 8, 3));
+    expect(parseTextDate("15 Jan 2026")).toEqual(d(2026, 0, 15));
+    expect(parseTextDate("March 1st, 2026")).toEqual(d(2026, 2, 1));
+  });
+  it("rejects dates that do not exist and text that is not a date", () => {
+    expect(parseTextDate("2/30/2026")).toBeNull();
+    expect(parseTextDate("2/29/2026")).toBeNull();
+    expect(parseTextDate("2024-02-30")).toBeNull();
+    expect(parseTextDate("13/1/2026")).toBeNull();
+    expect(parseTextDate("Ma 5, 2026")).toBeNull();
+    expect(parseTextDate("Foo 5, 2026")).toBeNull();
+    expect(parseTextDate("1/1/123")).toBeNull();
+    expect(parseTextDate("soon")).toBeNull();
+    expect(parseTextDate("")).toBeNull();
   });
 });

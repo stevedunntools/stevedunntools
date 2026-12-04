@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { pointsToPath, generateYTicks, formatTickLabel } from "./chart-utils";
+import { pointsToPath, generateYTicks, formatTickLabel, generateRoundTicks } from "./chart-utils";
 
 describe("pointsToPath", () => {
   it("returns an empty string for no points", () => {
@@ -54,5 +54,28 @@ describe("formatTickLabel", () => {
     expect(formatTickLabel(999600)).toBe("$1.0M");
     expect(formatTickLabel(999400)).toBe("$999k");
     expect(formatTickLabel(1000000)).toBe("$1M");
+  });
+});
+
+describe("generateRoundTicks", () => {
+  it("labels every round when there are few", () => {
+    expect(generateRoundTicks(4)).toEqual([1, 2, 3, 4]);
+    expect(generateRoundTicks(12)).toHaveLength(12);
+  });
+  it("strides long negotiations and always ends on the last round", () => {
+    const ticks = generateRoundTicks(60);
+    expect(ticks.length).toBeLessThanOrEqual(13);
+    expect(ticks[0]).toBe(1);
+    expect(ticks[ticks.length - 1]).toBe(60);
+  });
+  it("does not crowd the final label", () => {
+    // stride 2: 1,3,...,13 — 13 is the last round, no duplicate
+    expect(generateRoundTicks(13)).toEqual([1, 3, 5, 7, 9, 11, 13]);
+    // stride 3 for 26 rounds: ...,22,25 then 26 would touch 25, so 25 is dropped
+    const t26 = generateRoundTicks(26);
+    expect(t26.slice(-2)).toEqual([22, 26]);
+  });
+  it("returns nothing for an empty chart", () => {
+    expect(generateRoundTicks(0)).toEqual([]);
   });
 });

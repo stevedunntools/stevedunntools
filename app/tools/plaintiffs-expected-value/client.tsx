@@ -56,7 +56,7 @@ export default function PlaintiffsExpectedValueClient() {
       <div className="lg:col-span-3 space-y-6 print:hidden">
         {/* Damages */}
         <ToolCard title="Damages">
-            <div className="max-w-[calc(50%-0.5rem)]">
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
               <label
                 htmlFor="plaintiff-ev-damages"
                 className="block text-sm font-medium text-brand-primary mb-1.5"
@@ -85,14 +85,14 @@ export default function PlaintiffsExpectedValueClient() {
 
         {/* Time Value Discount */}
         <ToolCard title="Time Value Discount" contentClassName="space-y-4">
-            <div className="max-w-[calc(50%-0.5rem)]">
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
               <label htmlFor="plaintiffs-expected-value-years-to-payment" className="block text-sm font-medium text-brand-primary mb-1.5">
                   Years to payment
                 </label>
               <input
                 id="plaintiffs-expected-value-years-to-payment"
                 type="text"
-                inputMode="numeric"
+                inputMode="decimal"
                 value={yearsToPayment}
                 onChange={(e) => setYearsToPayment(e.target.value)}
                 placeholder="e.g. 2"

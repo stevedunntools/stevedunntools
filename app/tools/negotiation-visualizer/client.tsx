@@ -8,7 +8,8 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { CheckCircle2, FileJson } from "lucide-react";
-import { fmt } from "@/lib/format";
+import { fmt, parseNumOrNull } from "@/lib/format";
+import { makeId } from "@/lib/id";
 import { BLUE, RED, GREEN } from "@/lib/chart-utils";
 import ExportPdfButton from "@/components/export-pdf-button";
 import {
@@ -25,10 +26,6 @@ import {
 } from "./negotiation-chart";
 import OfferForm, { SubmitOfferResult } from "./offer-form";
 import OfferHistory from "./offer-history";
-
-function makeId() {
-  return crypto.randomUUID();
-}
 
 // ---------------------------------------------------------------------------
 // Main client component
@@ -48,10 +45,7 @@ export default function NegotiationVisualizerClient() {
     ""
   );
 
-  const settlement = useMemo(() => {
-    const n = parseFloat(settlementInput.replace(/[$,\s]/g, ""));
-    return Number.isFinite(n) ? n : null;
-  }, [settlementInput]);
+  const settlement = useMemo(() => parseNumOrNull(settlementInput), [settlementInput]);
 
   // Gate restored offers/settlement until mounted so a previous matter's
   // data doesn't flash on first paint. The input form stays live.

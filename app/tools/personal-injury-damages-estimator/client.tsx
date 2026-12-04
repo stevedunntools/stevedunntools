@@ -197,7 +197,7 @@ export default function PersonalInjuryClient() {
 
         {/* Property Damage */}
         <ToolCard title="Property Damage">
-            <div className="max-w-[calc(50%-0.5rem)]">
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
               <label
                 htmlFor="pi-damages-property-damage"
                 className="block text-sm font-medium text-brand-primary mb-1.5"
@@ -223,7 +223,15 @@ export default function PersonalInjuryClient() {
               label="The estimate is reduced by this percentage. State rules differ: pure comparative states reduce recovery at any fault level, most states bar recovery entirely at 50% or 51%, and a few contributory-negligence states bar it at any fault."
               aria-label="Plaintiff's share of fault percentage"
             />
-            {faultPct >= 50 && (
+            {faultPct === 50 && (
+              <p className="text-xs text-brand-error">
+                At exactly 50% fault, about a dozen states bar recovery
+                entirely; most states bar it only at 51% and still allow a
+                reduced recovery here. This estimate applies a proportional
+                reduction only.
+              </p>
+            )}
+            {faultPct > 50 && (
               <p className="text-xs text-brand-error">
                 At {faultPct}% fault, most states would bar recovery entirely
                 — this estimate applies a proportional reduction only.

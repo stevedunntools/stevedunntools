@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import BookingLink from "@/components/booking-link";
+import { BOOKING_URL } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: "About Steve Dunn",
@@ -35,7 +37,7 @@ const jsonLd = {
   worksFor: {
     "@type": "Organization",
     name: "Miles Mediation & Arbitration",
-    url: "https://milesmediation.com",
+    url: "https://milesadr.com",
   },
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "University of North Carolina School of Law" },
@@ -48,7 +50,11 @@ const jsonLd = {
     "Business litigation",
     "Settlement negotiation",
   ],
-  sameAs: ["https://milesmediation.com/neutrals/stephen-j-dunn/"],
+  sameAs: [
+    BOOKING_URL,
+    "https://www.linkedin.com/in/stephendunn/",
+    "https://www.nadn.org/steve-dunn",
+  ],
 };
 
 export default function AboutPage() {
@@ -82,7 +88,7 @@ export default function AboutPage() {
           <p>
             Steve Dunn is a Senior Neutral at{" "}
             <a
-              href="https://milesmediation.com/neutrals/stephen-j-dunn/"
+              href={BOOKING_URL}
               className="text-brand-accent-text hover:text-brand-accent-hover underline"
               target="_blank"
               rel="noopener noreferrer"
@@ -138,7 +144,8 @@ export default function AboutPage() {
             negotiations. These tools are meant to be used to test assumptions
             and model scenarios, not to give you a final answer. All
             calculations run entirely in your browser &mdash; nothing is stored
-            or transmitted.
+            on our servers or transmitted. What you enter stays in the tab
+            you entered it in and is gone when you close it.
           </p>
 
           <h2 className="text-xl font-semibold text-brand-primary pt-4">
@@ -146,14 +153,12 @@ export default function AboutPage() {
           </h2>
           <ul className="space-y-2">
             <li>
-              <a
-                href="https://milesmediation.com/neutrals/stephen-j-dunn/"
-                className="text-brand-accent hover:text-brand-accent-hover underline font-medium"
-                target="_blank"
-                rel="noopener noreferrer"
+              <BookingLink
+                placement="about"
+                className="text-brand-accent-text hover:text-brand-accent-hover underline font-medium"
               >
                 Book a mediation with Steve &rarr;
-              </a>
+              </BookingLink>
             </li>
             <li className="text-brand-muted">
               Email: <a href="mailto:sdunn@milesadr.com" className="text-brand-accent-text hover:text-brand-accent-hover underline">sdunn@milesadr.com</a>

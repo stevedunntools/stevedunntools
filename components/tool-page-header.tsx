@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { toolCategory } from "@/lib/navigation";
+import { categorySlug } from "@/lib/tools";
 
 interface ToolPageHeaderProps {
   /** Tool route, e.g. "/tools/bracket-generator" — used to look up the category label. */
@@ -16,7 +17,7 @@ export default function ToolPageHeader({
   description,
 }: ToolPageHeaderProps) {
   const category = toolCategory(href);
-  const categorySlug = category.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const slug = categorySlug(category);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -38,7 +39,7 @@ export default function ToolPageHeader({
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
-          { "@type": "ListItem", position: 2, name: category, item: `${BASE_URL}/tools#${categorySlug}` },
+          { "@type": "ListItem", position: 2, name: category, item: `${BASE_URL}/tools#${slug}` },
           { "@type": "ListItem", position: 3, name: title, item: `${BASE_URL}${href}` },
         ],
       },
@@ -65,7 +66,7 @@ export default function ToolPageHeader({
             <li aria-hidden="true">&rsaquo;</li>
             <li>
               <Link
-                href={`/tools#${categorySlug}`}
+                href={`/tools#${slug}`}
                 className="text-brand-accent-text hover:underline"
               >
                 {category}

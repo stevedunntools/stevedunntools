@@ -18,7 +18,7 @@ export default function BookingPanel() {
       </div>
       <BookingLink
         placement="tool-panel"
-        className="inline-flex items-center justify-center rounded-md bg-brand-accent-hover px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-accent-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 whitespace-nowrap"
+        className="inline-flex items-center justify-center rounded-md bg-brand-cta px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-cta-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 whitespace-nowrap"
       >
         Check availability
       </BookingLink>

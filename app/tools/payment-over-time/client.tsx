@@ -14,6 +14,7 @@ import PercentSlider from "@/components/percent-slider";
 import ExportPdfButton from "@/components/export-pdf-button";
 import { textFieldClass as inputClass, selectFieldClass as selectClass } from "@/lib/field-styles";
 import MobileResultBar from "@/components/mobile-result-bar";
+import { makeId } from "@/lib/id";
 import {
   buildSchedule,
   Frequency,
@@ -38,10 +39,6 @@ interface UpfrontPayment {
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function makeId() {
-  return crypto.randomUUID();
-}
 
 const defaultUpfront = (): UpfrontPayment => ({ id: makeId(), amount: "", days: "" });
 
@@ -423,8 +420,16 @@ export default function PaymentOverTimeClient() {
             .map((u) => `$${u.amount} (${parseNumNonNeg(u.days ?? "") > 0 ? `day ${u.days}` : "at signing"})`)
             .join("; "),
         },
-        { label: "Number of payments", value: numPayments },
-        { label: "Payment amount", value: installmentAmount ? "$" + installmentAmount : "" },
+        { label: "Number of payments", value: installmentMode === "amount" && calculatedCount > 0 ? calculatedCount.toString() : numPayments },
+        {
+          label: "Payment amount",
+          value:
+            installmentMode === "count" && calculatedPayment > 0
+              ? "$" + commaFmtNum(calculatedPayment)
+              : installmentAmount
+                ? "$" + installmentAmount
+                : "",
+        },
         { label: "Frequency", value: frequency === "custom" ? `every ${customIntervalDays} days` : frequency },
         { label: "Interest", value: interestScope === "none" ? "none" : `${annualRate}% on the unpaid balance, ${interestStartLabel}` },
       ]} />

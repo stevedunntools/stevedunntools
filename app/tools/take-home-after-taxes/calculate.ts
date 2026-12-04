@@ -59,6 +59,9 @@ export interface CalcResult {
   };
   notes: {
     effectiveRate: number;
+    /** Income tax bracket rates on the next dollar; payroll taxes are not included. */
+    federalMarginalRate: number;
+    stateMarginalRate: number;
     federalTaxableIncome: number;
     qbiDeduction: number;
     halfSeDeduction: number;
@@ -78,6 +81,20 @@ export function taxFromBrackets(taxableIncome: number, brackets: Bracket[]): num
     tax += slice * brackets[i].rate;
   }
   return tax;
+}
+
+/**
+ * The rate of the bracket that taxable income falls in: the income tax the
+ * next dollar would bear. Zero when nothing is taxable yet.
+ */
+export function marginalRate(taxableIncome: number, brackets: Bracket[]): number {
+  if (taxableIncome <= 0) return 0;
+  let rate = 0;
+  for (const b of brackets) {
+    if (taxableIncome > b.from) rate = b.rate;
+    else break;
+  }
+  return rate;
 }
 
 export function calculate(input: CalcInput): CalcResult {
@@ -156,6 +173,7 @@ export function calculate(input: CalcInput): CalcResult {
   // State income tax
   // -----------------------------------------------------------------------
   let stateIncomeTax = 0;
+  let stateMarginalRate = 0;
   if (state.hasIncomeTax && state.brackets && state.baseDeduction) {
     // Most income-tax states start from federal AGI, which already reflects
     // the §164(f) half-SE deduction — so use it here too.
@@ -164,6 +182,7 @@ export function calculate(input: CalcInput): CalcResult {
       filingStatus === "mfj" ? "mfj" : "single";
     const stateTaxable = Math.max(0, stateAGI - state.baseDeduction[statusKey]);
     stateIncomeTax = taxFromBrackets(stateTaxable, state.brackets[statusKey]);
+    stateMarginalRate = marginalRate(stateTaxable, state.brackets[statusKey]);
   }
 
   // -----------------------------------------------------------------------
@@ -268,6 +287,8 @@ export function calculate(input: CalcInput): CalcResult {
     totals,
     notes: {
       effectiveRate: totals.gross > 0 ? totals.totalTax / totals.gross : 0,
+      federalMarginalRate: marginalRate(federalTaxableIncome, FEDERAL_BRACKETS[filingStatus]),
+      stateMarginalRate,
       federalTaxableIncome,
       qbiDeduction,
       halfSeDeduction,

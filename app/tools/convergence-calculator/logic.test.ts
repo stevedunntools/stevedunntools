@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { computeIntersection, desiredMoves, TrendInputs } from "./logic";
+import { computeIntersection, desiredMoves, TrendInputs, projectedRounds } from "./logic";
 
 // Steve's worked example: plaintiff 500k → 450k, defendant 50k → 75k.
 // Gap of 375k closes at 75k per round → meet 5 moves later (round 7) at 200k.
@@ -170,5 +170,28 @@ describe("desiredMoves", () => {
   it("returns null when the trends don't converge at all", () => {
     const diverging: TrendInputs = { p1: 400000, p2: 500000, d1: 150000, d2: 50000 };
     expect(desiredMoves(diverging, 250000)).toBeNull();
+  });
+});
+
+describe("projectedRounds", () => {
+  it("lists both sides' offers at each whole round up to the meeting point", () => {
+    // 500k → 400k and 50k → 150k meet at round 3.25 ($275,000)
+    const inputs = { p1: 500000, p2: 400000, d1: 50000, d2: 150000 };
+    expect(projectedRounds(inputs, 3.25)).toEqual([
+      { round: 1, plaintiff: 500000, defendant: 50000, gap: 450000 },
+      { round: 2, plaintiff: 400000, defendant: 150000, gap: 250000 },
+      { round: 3, plaintiff: 300000, defendant: 250000, gap: 50000 },
+    ]);
+  });
+  it("includes the meeting round when it is a whole number", () => {
+    const rows = projectedRounds({ p1: 500, p2: 400, d1: 100, d2: 200 }, 3);
+    expect(rows[rows.length - 1]).toEqual({ round: 3, plaintiff: 300, defendant: 300, gap: 0 });
+  });
+});
+
+describe("parallel-trend tolerance", () => {
+  it("treats equal negative slopes as parallel", () => {
+    const r = computeIntersection({ p1: 500000, p2: 400000, d1: 300000, d2: 200000 });
+    expect(r.converges).toBe(false);
   });
 });

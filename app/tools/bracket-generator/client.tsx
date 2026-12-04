@@ -3,7 +3,7 @@
 import { solveBracket, type Field } from "./logic";
 import { useState, useRef, useLayoutEffect } from "react";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
-import { Button } from "@/components/ui/button";
+import ClearAllButton from "@/components/clear-all-button";
 import {
   Card,
   CardContent,
@@ -80,7 +80,8 @@ export default function BracketGeneratorClient() {
   }
 
   return (
-    <Card className="bg-white border-brand-border max-w-md">
+    <div className="max-w-md space-y-6">
+    <Card className="bg-white border-brand-border">
       <CardContent className="pt-6 space-y-5">
         {/* Our number */}
         <div>
@@ -102,7 +103,7 @@ export default function BracketGeneratorClient() {
               onBlur={() => handleCommit("upper")}
               onKeyDown={(e) => handleKeyDown("upper", e)}
               placeholder="e.g. 500,000"
-              className={`w-full pl-7 pr-3 py-2 text-base sm:text-sm border rounded-md bg-white text-brand-primary placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent ${
+              className={`w-full pl-7 pr-3 py-2.5 sm:py-2 text-base sm:text-sm border rounded-md bg-white text-brand-primary placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent ${
                 autoField === "upper" ? "border-brand-accent/40 bg-brand-bg" : "border-brand-border"
               }`}
             />
@@ -129,7 +130,7 @@ export default function BracketGeneratorClient() {
               onBlur={() => handleCommit("mid")}
               onKeyDown={(e) => handleKeyDown("mid", e)}
               placeholder="e.g. 350,000"
-              className={`w-full pl-7 pr-3 py-2 text-base sm:text-sm border rounded-md bg-white text-brand-primary placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent ${
+              className={`w-full pl-7 pr-3 py-2.5 sm:py-2 text-base sm:text-sm border rounded-md bg-white text-brand-primary placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent ${
                 autoField === "mid" ? "border-brand-accent/40 bg-brand-bg" : "border-brand-border"
               }`}
             />
@@ -156,7 +157,7 @@ export default function BracketGeneratorClient() {
               onBlur={() => handleCommit("lower")}
               onKeyDown={(e) => handleKeyDown("lower", e)}
               placeholder="e.g. 200,000"
-              className={`w-full pl-7 pr-3 py-2 text-base sm:text-sm border rounded-md bg-white text-brand-primary placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent ${
+              className={`w-full pl-7 pr-3 py-2.5 sm:py-2 text-base sm:text-sm border rounded-md bg-white text-brand-primary placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent ${
                 autoField === "lower" ? "border-brand-accent/40 bg-brand-bg" : "border-brand-border"
               }`}
             />
@@ -174,13 +175,9 @@ export default function BracketGeneratorClient() {
             </p>
           </div>
         )}
-
-        {hasAny && (
-          <Button variant="outline" onClick={clearAll} className="w-full">
-            Clear All
-          </Button>
-        )}
       </CardContent>
     </Card>
+    <ClearAllButton show={hasAny} onClick={clearAll} />
+    </div>
   );
 }

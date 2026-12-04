@@ -49,7 +49,7 @@ export default function SimpleInterestClient() {
       {/* Inputs */}
       <div className="lg:col-span-3 space-y-6 print:hidden">
         <ToolCard title="Principal">
-            <div className="max-w-[calc(50%-0.5rem)]">
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
               <label
                 htmlFor="simple-interest-principal"
                 className="block text-sm font-medium text-brand-primary mb-1.5"
@@ -78,7 +78,7 @@ export default function SimpleInterestClient() {
           </ToolCard>
 
         <ToolCard title="Time Period">
-            <div className="grid grid-cols-2 gap-3 max-w-[calc(66%)]">
+            <div className="grid grid-cols-2 gap-3 sm:max-w-[calc(66%)]">
               <div className="flex-1">
                 <label htmlFor="simple-interest-duration" className="block text-sm font-medium text-brand-primary mb-1.5">
                   Duration
@@ -86,7 +86,7 @@ export default function SimpleInterestClient() {
                 <input
                   id="simple-interest-duration"
                   type="text"
-                  inputMode="numeric"
+                  inputMode="decimal"
                   value={timePeriod}
                   onChange={(e) => setTimePeriod(e.target.value)}
                   placeholder="e.g. 12"

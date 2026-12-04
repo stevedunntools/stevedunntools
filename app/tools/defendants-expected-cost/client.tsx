@@ -54,7 +54,7 @@ export default function DefendantsExpectedCostClient() {
       <div className="lg:col-span-3 space-y-6 print:hidden">
         {/* Plaintiff's Damages */}
         <ToolCard title="Plaintiff's Damages" contentClassName="space-y-4">
-            <div className="max-w-[calc(50%-0.5rem)]">
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
               <label
                 htmlFor="defendant-ec-damages"
                 className="block text-sm font-medium text-brand-primary mb-1.5"
@@ -80,7 +80,7 @@ export default function DefendantsExpectedCostClient() {
 
         {/* Plaintiff's Costs & Fees */}
         <ToolCard title="Plaintiff's Costs & Attorneys' Fees (if recoverable)" contentClassName="space-y-4">
-            <div className="max-w-[calc(50%-0.5rem)]">
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
               <label
                 htmlFor="defendant-ec-plaintiff-fees"
                 className="block text-sm font-medium text-brand-primary mb-1.5"

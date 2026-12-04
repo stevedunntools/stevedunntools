@@ -27,7 +27,7 @@ export function computeIntersection({ p1, p2, d1, d2 }: TrendInputs): Intersecti
   const dSlope = d2 - d1;
   const slopeDiff = pSlope - dSlope;
 
-  if (Math.abs(slopeDiff) < Math.abs(Math.max(pSlope, dSlope, 1)) * 1e-10) {
+  if (Math.abs(slopeDiff) < Math.max(Math.abs(pSlope), Math.abs(dSlope), 1) * 1e-10) {
     if (Math.abs(p1 - d1) < 0.01) {
       return { converges: false, reason: "Offers are identical — no convergence needed." };
     }
@@ -49,6 +49,30 @@ export function computeIntersection({ p1, p2, d1, d2 }: TrendInputs): Intersecti
   }
 
   return { converges: true, intersectRound: r, intersectValue: p1 + pSlope * (r - 1) };
+}
+
+export interface ProjectedRound {
+  round: number;
+  plaintiff: number;
+  defendant: number;
+  /** Distance still between the two sides at this round. */
+  gap: number;
+}
+
+/**
+ * Each side's offer at every whole round up to the projected meeting point,
+ * if both keep moving by the same amount each round. The meeting itself
+ * (usually between two whole rounds) is not a row; the caller shows it.
+ */
+export function projectedRounds({ p1, p2, d1, d2 }: TrendInputs, intersectRound: number): ProjectedRound[] {
+  const rows: ProjectedRound[] = [];
+  const last = Math.min(Math.floor(intersectRound + 1e-9), MAX_PROJECTED_ROUND);
+  for (let r = 1; r <= last; r++) {
+    const plaintiff = p1 + (p2 - p1) * (r - 1);
+    const defendant = d1 + (d2 - d1) * (r - 1);
+    rows.push({ round: r, plaintiff, defendant, gap: Math.abs(plaintiff - defendant) });
+  }
+  return rows;
 }
 
 export type Party = "plaintiff" | "defendant";

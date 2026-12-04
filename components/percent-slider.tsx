@@ -9,7 +9,7 @@ interface PercentSliderProps {
   max?: number;
   step?: number;
   label?: string;
-  /** Accessible name applied to both the range slider and the text box. */
+  /** Accessible name; the slider announces it with "slider" appended and the text box with "exact value". */
   "aria-label"?: string;
   /** Allow typing values above the slider max */
   allowOverflow?: boolean;
@@ -85,7 +85,7 @@ export default function PercentSlider({
             onChange={handleTextChange}
             onBlur={handleTextCommit}
             onKeyDown={(e) => e.key === "Enter" && handleTextCommit()}
-            aria-label={ariaLabel}
+            aria-label={ariaLabel ? `${ariaLabel}, exact value` : undefined}
             aria-invalid={error ? true : undefined}
             className={`w-16 text-center text-lg font-semibold text-brand-accent-text bg-transparent border-b focus:outline-none ${
               error
@@ -109,7 +109,7 @@ export default function PercentSlider({
         step={step}
         value={sliderValue}
         onChange={handleSlider}
-        aria-label={ariaLabel}
+        aria-label={ariaLabel ? `${ariaLabel} slider` : undefined}
         className="w-full accent-brand-accent"
       />
       {label && <p className="text-xs text-brand-muted">{label}</p>}

@@ -17,8 +17,3 @@ export const allToolLinks = navGroups
 export function toolCategory(href: string): string {
   return navGroups.find((g) => g.links.some((l) => l.href === href))?.label ?? "Tools";
 }
-
-/** One-line description per tool route, for cards and related-tools links. */
-export const toolDescriptions: Record<string, string> = Object.fromEntries(
-  TOOLS.map((t) => [toolHref(t.slug), t.cardDescription]),
-);

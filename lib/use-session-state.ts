@@ -29,6 +29,10 @@ export function useSessionState<T>(
   useEffect(() => {
     try {
       const stored = sessionStorage.getItem(key);
+      // Deliberate: sessionStorage is an external store that can only be read
+      // after mount (see the note above), so this one-time load is a setState
+      // in an effect by design.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (stored !== null) setValue(deserialize(stored));
     } catch {
       // Storage unavailable — keep initialValue

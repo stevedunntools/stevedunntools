@@ -52,8 +52,8 @@ export function Separator() {
 export function TotalRow({ label, value }: { label: string; value: string }) {
   return (
     <tr>
-      <td className="py-2 font-semibold text-brand-primary">{label}</td>
-      <td className="py-2 text-right font-semibold text-brand-accent-text">{value}</td>
+      <th scope="row" className="py-1.5 text-left font-semibold text-brand-primary">{label}</th>
+      <td className="py-1.5 text-right tabular-nums font-semibold text-brand-accent-text">{value}</td>
     </tr>
   );
 }

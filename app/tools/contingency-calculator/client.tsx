@@ -41,7 +41,7 @@ export default function ContingencyCalculatorClient() {
       {/* Inputs */}
       <div className="lg:col-span-3 space-y-6 print:hidden">
         <ToolCard title="Settlement" contentClassName="space-y-4">
-            <div className="max-w-[calc(50%-0.5rem)]">
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
               <label
                 htmlFor="contingency-settlement"
                 className="block text-sm font-medium text-brand-primary mb-1.5"
@@ -67,7 +67,7 @@ export default function ContingencyCalculatorClient() {
               </span>
             </label>
             {hasNotCovered && (
-              <div className="max-w-[calc(50%-0.5rem)]">
+              <div className="sm:max-w-[calc(50%-0.5rem)]">
                 <label
                   htmlFor="contingency-not-covered"
                   className="block text-sm font-medium text-brand-primary mb-1.5"
@@ -96,7 +96,7 @@ export default function ContingencyCalculatorClient() {
           </ToolCard>
 
         <ToolCard title="Costs">
-            <div className="max-w-[calc(50%-0.5rem)]">
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
               <label
                 htmlFor="contingency-costs"
                 className="block text-sm font-medium text-brand-primary mb-1.5"

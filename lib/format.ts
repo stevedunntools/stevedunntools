@@ -29,19 +29,23 @@ export function commaFmtNum(n: number): string {
 
 /**
  * Format a raw numeric string with commas for readability.
- * Strips existing formatting first, returns empty string for empty input.
+ * Strips existing formatting and any non-numeric characters first, returns
+ * empty string for empty input.
  * Preserves a partial decimal part (including a trailing ".") so the user
  * can type cents without the separator being swallowed mid-keystroke.
  */
 export function commaFmt(s: string): string {
-  const cleaned = s.replace(/[$,\s]/g, "");
+  // Keep only what can be part of a number: digits, dots, and a leading minus.
+  // Letters and stray symbols are dropped as they are typed, so a field can
+  // never hold text that would silently calculate as zero.
+  const cleaned = s.replace(/[^0-9.\-]/g, "").replace(/(?!^)-/g, "");
   if (cleaned === "" || cleaned === "-") return cleaned;
   const dot = cleaned.indexOf(".");
   const intRaw = dot === -1 ? cleaned : cleaned.slice(0, dot);
   // Keep at most 2 decimal digits, dropping stray dots and non-digits
   const decRaw = dot === -1 ? null : cleaned.slice(dot + 1).replace(/[^0-9]/g, "").slice(0, 2);
   const n = parseFloat(intRaw === "" || intRaw === "-" ? intRaw + "0" : intRaw);
-  if (isNaN(n)) return s;
+  if (isNaN(n)) return "";
   const intFmt = n.toLocaleString("en-US", { maximumFractionDigits: 0 });
   return decRaw === null ? intFmt : `${intFmt}.${decRaw}`;
 }

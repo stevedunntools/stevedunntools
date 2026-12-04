@@ -19,10 +19,11 @@ import {
   GREEN,
   pointsToPath,
   generateYTicks,
+  generateRoundTicks,
   formatTickLabel,
 } from "@/lib/chart-utils";
 import DollarInput from "@/components/dollar-input";
-import { computeIntersection, desiredMoves } from "./logic";
+import { computeIntersection, desiredMoves, projectedRounds } from "./logic";
 
 // ---------------------------------------------------------------------------
 // Chart constants
@@ -146,6 +147,9 @@ function TrendChart({ data, desired }: { data: ChartData; desired?: DesiredPoint
   ];
 
   return (
+    // Below the large breakpoint the chart keeps an 800px minimum width so it
+    // stays legible; this wrapper lets a phone scroll to the right half.
+    <div className="overflow-x-auto">
     <svg
       viewBox={`0 0 ${CHART_W} ${CHART_H}`}
       className="w-full h-auto min-w-[800px] lg:min-w-0"
@@ -177,7 +181,7 @@ function TrendChart({ data, desired }: { data: ChartData; desired?: DesiredPoint
       ))}
 
       {/* X-axis labels */}
-      {Array.from({ length: maxRound }, (_, i) => i + 1).map((r) => (
+      {generateRoundTicks(maxRound).map((r) => (
         <text
           key={`xtick-${r}`}
           x={xScale(r)}
@@ -277,6 +281,7 @@ function TrendChart({ data, desired }: { data: ChartData; desired?: DesiredPoint
         {fmt(Math.round(intersectValue))}
       </text>
     </svg>
+    </div>
   );
 }
 
@@ -378,6 +383,9 @@ export default function ConvergenceCalculatorClient() {
   // Gate the results/chart area until mounted so session-restored values
   // don't flash stale results on first paint.
   const displayAnalysis: typeof analysis = hydrated ? analysis : { ready: false as const };
+
+  const converging = displayAnalysis.ready && displayAnalysis.converges ? displayAnalysis.data : null;
+  const projection = converging ? projectedRounds(converging, converging.intersectRound) : [];
 
   return (
     <div className="space-y-6">
@@ -601,11 +609,53 @@ export default function ConvergenceCalculatorClient() {
                     : displayAnalysis.data.intersectRound.toFixed(1)}
                 </span>
               </div>
+
+              {/* Who is doing the work */}
+              {/* Projection as numbers */}
+              <div className="mt-5 overflow-x-auto">
+                <table className="w-full text-sm">
+                  <caption className="text-left text-sm font-semibold text-brand-primary pb-2">
+                    Projected rounds
+                  </caption>
+                  <thead>
+                    <tr className="border-b border-brand-border text-left">
+                      <th scope="col" className="pb-2 pr-3 font-medium text-brand-muted">Round</th>
+                      <th scope="col" className="pb-2 pr-3 font-medium text-brand-muted text-right">Plaintiff</th>
+                      <th scope="col" className="pb-2 pr-3 font-medium text-brand-muted text-right">Defendant</th>
+                      <th scope="col" className="pb-2 font-medium text-brand-muted text-right">Gap</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {projection.map((row) => (
+                      <tr key={row.round} className="border-b border-brand-border/50">
+                        <th scope="row" className="py-1.5 pr-3 text-left font-normal text-brand-primary">
+                          {row.round}
+                          {row.round > 2 && <span className="text-brand-muted"> (projected)</span>}
+                        </th>
+                        <td className="py-1.5 pr-3 text-right tabular-nums text-brand-primary">{fmt(Math.round(row.plaintiff))}</td>
+                        <td className="py-1.5 pr-3 text-right tabular-nums text-brand-primary">{fmt(Math.round(row.defendant))}</td>
+                        <td className="py-1.5 text-right tabular-nums text-brand-muted">{fmt(Math.round(row.gap))}</td>
+                      </tr>
+                    ))}
+                    {displayAnalysis.data.intersectRound % 1 !== 0 && (
+                      <tr>
+                        <th scope="row" className="py-1.5 pr-3 text-left font-medium text-green-800">
+                          {displayAnalysis.data.intersectRound.toFixed(1)} (meet)
+                        </th>
+                        <td colSpan={2} className="py-1.5 pr-3 text-center tabular-nums font-medium text-green-800">
+                          {fmt(Math.round(displayAnalysis.data.intersectValue))}
+                        </td>
+                        <td className="py-1.5 text-right tabular-nums text-brand-muted">{fmt(0)}</td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
             </>
           ) : displayAnalysis.ready && !displayAnalysis.converges ? (
             <div className="flex items-center justify-center h-64">
               <div className="text-center">
-                <p className="text-brand-caution font-medium">No convergence</p>
+                <p className="text-amber-700 font-medium">No convergence</p>
                 <p className="text-sm text-brand-muted mt-1">{displayAnalysis.reason}</p>
               </div>
             </div>

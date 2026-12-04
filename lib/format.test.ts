@@ -77,8 +77,11 @@ describe("commaFmt", () => {
     expect(commaFmt("-50000")).toBe("-50,000");
   });
 
-  it("returns unparseable input unchanged", () => {
-    expect(commaFmt("abc")).toBe("abc");
+  it("drops non-numeric characters", () => {
+    expect(commaFmt("abc")).toBe("");
+    expect(commaFmt("12a3")).toBe("123");
+    expect(commaFmt("1,5oo")).toBe("15");
+    expect(commaFmt("5-3")).toBe("53");
   });
 });
 

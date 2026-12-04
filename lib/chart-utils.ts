@@ -27,6 +27,23 @@ export function pointsToPath(pts: Pt[], closed: boolean = false): string {
   return closed ? d + " Z" : d;
 }
 
+/**
+ * Round numbers to label on the x-axis: every round up to `maxTicks`, then
+ * every 2nd, 3rd, ... so labels never overlap. The last round is always shown.
+ */
+export function generateRoundTicks(rounds: number, maxTicks: number = 12): number[] {
+  if (rounds < 1) return [];
+  const stride = Math.max(1, Math.ceil(rounds / maxTicks));
+  const ticks: number[] = [];
+  for (let r = 1; r <= rounds; r += stride) ticks.push(r);
+  if (ticks[ticks.length - 1] !== rounds) {
+    // Drop a striding label that would crowd the final one.
+    if (rounds - ticks[ticks.length - 1] < stride / 2) ticks.pop();
+    ticks.push(rounds);
+  }
+  return ticks;
+}
+
 /** Generate Y-axis tick values for a given range. Returns sensible defaults for degenerate ranges. */
 export function generateYTicks(yMin: number, yMax: number, targetCount: number = 5): number[] {
   const range = yMax - yMin;

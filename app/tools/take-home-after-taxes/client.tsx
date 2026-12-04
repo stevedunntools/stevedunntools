@@ -23,6 +23,11 @@ const filingStatusOptions: { value: FilingStatus; label: string }[] = [
 ];
 
 
+/** A bracket rate as a percentage: "22%", "3.99%". */
+function fmtRate(rate: number): string {
+  return `${parseFloat((rate * 100).toFixed(2))}%`;
+}
+
 export default function TakeHomeAfterTaxesClient() {
   const hydrated = useHydrated();
   const [filingStatus, setFilingStatus] = useSessionState<FilingStatus>(
@@ -198,6 +203,12 @@ export default function TakeHomeAfterTaxesClient() {
                 <p className="text-xs text-brand-muted mt-2">
                   {fmt(result.totals.gross)} gross · {fmt(result.totals.totalTax)} in
                   taxes · {(result.notes.effectiveRate * 100).toFixed(1)}% effective rate
+                </p>
+              )}
+              {hasResults && (
+                <p className="text-xs text-brand-muted mt-1">
+                  Marginal income tax rate: {fmtRate(result.notes.federalMarginalRate)} federal ·{" "}
+                  {fmtRate(result.notes.stateMarginalRate)} state (payroll taxes not included)
                 </p>
               )}
             </CardContent>

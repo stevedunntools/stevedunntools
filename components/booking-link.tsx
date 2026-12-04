@@ -13,7 +13,7 @@ export default function BookingLink({
   children,
   onClick,
 }: {
-  placement: "header" | "menu" | "tool-panel" | "footer";
+  placement: "header" | "menu" | "tool-panel" | "footer" | "about";
   className?: string;
   children: React.ReactNode;
   onClick?: () => void;

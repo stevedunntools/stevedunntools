@@ -13,6 +13,7 @@ import DollarInput from "@/components/dollar-input";
 import ResultsShell from "@/components/results-shell";
 import { textFieldClass, selectFieldClass } from "@/lib/field-styles";
 import MobileResultBar from "@/components/mobile-result-bar";
+import { makeId } from "@/lib/id";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -34,9 +35,7 @@ interface MitigationJob {
   current: boolean;
 }
 
-function makeJobId() {
-  return crypto.randomUUID();
-}
+const makeJobId = makeId;
 
 // ---------------------------------------------------------------------------
 // Component
@@ -55,7 +54,6 @@ export default function EmploymentDamagesClient() {
   const [liquidatedType, setLiquidatedType] = useSessionState<LiquidatedType>("tool:emp-damages:liquidatedType", "none");
   const [punitive, setPunitive] = useSessionState("tool:emp-damages:punitive", "");
   const [otherDamages, setOtherDamages] = useSessionState("tool:emp-damages:otherDamages", "");
-
   function addJob() {
     setJobs([...jobs, { id: makeJobId(), months: "", monthlyComp: "", monthlyBenefits: "", current: false }]);
   }
@@ -79,7 +77,7 @@ export default function EmploymentDamagesClient() {
     setMonthlyBenefits("");
     setMonthsSinceTermination("");
     setFrontPayMonths("");
-    setJobs([{ id: makeJobId(), months: "", monthlyComp: "", current: false }]);
+    setJobs([{ id: makeJobId(), months: "", monthlyComp: "", monthlyBenefits: "", current: false }]);
     setCompensatory("");
     setLiquidatedType("none");
     setPunitive("");
@@ -106,7 +104,9 @@ export default function EmploymentDamagesClient() {
     monthlyBenefits !== "" ||
     monthsSinceTermination !== "" ||
     frontPayMonths !== "" ||
-    jobs.some((j) => j.months !== "" || j.monthlyComp !== "") ||
+    jobs.some((j) => j.months !== "" || j.monthlyComp !== "" || (j.monthlyBenefits ?? "") !== "" || j.current) ||
+    jobs.length > 1 ||
+    liquidatedType !== "none" ||
     compensatory !== "" ||
     punitive !== "" ||
     otherDamages !== "";
@@ -147,14 +147,14 @@ export default function EmploymentDamagesClient() {
                 />
               </div>
             </div>
-            <div className="max-w-[calc(50%-0.5rem)]">
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
               <label htmlFor="employment-damages-months-since-termination" className="block text-sm font-medium text-brand-primary mb-1.5">
                   Months since termination
                 </label>
               <input
                 id="employment-damages-months-since-termination"
                 type="text"
-                inputMode="numeric"
+                inputMode="decimal"
                 value={monthsSinceTermination}
                 onChange={(e) => setMonthsSinceTermination(e.target.value)}
                 placeholder="e.g. 12"
@@ -187,7 +187,7 @@ export default function EmploymentDamagesClient() {
                     <input
                       id={`emp-damages-job-months-${job.id}`}
                       type="text"
-                      inputMode="numeric"
+                      inputMode="decimal"
                       value={job.months}
                       onChange={(e) => updateJob(job.id, "months", e.target.value)}
                       placeholder="e.g. 6"
@@ -245,14 +245,14 @@ export default function EmploymentDamagesClient() {
 
         {/* Front Pay */}
         <ToolCard title="Front Pay" contentClassName="space-y-4">
-            <div className="max-w-[calc(50%-0.5rem)]">
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
               <label htmlFor="employment-damages-months-of-front-pay" className="block text-sm font-medium text-brand-primary mb-1.5">
                   Months of front pay
                 </label>
               <input
                 id="employment-damages-months-of-front-pay"
                 type="text"
-                inputMode="numeric"
+                inputMode="decimal"
                 value={frontPayMonths}
                 onChange={(e) => setFrontPayMonths(e.target.value)}
                 placeholder="e.g. 6"

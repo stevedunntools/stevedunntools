@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { calculate, taxFromBrackets } from "./calculate";
+import { calculate, marginalRate, taxFromBrackets } from "./calculate";
 import {
   FEDERAL_STANDARD_DEDUCTION,
   SS_WAGE_BASE_2026,
@@ -215,5 +215,35 @@ describe("calculate — state payroll programs (2026)", () => {
   it("Oregon: paid leave plus the 0.1% transit tax", () => {
     const r = calculate({ ...base, stateCode: "OR", w2Wages: 100000 });
     expect(r.categories[0].statePayrollTax).toBeCloseTo(700, 0);
+  });
+});
+
+describe("marginalRate", () => {
+  const brackets = [
+    { from: 0, rate: 0.1 },
+    { from: 10000, rate: 0.2 },
+    { from: 50000, rate: 0.3 },
+  ];
+  it("is the rate of the bracket the income falls in", () => {
+    expect(marginalRate(5000, brackets)).toBe(0.1);
+    expect(marginalRate(10000, brackets)).toBe(0.1); // the 10,000th dollar is still in the first bracket
+    expect(marginalRate(10001, brackets)).toBe(0.2);
+    expect(marginalRate(900000, brackets)).toBe(0.3);
+  });
+  it("is zero when nothing is taxable", () => {
+    expect(marginalRate(0, brackets)).toBe(0);
+    expect(marginalRate(-100, brackets)).toBe(0);
+  });
+});
+
+describe("marginal rates in the result", () => {
+  it("worked example: $70,000 W-2 + $70,000 non-SE 1099, single, North Carolina", () => {
+    const r = calculate({ filingStatus: "single", stateCode: "NC", w2Wages: 70000, income1099: 70000, income1099Type: "other", piIncome: 0 });
+    expect(r.notes.federalMarginalRate).toBe(0.24);
+    expect(r.notes.stateMarginalRate).toBe(0.0399);
+  });
+  it("reports no state rate where there is no state income tax", () => {
+    const r = calculate({ filingStatus: "single", stateCode: "TX", w2Wages: 70000, income1099: 0, income1099Type: "other", piIncome: 0 });
+    expect(r.notes.stateMarginalRate).toBe(0);
   });
 });

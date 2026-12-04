@@ -37,9 +37,6 @@ export default function OfferForm({
 }: OfferFormProps) {
   const [input, setInput] = useState("");
   const [inputError, setInputError] = useState<string | null>(null);
-  const addButtonRef = useRef<HTMLButtonElement>(null);
-  const plaintiffBtnRef = useRef<HTMLButtonElement>(null);
-  const defendantBtnRef = useRef<HTMLButtonElement>(null);
   const offerInputRef = useRef<HTMLInputElement>(null);
   const offerCursorRef = useRef<number | null>(null);
 
@@ -59,7 +56,7 @@ export default function OfferForm({
 
     const parts = raw.split("-");
     const formatted = parts
-      .map((p) => commaFmt(p.trim()) || p.trim())
+      .map((p) => commaFmt(p.trim()))
       .join(parts.length > 1 ? "-" : "");
 
     const significantBefore = raw.slice(0, cursor).replace(/[^0-9.\-]/g, "").length;
@@ -104,7 +101,6 @@ export default function OfferForm({
           </p>
           <div className="flex gap-2">
             <button
-              ref={plaintiffBtnRef}
               aria-pressed={party === "plaintiff"}
               onClick={() => onPartyChange("plaintiff")}
               className={`flex-1 px-3 py-2 text-sm font-medium rounded-md border transition-colors ${
@@ -116,7 +112,6 @@ export default function OfferForm({
               Plaintiff
             </button>
             <button
-              ref={defendantBtnRef}
               aria-pressed={party === "defendant"}
               onClick={() => onPartyChange("defendant")}
               className={`flex-1 px-3 py-2 text-sm font-medium rounded-md border transition-colors ${
@@ -143,18 +138,6 @@ export default function OfferForm({
               value={input}
               onChange={handleOfferInput}
               onKeyDown={(e) => e.key === "Enter" && addOffer()}
-              onBlur={(e) => {
-                // Don't auto-add when focus moves to a control that changes
-                // the offer's meaning (party toggle) or submits it anyway.
-                if (
-                  e.relatedTarget === addButtonRef.current ||
-                  e.relatedTarget === plaintiffBtnRef.current ||
-                  e.relatedTarget === defendantBtnRef.current
-                ) {
-                  return;
-                }
-                if (input.trim()) addOffer();
-              }}
               placeholder="500,000 or 200,000-400,000"
               className={textFieldClass}
             />
@@ -164,7 +147,8 @@ export default function OfferForm({
           ) : (
             <p className="mt-1.5 text-xs text-brand-muted">
               Enter a number for a firm offer (e.g. <span className="font-medium">500,000</span>)
-              or a range for a bracket (e.g. <span className="font-medium">200,000-400,000</span>).
+              or a range for a bracket (e.g. <span className="font-medium">200,000-400,000</span>),
+              then press Enter or Add Offer.
             </p>
           )}
         </div>
@@ -183,7 +167,7 @@ export default function OfferForm({
           )}
         </div>
 
-        <Button ref={addButtonRef} onClick={addOffer} className="w-full">
+        <Button onClick={addOffer} className="w-full">
           Add Offer
         </Button>
 

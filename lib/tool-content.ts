@@ -373,7 +373,7 @@ export const toolContent: Record<string, ToolContent> = {
     howItWorks: [
       `Settlement decisions get made on after-tax dollars, but tax answers usually arrive weeks later from an accountant. This estimator produces a rough guess on the spot — good enough to compare structures during a negotiation, clearly labeled as the rough guess it is.`,
       `Enter income in up to three buckets: W-2 wages (subject to income tax and FICA withholding), 1099 income (with or without self-employment tax), and tax-free personal injury proceeds excluded under IRC §104(a)(2). Pick a filing status and state, and the tool applies 2026 federal brackets and the standard deduction, Social Security and Medicare taxes including the wage base and the Additional Medicare Tax, the self-employment tax with its half-SE deduction and a simplified QBI deduction, plus state income tax brackets and state payroll programs (SDI, PFML, and similar).`,
-      `The output shows take-home by income category and taxes by type, with an effective rate. Every rate and threshold is sourced — IRS, SSA, the Tax Foundation, and state agencies — and the page's disclaimer lists what the model deliberately leaves out: credits, itemized deductions, local taxes, AMT, and more. It is a rough guess by design. Real decisions deserve a tax professional.`,
+      `The output shows take-home by income category and taxes by type, with an effective rate and the marginal federal and state income tax rates — the rates the next dollar of taxable income would bear, which is what matters when deciding how to allocate it. Every rate and threshold is sourced — IRS, SSA, the Tax Foundation, and state agencies — and the page's disclaimer lists what the model deliberately leaves out: credits, itemized deductions, local taxes, AMT, and more. It is a rough guess by design. Real decisions deserve a tax professional.`,
     ],
     example: [
       `An employment settlement allocates $70,000 to wages and $70,000 to non-wage 1099 income for a single filer in North Carolina. The estimator shows the federal and state income tax on the full $140,000, FICA on the wage portion only — and what actually lands in the client's account. Move the same $140,000 to a 60/40 split and watch the take-home change; that's the comparison that matters at the table.`,
@@ -397,6 +397,33 @@ export const toolContent: Record<string, ToolContent> = {
       {
         q: `Is my financial information stored?`,
         a: `No. The calculation runs entirely in your browser; nothing you enter is sent to or stored on any server.`,
+      },
+    ],
+  },
+  "/tools/wage-salary-converter": {
+    howItWorks: [
+      `Pay gets quoted every which way — an hourly wage, a biweekly paycheck, an annual salary — and damages math usually wants it monthly. Enter pay for any one period and this converter shows the equivalent for every other period at once.`,
+      `Everything runs through the annual figure on a 52-week year: 26 two-week pay periods, 24 twice-monthly pay periods, and 12 months. Hourly and daily figures depend on the schedule, so you can change the hours and days worked per week; the defaults are 40 hours and 5 days.`,
+    ],
+    example: [
+      `A salary of $84,000 a year is $7,000 a month, $3,500 twice a month, about $3,230.77 every two weeks, and $1,615.38 a week — or $40.38 an hour on a 40-hour week.`,
+      `Going the other way, $25 an hour for a 30-hour week is $750 a week, $3,250 a month, and $39,000 a year.`,
+    ],
+    whenToUse: [
+      `Use it before the [Employment Damages Estimator](/tools/employment-damages-estimator), which asks for monthly compensation, or any time two sides are describing the same pay in different units and you want them on the same footing.`,
+    ],
+    faqs: [
+      {
+        q: `How do I convert an hourly wage to an annual salary?`,
+        a: `Multiply the hourly wage by the hours worked per week, then by 52. At 40 hours a week that is the hourly wage × 2,080. Divide the annual figure by 12 for the monthly amount.`,
+      },
+      {
+        q: `Why is a biweekly paycheck not half of the monthly figure?`,
+        a: `Because there are 26 two-week pay periods in a year, not 24. A biweekly paycheck is the annual salary divided by 26; twice-monthly pay is the annual salary divided by 24. The tool shows both.`,
+      },
+      {
+        q: `Does this include overtime, bonuses, or benefits?`,
+        a: `No. It converts one pay rate between periods. Add overtime, bonuses, and commissions to the pay figure yourself if they were regular, and enter the value of benefits separately in the damages estimator.`,
       },
     ],
   },
