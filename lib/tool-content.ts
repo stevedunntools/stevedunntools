@@ -43,7 +43,7 @@ export const toolContent: Record<string, ToolContent> = {
       },
       {
         q: `Is my negotiation data saved anywhere?`,
-        a: `Not on a server. Offers exist only in your browser and are never sent anywhere. By default closing the tab clears them. If you check "Remember this negotiation on this device," they are kept in this browser until you turn that off or use Clear All, so a closed tab does not lose a day's bidding. Use Print / Save as PDF or Export as JSON if you want a record.`,
+        a: `Not on a server. Offers exist only in your browser and are never sent anywhere. By default closing the tab clears them. If you check "Remember this negotiation on this device," they are kept in this browser until you turn that off or use the Clear All button under Add Offer, so a closed tab does not lose a day's bidding. Use Print / Save as PDF or Export as JSON if you want a record.`,
       },
     ],
   },

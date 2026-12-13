@@ -313,8 +313,9 @@ export default function NegotiationVisualizerClient() {
           <span className="text-brand-primary">Remember this negotiation on this device</span>
           <span className="block text-xs text-brand-muted">
             Keeps the offers in this browser so they survive a closed tab.
-            Nothing is sent anywhere. Turn this off, or use Clear All, to
-            erase them.
+            Nothing is sent anywhere. To erase them, turn this off or use
+            the Clear All button under Add Offer (it appears once an offer
+            is entered).
           </span>
         </span>
       </label>

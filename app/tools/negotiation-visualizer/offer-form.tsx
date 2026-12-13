@@ -171,7 +171,7 @@ export default function OfferForm({
           Add Offer
         </Button>
 
-        {offers.length > 0 && (
+        {(offers.length > 0 || settlementInput !== "") && (
           <Button variant="outline" onClick={clearAll} className="w-full">
             Clear All
           </Button>
