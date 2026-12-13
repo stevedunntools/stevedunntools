@@ -3,13 +3,13 @@
 import ClearAllButton from "@/components/clear-all-button";
 import ToolCard from "@/components/tool-card";
 import PrintInputs from "@/components/print-inputs";
-import { useMemo, useEffect } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Trash2 } from "lucide-react";
+import { Copy, FileSpreadsheet, Trash2 } from "lucide-react";
 import { fmt, parseNumNonNeg, commaFmtNum } from "@/lib/format";
-import DollarInput from "@/components/dollar-input";
+import DollarInput, { computedFieldClass } from "@/components/dollar-input";
 import PercentSlider from "@/components/percent-slider";
 import ExportPdfButton from "@/components/export-pdf-button";
 import { textFieldClass as inputClass, selectFieldClass as selectClass } from "@/lib/field-styles";
@@ -17,6 +17,7 @@ import MobileResultBar from "@/components/mobile-result-bar";
 import { makeId } from "@/lib/id";
 import {
   buildSchedule,
+  scheduleToDelimited,
   Frequency,
   InterestScope,
   InterestStart,
@@ -42,6 +43,20 @@ interface UpfrontPayment {
 
 const defaultUpfront = (): UpfrontPayment => ({ id: makeId(), amount: "", days: "" });
 
+/** Keep only well-formed up-front payments from a restored session; never empty. */
+function sanitizeUpfronts(data: unknown): UpfrontPayment[] {
+  const rows: UpfrontPayment[] = [];
+  if (Array.isArray(data)) {
+    for (const item of data) {
+      if (typeof item !== "object" || item === null) continue;
+      const u = item as Record<string, unknown>;
+      if (typeof u.id !== "string" || typeof u.amount !== "string") continue;
+      rows.push({ id: u.id, amount: u.amount, days: typeof u.days === "string" ? u.days : "" });
+    }
+  }
+  return rows.length > 0 ? rows : [defaultUpfront()];
+}
+
 function digitsOnly(s: string) {
   return s.replace(/[^0-9]/g, "");
 }
@@ -59,7 +74,7 @@ function periodWord(frequency: Frequency, intervalDays: number) {
 export default function PaymentOverTimeClient() {
   const hydrated = useHydrated();
   const [totalSettlement, setTotalSettlement] = useSessionState("tool:payment-time:totalSettlement", "");
-  const [upfronts, setUpfronts] = useSessionState<UpfrontPayment[]>("tool:payment-time:upfronts", [defaultUpfront()]);
+  const [upfronts, setUpfronts] = useSessionState<UpfrontPayment[]>("tool:payment-time:upfronts", [defaultUpfront()], { sanitize: sanitizeUpfronts });
   const [numPayments, setNumPayments] = useSessionState("tool:payment-time:numPayments", "");
   const [installmentAmount, setInstallmentAmount] = useSessionState("tool:payment-time:installmentAmount", "");
   const [frequency, setFrequency] = useSessionState<Frequency>("tool:payment-time:frequency", "monthly");
@@ -175,6 +190,34 @@ export default function PaymentOverTimeClient() {
       : "after the agreement date";
   const conventionNote = `Up-front payments fall on the day shown. Installments then fall at the end of each ${words.each}, the first ${words.one} ${anchorPhrase}.${interestNote}`;
 
+  const showInterest = summary.totalInterest > 0;
+  const [copied, setCopied] = useState(false);
+
+  async function copySchedule() {
+    try {
+      await navigator.clipboard.writeText(scheduleToDelimited(schedule, summary, showInterest, "\t"));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked (permissions or an insecure context): leave the label as is.
+    }
+  }
+
+  function downloadCsv() {
+    const blob = new Blob([scheduleToDelimited(schedule, summary, showInterest, ",")], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "payment-schedule.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // What each installment is: the typed amount, or the one the tool solved for.
+  const installmentShown = installmentMode === "count" ? calculatedPayment : parseNumNonNeg(installmentAmount);
+
   const interestStartLabel =
     interestStart === "first-installment"
       ? "with the first installment"
@@ -184,6 +227,28 @@ export default function PaymentOverTimeClient() {
 
   return (
     <div className="space-y-6">
+      {/* Summary strip: stays in view while the form above the schedule is edited */}
+      {hydrated && schedule.length > 0 && (
+        <div className="hidden lg:block sticky top-20 z-30 print:hidden">
+          <dl className="grid grid-cols-3 gap-4 rounded-lg border border-brand-accent bg-white px-5 py-3 shadow-sm">
+            <div>
+              <dt className="text-xs text-brand-muted">Installment</dt>
+              <dd className="text-lg font-bold text-brand-accent tabular-nums">
+                {installmentShown > 0 ? fmt(installmentShown) : "—"}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-brand-muted">Total interest</dt>
+              <dd className="text-lg font-bold text-brand-primary tabular-nums">{fmt(summary.totalInterest)}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-brand-muted">Total paid</dt>
+              <dd className="text-lg font-bold text-brand-primary tabular-nums">{fmt(summary.totalPaid)}</dd>
+            </div>
+          </dl>
+        </div>
+      )}
+
       {/* Settlement + Interest row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 print:hidden">
         <ToolCard title="Settlement">
@@ -338,7 +403,7 @@ export default function PaymentOverTimeClient() {
                   setInstallmentMode("count");
                 }}
                 placeholder="e.g. 12"
-                className={`${inputClass} ${installmentMode === "amount" && calculatedCount > 0 ? "bg-brand-bg border-brand-accent/40" : ""}`}
+                className={`${inputClass} ${installmentMode === "amount" && calculatedCount > 0 ? computedFieldClass : ""}`}
               />
             </div>
             <div>
@@ -356,7 +421,7 @@ export default function PaymentOverTimeClient() {
                   setInstallmentMode("amount");
                 }}
                 placeholder="e.g. 10,000"
-                className={`w-full pl-7 pr-3 py-2 text-base sm:text-sm border rounded-md bg-white text-brand-primary placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent ${installmentMode === "count" && calculatedPayment > 0 ? "bg-brand-bg border-brand-accent/40" : "border-brand-border"}`}
+                className={installmentMode === "count" && calculatedPayment > 0 ? computedFieldClass : undefined}
               />
             </div>
             <div>
@@ -458,7 +523,7 @@ export default function PaymentOverTimeClient() {
                   <tr className="border-b border-brand-border text-left">
                     <th className="pb-2 pr-3 font-medium text-brand-muted">Payment</th>
                     <th className="pb-2 pr-3 font-medium text-brand-muted text-right">Amount</th>
-                    {summary.totalInterest > 0 && (
+                    {showInterest && (
                       <>
                         <th className="pb-2 pr-3 font-medium text-brand-muted text-right hidden sm:table-cell">Principal</th>
                         <th className="pb-2 pr-3 font-medium text-brand-muted text-right hidden sm:table-cell">Interest</th>
@@ -474,7 +539,7 @@ export default function PaymentOverTimeClient() {
                       <td className="py-2 pr-3 text-right text-brand-primary font-medium tabular-nums">
                         {row.payment > 0 ? fmt(row.payment) : "—"}
                       </td>
-                      {summary.totalInterest > 0 && (
+                      {showInterest && (
                         <>
                           <td className="py-2 pr-3 text-right text-brand-muted tabular-nums hidden sm:table-cell">
                             {row.principal > 0 ? fmt(row.principal) : "—"}
@@ -499,7 +564,7 @@ export default function PaymentOverTimeClient() {
                 <p className="text-brand-muted">Total paid</p>
                 <p className="font-semibold text-brand-primary">{fmt(summary.totalPaid)}</p>
               </div>
-              {summary.totalInterest > 0 && (
+              {showInterest && (
                 <div>
                   <p className="text-brand-muted">Total interest</p>
                   <p className="font-semibold text-brand-primary">{fmt(summary.totalInterest)}</p>
@@ -517,8 +582,17 @@ export default function PaymentOverTimeClient() {
       )}
 
       {hydrated && schedule.length > 0 && (
-        <div className="print:hidden">
+        <div className="print:hidden flex flex-wrap items-center gap-3">
           <ExportPdfButton />
+          <Button variant="outline" onClick={copySchedule}>
+            <Copy className="h-4 w-4 mr-1.5" data-icon="inline-start" />
+            {copied ? "Copied" : "Copy schedule"}
+          </Button>
+          <Button variant="outline" onClick={downloadCsv}>
+            <FileSpreadsheet className="h-4 w-4 mr-1.5" data-icon="inline-start" />
+            Download CSV
+          </Button>
+          <span aria-live="polite" className="sr-only">{copied ? "Schedule copied to the clipboard" : ""}</span>
         </div>
       )}
       {hydrated && schedule.length > 0 && (

@@ -44,7 +44,11 @@ export default function PrivacyPage() {
           <p>
             All calculations run entirely in your web browser. The data you
             enter into any tool is never sent to our servers or any third party.
-            When you close your browser tab, your data is gone.
+            When you close your browser tab, your data is gone. The one
+            exception is a choice you make: the Negotiation Visualizer has a
+            &ldquo;Remember this negotiation on this device&rdquo; switch,
+            off by default, that keeps your offers in your own browser until
+            you turn it off or clear them. Even then nothing is sent to us.
           </p>
 
           <h2 className="text-lg font-semibold text-brand-primary pt-2">

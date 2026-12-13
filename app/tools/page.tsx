@@ -1,6 +1,6 @@
 import { toolMetadata } from "@/lib/tool-metadata";
 import { allToolLinks } from "@/lib/navigation";
-import ToolCardGrid from "@/components/tool-card-grid";
+import ToolDirectory from "@/components/tool-directory";
 import BookingPanel from "@/components/booking-panel";
 
 const description =
@@ -42,11 +42,12 @@ export default function ToolsPage() {
           All Settlement Tools
         </h1>
         <p className="mt-2 text-brand-muted max-w-2xl">
-          Every calculator and utility on the site, grouped by what you are
-          trying to do. Free, fast, and private — nothing leaves your browser.
+          Every calculator and utility on the site, with what each one does,
+          grouped by what you are trying to do. Free, fast, and private —
+          nothing leaves your browser.
         </p>
       </div>
-      <ToolCardGrid />
+      <ToolDirectory />
       <BookingPanel />
     </>
   );

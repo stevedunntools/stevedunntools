@@ -24,6 +24,7 @@ export const toolContent: Record<string, ToolContent> = {
       `Most negotiations are easier to understand as a picture than as a list of numbers. The Negotiation Visualizer charts a settlement negotiation round by round: enter each offer as it happens, and the chart plots the plaintiff's demands and the defendant's offers as two converging lines.`,
       `The tool accepts two kinds of moves. A firm offer is a single number, like 500,000. A bracket is a range, entered like 200,000-400,000, which appears on the chart as a shaded band with a dotted line through its midpoint. When both sides have brackets on the table and the brackets overlap, the overlapping zone is highlighted in green.`,
       `Everything runs in your browser. No offer you enter is stored on a server or transmitted anywhere, and you can print or save the chart and offer history as a PDF for your file.`,
+      `The offer history shows two things next to each offer: how far that side moved toward the other since its last offer, and the gap left between the two sides afterward. Brackets are counted at their midpoint. You can also export the negotiation as a JSON file and import it later, in the same browser or on another device, to pick up where you left off.`,
     ],
     example: [
       `Suppose the plaintiff opens at $500,000 and the defendant responds at $100,000. The plaintiff comes down to $400,000; the defendant comes up to $200,000. The plaintiff then offers a bracket of $300,000–$450,000 and the defendant counters with a bracket of $225,000–$325,000. The chart shows the two paths closing and the two brackets overlapping between $300,000 and $325,000 in green — often the first visible sign of where the deal might land.`,
@@ -42,7 +43,7 @@ export const toolContent: Record<string, ToolContent> = {
       },
       {
         q: `Is my negotiation data saved anywhere?`,
-        a: `No. Offers exist only in your browser for the current session and are never sent to a server. Closing the tab clears them. Use Print / Save as PDF if you want a record.`,
+        a: `Not on a server. Offers exist only in your browser and are never sent anywhere. By default closing the tab clears them. If you check "Remember this negotiation on this device," they are kept in this browser until you turn that off or use Clear All, so a closed tab does not lose a day's bidding. Use Print / Save as PDF or Export as JSON if you want a record.`,
       },
     ],
   },
@@ -143,6 +144,7 @@ export const toolContent: Record<string, ToolContent> = {
       `This tool estimates personal injury damages using the multiplier method — the longest-standing shorthand in injury valuation. Economic damages are added up directly: medical expenses to date, future medical expenses, lost earnings to date, future lost earnings, and property damage.`,
       `Non-economic damages — pain and suffering, loss of enjoyment — are estimated by multiplying medical expenses by a factor between 1× and 5×. The slider shows what each level typically corresponds to: minor soft-tissue injuries with full recovery near 1×, fractures and surgical cases in the middle, permanent or catastrophic injuries at the top. Clear liability, objectively documented injuries, physician-directed treatment, and documented permanency are what justify the upper end. By default the multiplier applies to past and future medicals combined; a checkbox limits it to past medicals only — the professional convention when large future costs (a life-care plan) are better treated as economic damages than multiplied.`,
       `If the plaintiff shares fault, enter their percentage and the estimate is reduced proportionally. State rules differ — pure comparative states reduce recovery at any fault level, most states bar recovery entirely at 50% or 51%, and a few contributory-negligence states bar it at any fault — so treat the reduction as the pure-comparative case.`,
+      `Future medical expenses and future lost earnings can optionally be reduced to present value: enter the number of years they cover and an annual discount rate, and the tool treats them as spread evenly over those years and shows the discount as its own line. The non-economic multiple still applies to the medical expenses as entered.`,
       `The output is an itemized breakdown plus an automatic range showing the estimate one multiplier step below and above your selection — because the spread, not the point estimate, is the honest answer. The breakdown shows exactly how much of the total is hard economic loss and how much rides on the multiplier, which is usually where the negotiation actually happens.`,
     ],
     example: [
@@ -182,7 +184,7 @@ export const toolContent: Record<string, ToolContent> = {
     howItWorks: [
       `A case worth $250,000 if you win is not worth $250,000. This tool calculates what economists call expected value: the verdict figure adjusted for the probability of winning, the time value of money, and the costs of getting there.`,
       `The math runs in three steps. First, total damages are multiplied by your estimated probability of success. Second, that probability-adjusted figure is discounted to present value based on how many years away payment is and an annual discount rate — a dollar at trial in two years is worth less than a dollar in a settlement today. Third, the costs of continuing are subtracted: attorneys' fees (leave blank for contingency arrangements, where fees scale with recovery), litigation costs, and intangible costs — the stress, lost time, and reputational exposure parties consistently underestimate.`,
-      `The result is a rational benchmark to hold against the settlement number on the table.`,
+      `The result is a rational benchmark to hold against the settlement number on the table. Below the breakdown, a table shows the same calculation at 30%, 40%, 50%, 60% and 70% chances of success.`,
     ],
     example: [
       `Damages of $250,000 with a 60% chance of success is $150,000 probability-adjusted. Payment two years out at a 4% discount rate brings it to about $138,683. Subtract $10,000 in remaining litigation costs and $5,000 of intangible costs, and the expected value of pressing on is roughly $123,683. A settlement offer near that number is not a discount — it is the math.`,
@@ -213,7 +215,7 @@ export const toolContent: Record<string, ToolContent> = {
     howItWorks: [
       `This is the mirror image of the plaintiff's expected-value analysis: what does continuing to litigate actually cost the defendant, all-in?`,
       `The model has three parts. Exposure on the merits: the plaintiff's damages multiplied by the probability the plaintiff prevails. Fee-shifting exposure: in cases where a prevailing plaintiff recovers attorneys' fees — most employment statutes, many consumer statutes — the plaintiff's fees and costs multiplied by the probability of fee shifting. And the defendant's own certain costs: defense fees, litigation costs, and intangibles like management time, business disruption, and reputational exposure.`,
-      `The sum is the number a settlement should be measured against. A defendant who compares a demand only to the damages exposure is ignoring most of the bill.`,
+      `The sum is the number a settlement should be measured against. A defendant who compares a demand only to the damages exposure is ignoring most of the bill. Below the breakdown, a table shows the total at 30%, 40%, 50%, 60% and 70% chances that the plaintiff prevails.`,
     ],
     example: [
       `Damages of $250,000 with a 40% chance of a plaintiff's verdict is $100,000 of expected exposure. The plaintiff's fees and costs are projected at $75,000 with the same 40% probability of shifting — another $30,000. Defense fees of $100,000, $25,000 in costs, and $10,000 of intangibles are spent win or lose. Total expected cost: $265,000 — for a case the defendant thinks it probably wins.`,
@@ -280,7 +282,7 @@ export const toolContent: Record<string, ToolContent> = {
       `Allocation must reflect the actual claims in the case — it is a characterization of what the settlement pays for, not a dial for minimizing taxes. But within the range the claims support, the split makes a real difference to what the client keeps, and it's better negotiated deliberately.`,
     ],
     example: [
-      `A $250,000 employment settlement with a 40% fee and $10,000 in costs nets the plaintiff $140,000. Allocated 50/50, that's $70,000 of wages (subject to withholding) and $70,000 of non-wage income. To see what the allocation means in after-tax dollars, carry both numbers into the [Rough Guess After Taxes Estimator](/tools/take-home-after-taxes).`,
+      `A $250,000 employment settlement with a 40% fee and $10,000 in costs nets the plaintiff $140,000. Allocated 50/50, that's $70,000 of wages (subject to withholding) and $70,000 of non-wage income. To see what the allocation means in after-tax dollars, use the link under the breakdown: it opens the [Rough Guess After Taxes Estimator](/tools/take-home-after-taxes) with both numbers filled in.`,
     ],
     whenToUse: [
       `Use it when drafting or negotiating the settlement agreement in an employment case — the allocation belongs in the written agreement, and this shows both sides what each split means before anyone signs.`,
@@ -308,6 +310,7 @@ export const toolContent: Record<string, ToolContent> = {
     howItWorks: [
       `Judgments, prejudgment interest, and many settlement terms accrue simple — non-compounding — interest. This calculator computes it for any principal, any annual rate, and any period entered in days, months, or years.`,
       `The formula is the classic one: principal × annual rate × time in years. Time is converted using a 365-day year. Because the interest never compounds, the result grows in a straight line — interest on a judgment does not itself earn interest under most statutes.`,
+      `For the judgments and contracts that do compound yearly, check "Compound annually." Each full year's interest is added to the balance, and a final part-year earns simple interest on that balance. On $100,000 at 8%, two years is $16,640 instead of $16,000.`,
     ],
     example: [
       `A $100,000 judgment at 8% simple interest for 18 months: $100,000 × 0.08 × 1.5 = $12,000 of interest, for a total of $112,000. The same calculation works for prejudgment interest measured in days — 245 days at 8% on $100,000 is $100,000 × 0.08 × (245/365) ≈ $5,369.86.`,
@@ -340,7 +343,7 @@ export const toolContent: Record<string, ToolContent> = {
       `A $120,000 settlement with $20,000 at signing leaves $100,000 to amortize. Paid over 12 monthly installments at 6% interest running from the agreement date, each payment is $8,606.64, total interest is about $3,279.72, and the payor's all-in cost is $123,279.72. Start the interest clock with the first installment instead and the payment drops to $8,563.82 with about $2,765.89 of interest — the difference is one month of interest on the full balance. At 0% the same structure is twelve flat payments of $8,333.33.`,
     ],
     whenToUse: [
-      `Use it while negotiating structure — it answers “what does $10,000 a month for two years actually total?” instantly — and when drafting, because the exported schedule can go straight into the settlement agreement as an exhibit.`,
+      `Use it while negotiating structure — it answers “what does $10,000 a month for two years actually total?” instantly — and when drafting, because the exported schedule can go straight into the settlement agreement as an exhibit. Copy schedule puts the table on the clipboard for pasting into a document or spreadsheet, and Download CSV saves it as a file.`,
     ],
     faqs: [
       {

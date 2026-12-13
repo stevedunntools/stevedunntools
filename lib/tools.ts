@@ -58,7 +58,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free settlement negotiation chart. Plot every offer, counteroffer, and bracket round by round and see instantly how the two sides are converging.",
     pageDescription: "Chart offers and brackets from both parties to visualize convergence. Numerical offers appear as connected dots; brackets appear as shaded ranges. Overlapping bracket zones are highlighted in green.",
     tagline: "Interactive chart of offers, counteroffers, and brackets.",
-    updated: "2026-12-04",
+    updated: "2026-12-13",
   },
   {
     slug: "bracket-generator",
@@ -70,7 +70,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free settlement bracket calculator. Enter any two of our number, their number, and the midpoint, and the third is calculated instantly.",
     pageDescription: "Enter any two of the three values and the third will calculate automatically. Changing an endpoint recalculates the midpoint. Changing the midpoint shifts both endpoints by equal amounts, keeping the spread the same.",
     tagline: "Calculate bracketed offer ranges from any two values.",
-    updated: "2026-12-04",
+    updated: "2026-12-13",
   },
   {
     slug: "convergence-calculator",
@@ -82,7 +82,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Enter two offers from each side and see where the negotiation would converge if the pattern holds, or what it takes to land on your target number.",
     pageDescription: "Enter two offers from each party. The tool shows where the lines would intersect if the pattern continued. You may also enter a desired settlement number to see how the parties' moves would need to adjust to reach that result.",
     tagline: "See where two negotiating parties would converge.",
-    updated: "2026-12-04",
+    updated: "2026-12-13",
   },
   {
     slug: "employment-damages-estimator",
@@ -107,7 +107,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free personal injury settlement calculator. Estimate medical expenses, lost earnings, property damage, and pain and suffering with a multiplier.",
     pageDescription: "Estimate personal injury damages. The non-economic damages multiplier applies to total medical expenses, or to past medical expenses only if you choose.",
     tagline: "Medical costs, lost earnings, and non-economic damages.",
-    updated: "2026-12-04",
+    updated: "2026-12-13",
     related: ["contingency-calculator"],
   },
   {
@@ -120,7 +120,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free lawsuit expected value calculator. Weigh a plaintiff's damages by the chance of winning, then adjust for the time value of money, fees, and costs.",
     pageDescription: "Calculate the expected value of a case adjusted for probability of success and time value of money, less fees and costs.",
     tagline: "Probability-weighted case value, adjusted for costs.",
-    updated: "2026-12-04",
+    updated: "2026-12-13",
     related: ["contingency-calculator", "take-home-after-taxes"],
   },
   {
@@ -133,7 +133,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free calculator for a defendant's expected cost of litigation: probability-weighted damages and fee-shifting exposure, plus defense fees and costs.",
     pageDescription: "Estimate the defendant's total expected cost of litigation, including probability-adjusted damages and fee exposure, plus defense costs.",
     tagline: "Liability risk, damages exposure, and defense costs.",
-    updated: "2026-12-04",
+    updated: "2026-12-13",
     related: ["payment-over-time"],
   },
   {
@@ -159,7 +159,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free employment settlement calculator. See the attorney's fee, the plaintiff's net recovery, and the split between W-2 wages and 1099 income.",
     pageDescription: "Calculate the plaintiff's net recovery under a contingency fee arrangement, with allocation between wages and non-wage income for tax purposes.",
     tagline: "Net recovery with wage vs. non-wage allocation.",
-    updated: "2026-12-04",
+    updated: "2026-12-13",
     related: ["employment-damages-estimator"],
   },
   {
@@ -172,7 +172,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free simple interest calculator for judgments and settlements. Enter principal, annual rate, and time to see the interest and the total owed instantly.",
     pageDescription: "Calculate simple interest on any principal amount over any time period.",
     tagline: "Simple interest on any amount, over any period, at any rate.",
-    updated: "2026-12-04",
+    updated: "2026-12-13",
     related: ["days-between-dates"],
   },
   {
@@ -185,7 +185,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free payment schedule calculator for settlements paid in installments. Add up-front payments and interest and get a printable schedule instantly.",
     pageDescription: "Build a complete payment schedule for a settlement paid with up-front payments and installments.",
     tagline: "Payment schedules for settlements paid in installments.",
-    updated: "2026-12-04",
+    updated: "2026-12-13",
     related: ["add-subtract-date"],
   },
   {

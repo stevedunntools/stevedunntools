@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CATEGORIES, TOOLS, categorySlug, toolHref, type ToolCategory } from "@/lib/tools";
+import { CATEGORIES, TOOLS, categorySlug, toolHref } from "@/lib/tools";
+import { categoryStyles } from "@/lib/category-styles";
 import {
   Card,
   CardHeader,
@@ -7,49 +8,10 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 
-interface CategoryStyle {
-  card: string;
-  hover: string;
-  iconBg: string;
-  iconColor: string;
-  titleHover: string;
-}
-
-const categoryStyles: Record<ToolCategory, CategoryStyle> = {
-  "Negotiation Tools": {
-    card: "bg-category-negotiation-50/50 border-category-negotiation-200/70",
-    hover: "hover:border-category-negotiation-400",
-    iconBg:
-      "bg-category-negotiation-100 group-hover:bg-category-negotiation-200",
-    iconColor: "text-category-negotiation-700",
-    titleHover: "group-hover:text-category-negotiation-700",
-  },
-  "Damages & Case Value": {
-    card: "bg-category-damages-50/50 border-category-damages-200/70",
-    hover: "hover:border-category-damages-400",
-    iconBg: "bg-category-damages-100 group-hover:bg-category-damages-200",
-    iconColor: "text-category-damages-700",
-    titleHover: "group-hover:text-category-damages-700",
-  },
-  "Money Math": {
-    card: "bg-category-money-50/50 border-category-money-200/70",
-    hover: "hover:border-category-money-500",
-    iconBg: "bg-category-money-100 group-hover:bg-category-money-200",
-    iconColor: "text-category-money-700",
-    titleHover: "group-hover:text-category-money-700",
-  },
-  "Date Tools": {
-    card: "bg-category-dates-50/50 border-category-dates-200/70",
-    hover: "hover:border-category-dates-400",
-    iconBg: "bg-category-dates-100 group-hover:bg-category-dates-200",
-    iconColor: "text-category-dates-700",
-    titleHover: "group-hover:text-category-dates-700",
-  },
-};
-
 /**
- * All tools grouped by category, rendered as cards. Shared by the homepage
- * and the /tools hub so the two never drift apart.
+ * All tools grouped by category, rendered as cards on the home page. The
+ * /tools hub lists the same tools with fuller descriptions (ToolDirectory);
+ * both read the registry, so they never drift apart.
  */
 export default function ToolCardGrid() {
   return (

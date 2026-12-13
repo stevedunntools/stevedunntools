@@ -10,6 +10,7 @@ import { Row, Separator, TotalRow } from "@/components/breakdown-table";
 import DollarInput from "@/components/dollar-input";
 import PercentSlider from "@/components/percent-slider";
 import ResultsShell from "@/components/results-shell";
+import { textFieldClass } from "@/lib/field-styles";
 import MobileResultBar from "@/components/mobile-result-bar";
 
 const MULTIPLIER_STEPS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
@@ -34,6 +35,8 @@ export default function PersonalInjuryClient() {
   const [multiplier, setMultiplier] = useSessionState("tool:pi-damages:multiplier", 3);
   const [pastOnlyBase, setPastOnlyBase] = useSessionState("tool:pi-damages:pastOnlyBase", false);
   const [faultPct, setFaultPct] = useSessionState("tool:pi-damages:faultPct", 0);
+  const [discountRate, setDiscountRate] = useSessionState("tool:pi-damages:discountRate", 0);
+  const [futureYears, setFutureYears] = useSessionState("tool:pi-damages:futureYears", "");
 
   function clearAll() {
     setMedicalToDate("");
@@ -44,6 +47,8 @@ export default function PersonalInjuryClient() {
     setMultiplier(3);
     setPastOnlyBase(false);
     setFaultPct(0);
+    setDiscountRate(0);
+    setFutureYears("");
     clearSessionKeys("tool:pi-damages:");
   }
 
@@ -53,7 +58,9 @@ export default function PersonalInjuryClient() {
   const earnFuture = parseNumNonNeg(futureLostEarnings);
   const prop = parseNumNonNeg(propertyDamage);
 
-  const { totalMedical, painAndSuffering, grossTotal, faultReduction, total, rangeLowMult, rangeHighMult, rangeLow, rangeHigh, showRange } = calculatePersonalInjury({ medicalToDate: medTo, futureMedical: medFuture, lostEarningsToDate: earnTo, futureLostEarnings: earnFuture, propertyDamage: prop, multiplier, pastOnlyBase, faultPct });
+  const years = parseNumNonNeg(futureYears);
+
+  const { presentValueDiscount, totalMedical, painAndSuffering, grossTotal, faultReduction, total, rangeLowMult, rangeHighMult, rangeLow, rangeHigh, showRange } = calculatePersonalInjury({ medicalToDate: medTo, futureMedical: medFuture, lostEarningsToDate: earnTo, futureLostEarnings: earnFuture, propertyDamage: prop, multiplier, pastOnlyBase, faultPct, discountRatePct: discountRate, futureYears: years });
 
   const hasAny =
     medicalToDate !== "" ||
@@ -61,6 +68,8 @@ export default function PersonalInjuryClient() {
     lostEarningsToDate !== "" ||
     futureLostEarnings !== "" ||
     propertyDamage !== "" ||
+    futureYears !== "" ||
+    discountRate !== 0 ||
     pastOnlyBase ||
     faultPct !== 0;
 
@@ -239,6 +248,37 @@ export default function PersonalInjuryClient() {
             )}
           </ToolCard>
 
+        {/* Present value of future items */}
+        <ToolCard title="Present Value of Future Items (optional)" contentClassName="space-y-4">
+            <div className="sm:max-w-[calc(50%-0.5rem)]">
+              <label
+                htmlFor="pi-damages-future-years"
+                className="block text-sm font-medium text-brand-primary mb-1.5"
+              >
+                Years the future costs cover
+              </label>
+              <input
+                id="pi-damages-future-years"
+                type="text"
+                inputMode="decimal"
+                value={futureYears}
+                onChange={(e) => setFutureYears(e.target.value)}
+                placeholder="e.g. 10"
+                className={textFieldClass}
+              />
+            </div>
+            <PercentSlider
+              value={discountRate}
+              onChange={setDiscountRate}
+              min={0}
+              max={10}
+              step={0.5}
+              allowOverflow
+              label="Annual discount rate. Future medical expenses and future lost earnings are treated as spread evenly over those years and reduced to today's dollars. Leave at 0% for no discount."
+              aria-label="Annual discount rate for future items"
+            />
+          </ToolCard>
+
         <ClearAllButton show={hasAny} onClick={clearAll} />
       </div>
 
@@ -251,6 +291,7 @@ export default function PersonalInjuryClient() {
         { label: "Non-economic multiple", value: `${multiplier}×` },
         { label: "Multiple applied to", value: pastOnlyBase ? "past medical only" : "all medical" },
         { label: "Plaintiff's share of fault", value: `${faultPct}%` },
+        { label: "Present value of future items", value: presentValueDiscount > 0 ? `${discountRate}% over ${years} years` : "" },
       ]} />
       {/* Results */}
       <div className="lg:col-span-2">
@@ -288,6 +329,13 @@ export default function PersonalInjuryClient() {
                   <Row label="Lost earnings to date" value={hydrated && hasAny ? earnTo : "—"} />
                   <Row label="Future lost earnings" value={hydrated && hasAny ? earnFuture : "—"} />
                   <Row label="Property damage" value={hydrated && hasAny ? prop : "—"} />
+                  {hydrated && presentValueDiscount > 0 && (
+                    <Row
+                      label={`Less: present-value discount on future items (${discountRate}%, ${years} ${years === 1 ? "year" : "years"})`}
+                      value={presentValueDiscount}
+                      negative
+                    />
+                  )}
                   {hydrated && faultPct > 0 && (
                     <>
                       <Separator />

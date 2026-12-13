@@ -18,3 +18,11 @@ export function calculateExpectedValue(i: ExpectedValueInput) {
   const expectedValue = discountedValue - i.fees - i.litigationCosts - i.intangibleCosts;
   return { probabilityAdjusted, discountFactor, discountedValue, expectedValue };
 }
+
+/** Probabilities shown in the "at other probabilities" table. */
+export const SENSITIVITY_PCTS = [30, 40, 50, 60, 70];
+
+/** The expected value at each of several chances of success, everything else held. */
+export function expectedValueSensitivity(i: ExpectedValueInput, pcts: number[] = SENSITIVITY_PCTS) {
+  return pcts.map((pct) => ({ pct, value: calculateExpectedValue({ ...i, probabilityPct: pct }).expectedValue }));
+}

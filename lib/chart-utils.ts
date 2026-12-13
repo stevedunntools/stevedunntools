@@ -44,6 +44,8 @@ export function generateRoundTicks(rounds: number, maxTicks: number = 12): numbe
   return ticks;
 }
 
+const NICE_STEPS = [1, 2, 2.5, 5, 10];
+
 /** Generate Y-axis tick values for a given range. Returns sensible defaults for degenerate ranges. */
 export function generateYTicks(yMin: number, yMax: number, targetCount: number = 5): number[] {
   const range = yMax - yMin;
@@ -53,9 +55,11 @@ export function generateYTicks(yMin: number, yMax: number, targetCount: number =
   const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
   if (mag <= 0) return [yMin];
 
-  // The 1e-9 epsilon guards against float noise like 0.2/0.1 = 2.0000000000000004
-  // rounding up to a 3× step.
-  const step = Math.ceil(rawStep / mag - 1e-9) * mag;
+  // Snap up to a step people read easily: 1, 2, 2.5 or 5 times a power of
+  // ten. The 1e-9 epsilon guards against float noise like 0.2/0.1 =
+  // 2.0000000000000004 rounding up to the next step.
+  const ratio = rawStep / mag - 1e-9;
+  const step = (NICE_STEPS.find((n) => n >= ratio) ?? 10) * mag;
   if (step <= 0) return [yMin];
 
   // Build ticks as integer multiples of the step (rather than accumulating
@@ -83,7 +87,10 @@ export function formatTickLabel(v: number): string {
     return `${sign}$${(abs / 1000000).toFixed(abs % 1000000 === 0 ? 0 : 1)}M`;
   }
   if (abs >= 1000) {
-    return `${sign}$${Math.round(abs / 1000)}k`;
+    // Smaller scales keep decimals so neighboring ticks such as $1,500 and
+    // $2,000 (or $12,500 and $15,000) never collapse into the same label.
+    const decimals = abs < 10000 ? 2 : abs < 100000 ? 1 : 0;
+    return `${sign}$${parseFloat((abs / 1000).toFixed(decimals))}k`;
   }
   // Snap float noise and cap at cents so sub-$1000 scales stay readable.
   return `${sign}$${parseFloat(abs.toPrecision(10)).toLocaleString("en-US", { maximumFractionDigits: 2 })}`;

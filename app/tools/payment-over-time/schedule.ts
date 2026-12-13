@@ -326,3 +326,33 @@ export function buildSchedule(input: ScheduleInput): ScheduleResult {
     warnings,
   };
 }
+
+/**
+ * The schedule as delimited text: comma-separated for a CSV file, or
+ * tab-separated so it pastes into a spreadsheet or a document as a table.
+ * Amounts are plain numbers to the cent (no $ or thousands separators) so a
+ * spreadsheet reads them as numbers. Principal and interest columns appear
+ * only when the schedule carries interest.
+ */
+export function scheduleToDelimited(
+  rows: ScheduleRow[],
+  summary: ScheduleResult["summary"],
+  showInterest: boolean,
+  delimiter: "," | "\t",
+): string {
+  const money = (n: number) => n.toFixed(2);
+  const cell = (s: string) => (delimiter === "," && /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+  const line = (cells: string[]) => cells.map(cell).join(delimiter);
+  const header = showInterest
+    ? ["Payment", "Amount", "Principal", "Interest", "Balance"]
+    : ["Payment", "Amount", "Balance"];
+  const body = rows.map((r) =>
+    showInterest
+      ? [r.label, money(r.payment), money(r.principal), money(r.interest), money(r.balance)]
+      : [r.label, money(r.payment), money(r.balance)],
+  );
+  const totals = showInterest
+    ? ["Total", money(summary.totalPaid), money(summary.totalSettlement), money(summary.totalInterest), ""]
+    : ["Total", money(summary.totalPaid), ""];
+  return [header, ...body, totals].map(line).join("\n") + "\n";
+}

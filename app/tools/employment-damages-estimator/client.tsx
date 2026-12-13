@@ -37,6 +37,28 @@ interface MitigationJob {
 
 const makeJobId = makeId;
 
+const emptyJob = (): MitigationJob => ({ id: makeJobId(), months: "", monthlyComp: "", monthlyBenefits: "", current: false });
+
+/** Keep only well-formed mitigation jobs from a restored session; never empty. */
+function sanitizeJobs(data: unknown): MitigationJob[] {
+  const jobs: MitigationJob[] = [];
+  if (Array.isArray(data)) {
+    for (const item of data) {
+      if (typeof item !== "object" || item === null) continue;
+      const j = item as Record<string, unknown>;
+      if (typeof j.id !== "string" || typeof j.months !== "string" || typeof j.monthlyComp !== "string") continue;
+      jobs.push({
+        id: j.id,
+        months: j.months,
+        monthlyComp: j.monthlyComp,
+        monthlyBenefits: typeof j.monthlyBenefits === "string" ? j.monthlyBenefits : "",
+        current: j.current === true,
+      });
+    }
+  }
+  return jobs.length > 0 ? jobs : [emptyJob()];
+}
+
 // ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
@@ -47,9 +69,7 @@ export default function EmploymentDamagesClient() {
   const [monthlyBenefits, setMonthlyBenefits] = useSessionState("tool:emp-damages:monthlyBenefits", "");
   const [monthsSinceTermination, setMonthsSinceTermination] = useSessionState("tool:emp-damages:monthsSinceTermination", "");
   const [frontPayMonths, setFrontPayMonths] = useSessionState("tool:emp-damages:frontPayMonths", "");
-  const [jobs, setJobs] = useSessionState<MitigationJob[]>("tool:emp-damages:jobs", [
-    { id: makeJobId(), months: "", monthlyComp: "", monthlyBenefits: "", current: false },
-  ]);
+  const [jobs, setJobs] = useSessionState<MitigationJob[]>("tool:emp-damages:jobs", [emptyJob()], { sanitize: sanitizeJobs });
   const [compensatory, setCompensatory] = useSessionState("tool:emp-damages:compensatory", "");
   const [liquidatedType, setLiquidatedType] = useSessionState<LiquidatedType>("tool:emp-damages:liquidatedType", "none");
   const [punitive, setPunitive] = useSessionState("tool:emp-damages:punitive", "");

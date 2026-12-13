@@ -27,21 +27,23 @@ export default function SimpleInterestClient() {
   const [rate, setRate] = useSessionState("tool:simple-interest:rate", 5);
   const [timePeriod, setTimePeriod] = useSessionState("tool:simple-interest:timePeriod", "");
   const [timeUnit, setTimeUnit] = useSessionState<TimeUnit>("tool:simple-interest:timeUnit", "months");
+  const [compound, setCompound] = useSessionState("tool:simple-interest:compound", false);
 
   function clearAll() {
     setPrincipal("");
     setRate(5);
     setTimePeriod("");
     setTimeUnit("months");
+    setCompound(false);
     clearSessionKeys("tool:simple-interest:");
   }
 
   const p = parseNumNonNeg(principal);
   const t = parseNumNonNeg(timePeriod);
 
-  const { interest, total } = calculateSimpleInterest(p, rate, t, timeUnit);
+  const { interest, total } = calculateSimpleInterest(p, rate, t, timeUnit, compound);
 
-  const hasAny = principal !== "" || timePeriod !== "";
+  const hasAny = principal !== "" || timePeriod !== "" || compound;
   const timeLabel = !hydrated || t === 0 ? "—" : `${t} ${timeUnit}`;
 
   return (
@@ -112,6 +114,22 @@ export default function SimpleInterestClient() {
               </div>
             </div>
             <p className="mt-2 text-xs text-brand-muted">Uses a 365-day year</p>
+            <label className="mt-4 flex items-start gap-2 cursor-pointer select-none text-sm">
+              <input
+                type="checkbox"
+                checked={compound}
+                onChange={(e) => setCompound(e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-brand-border text-brand-accent focus:ring-brand-accent"
+              />
+              <span>
+                <span className="text-brand-primary">Compound annually</span>
+                <span className="block text-xs text-brand-muted">
+                  For judgments and contracts that add each year&apos;s
+                  interest to the balance. Leave unchecked for simple
+                  interest.
+                </span>
+              </span>
+            </label>
           </ToolCard>
 
         <ClearAllButton show={hasAny} onClick={clearAll} />
@@ -121,6 +139,7 @@ export default function SimpleInterestClient() {
         { label: "Principal", value: principal ? "$" + principal : "" },
         { label: "Annual rate", value: `${rate}%` },
         { label: "Time", value: timePeriod ? `${timePeriod} ${timeUnit}` : "" },
+        { label: "Interest", value: compound ? "compounded annually" : "simple" },
       ]} />
       {/* Results */}
       <div className="lg:col-span-2">
@@ -135,7 +154,7 @@ export default function SimpleInterestClient() {
                   <Row label="Interest rate" value={hydrated && hasAny ? `${rate}%` : "—"} />
                   <Row label="Time period" value={timeLabel} />
                   <Separator />
-                  <Row label="Interest earned" value={hydrated && hasAny ? interest : "—"} />
+                  <Row label={hydrated && compound ? "Interest earned (compounded annually)" : "Interest earned"} value={hydrated && hasAny ? interest : "—"} />
                   <Separator />
                   <TotalRow label="Total" value={hydrated && hasAny ? fmt(total) : "—"} />
                 </tbody>

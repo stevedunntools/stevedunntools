@@ -6,6 +6,9 @@ import {
   offerValues,
   nextRoundFor,
   buildExportData,
+  sanitizeOffers,
+  parseImport,
+  historyRows,
 } from "./logic";
 
 let nextId = 0;
@@ -183,5 +186,89 @@ describe("nextRoundFor", () => {
       offer("defendant", 2, 75000),
     ];
     expect(nextRoundFor(offers)).toBe(3);
+  });
+});
+
+describe("sanitizeOffers", () => {
+  it("keeps well-formed offers", () => {
+    const offers = [offer("plaintiff", 1, 500000), offer("defendant", 1, [100000, 200000])];
+    expect(sanitizeOffers(offers)).toEqual(offers);
+  });
+  it("drops anything malformed instead of throwing", () => {
+    expect(sanitizeOffers(null)).toEqual([]);
+    expect(sanitizeOffers("offers")).toEqual([]);
+    expect(
+      sanitizeOffers([
+        null,
+        7,
+        { id: "a", round: 1, party: "judge", type: "number", value: 1 },
+        { id: "b", round: 0, party: "plaintiff", type: "number", value: 1 },
+        { id: "c", round: 1, party: "plaintiff", type: "number", value: "500000" },
+        { id: "d", round: 1, party: "plaintiff", type: "bracket", low: 5, high: 5 },
+        { round: 1, party: "plaintiff", type: "number", value: 1 },
+      ]),
+    ).toEqual([]);
+  });
+});
+
+describe("parseImport", () => {
+  let n = 0;
+  const makeId = () => `new${n++}`;
+  it("round-trips an export", () => {
+    const offers = [offer("plaintiff", 1, 500000), offer("defendant", 1, 100000), offer("plaintiff", 2, [300000, 450000])];
+    const text = JSON.stringify(buildExportData(offers, 310000, "2026-07-16T12:00:00Z"));
+    const result = parseImport(text, makeId)!;
+    expect(result.settlement).toBe(310000);
+    expect(result.offers.map(({ id: _id, ...rest }) => rest)).toEqual(offers.map(({ id: _id, ...rest }) => rest));
+    expect(new Set(result.offers.map((o) => o.id)).size).toBe(3);
+  });
+  it("reads an unsettled export", () => {
+    const text = JSON.stringify(buildExportData([offer("plaintiff", 1, 500000)], null, "2026-07-16T12:00:00Z"));
+    expect(parseImport(text, makeId)!.settlement).toBeNull();
+  });
+  it("rejects text that is not one of this tool's exports", () => {
+    expect(parseImport("not json", makeId)).toBeNull();
+    expect(parseImport("[1,2,3]", makeId)).toBeNull();
+    expect(parseImport('{"offers":[]}', makeId)).toBeNull();
+    expect(parseImport('{"offers":[{"round":1,"party":"plaintiff","type":"number"}]}', makeId)).toBeNull();
+  });
+  it("ignores a second offer by the same party in the same round", () => {
+    const text = JSON.stringify({
+      offers: [
+        { round: 1, party: "plaintiff", type: "number", amount: 500000 },
+        { round: 1, party: "plaintiff", type: "number", amount: 400000 },
+      ],
+    });
+    expect(parseImport(text, makeId)!.offers).toHaveLength(1);
+  });
+});
+
+describe("historyRows", () => {
+  it("shows each side's movement toward the other and the gap that remains", () => {
+    const rows = historyRows([
+      offer("defendant", 1, 100000),
+      offer("plaintiff", 1, 500000),
+      offer("plaintiff", 2, 400000),
+      offer("defendant", 2, 200000),
+    ]);
+    expect(rows.map((r) => [r.offer.party, r.move, r.gap])).toEqual([
+      ["plaintiff", null, null],
+      ["defendant", null, 400000],
+      ["plaintiff", 100000, 300000],
+      ["defendant", 100000, 200000],
+    ]);
+  });
+  it("uses bracket midpoints", () => {
+    const rows = historyRows([
+      offer("plaintiff", 1, 500000),
+      offer("defendant", 1, 100000),
+      offer("plaintiff", 2, [300000, 450000]),
+    ]);
+    expect(rows[2].move).toBe(125000);
+    expect(rows[2].gap).toBe(275000);
+  });
+  it("reports a move away from the other side as negative", () => {
+    const rows = historyRows([offer("plaintiff", 1, 500000), offer("plaintiff", 2, 550000)]);
+    expect(rows[1].move).toBe(-50000);
   });
 });

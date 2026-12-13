@@ -5,7 +5,8 @@ import ToolCard from "@/components/tool-card";
 import { calculateEmploymentContingency } from "./calculate";
 import PrintInputs from "@/components/print-inputs";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
-import { fmt, parseNumNonNeg } from "@/lib/format";
+import Link from "next/link";
+import { commaFmtNum, fmt, parseNumNonNeg } from "@/lib/format";
 import { Row, Separator } from "@/components/breakdown-table";
 import DollarInput from "@/components/dollar-input";
 import PercentSlider from "@/components/percent-slider";
@@ -37,6 +38,20 @@ export default function EmploymentContingencyClient() {
   const { covered, attorneyFee, netToPlaintiff, wages, nonWage } = calculateEmploymentContingency({ settlement: s, feePct: contingencyPct, costs: c, wagesPct, notCovered: nc });
 
   const hasAny = settlement !== "" || costs !== "" || notCovered !== "" || hasNotCovered;
+
+  /**
+   * Hand the wage and non-wage amounts to the take-home estimator by writing
+   * them where that tool reads its saved inputs. The link still works as a
+   * plain link if storage is unavailable; the amounts just are not prefilled.
+   */
+  function sendToTakeHome() {
+    try {
+      sessionStorage.setItem("tool:take-home:w2", JSON.stringify(commaFmtNum(wages)));
+      sessionStorage.setItem("tool:take-home:1099", JSON.stringify(commaFmtNum(nonWage)));
+    } catch {
+      // Storage unavailable: navigate without prefilling.
+    }
+  }
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
@@ -173,6 +188,21 @@ export default function EmploymentContingencyClient() {
                 The allocation splits the plaintiff&apos;s net recovery after
                 attorney fees and costs.
               </p>
+              {hydrated && netToPlaintiff > 0 && (
+                <p className="mt-3 text-sm print:hidden">
+                  <Link
+                    href="/tools/take-home-after-taxes"
+                    onClick={sendToTakeHome}
+                    className="text-brand-accent-text hover:text-brand-accent-hover underline"
+                  >
+                    Estimate the take-home after taxes on this split
+                  </Link>
+                  <span className="block text-xs text-brand-muted mt-1">
+                    Opens the Rough Guess After Taxes Estimator with {fmt(wages)} as
+                    W-2 wages and {fmt(nonWage)} as 1099 income.
+                  </span>
+                </p>
+              )}
             </ToolCard>
         </ResultsShell>
       </div>

@@ -2,7 +2,7 @@
 
 import ClearAllButton from "@/components/clear-all-button";
 import ToolCard from "@/components/tool-card";
-import { calculateExpectedCost } from "./calculate";
+import { calculateExpectedCost, expectedCostSensitivity } from "./calculate";
 import PrintInputs from "@/components/print-inputs";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
 import { fmt, parseNumNonNeg } from "@/lib/format";
@@ -40,6 +40,8 @@ export default function DefendantsExpectedCostClient() {
   const intang = parseNumNonNeg(intangibleCosts);
 
   const { expectedDamages, expectedFeeExposure, totalExpectedCost } = calculateExpectedCost({ damages: dmg, damagesProbabilityPct: damagesProbability, plaintiffFees: pFees, feeProbabilityPct: feeProbability, defendantFees: dFees, defendantCosts: dCosts, intangibleCosts: intang });
+
+  const sensitivity = expectedCostSensitivity({ damages: dmg, damagesProbabilityPct: damagesProbability, plaintiffFees: pFees, feeProbabilityPct: feeProbability, defendantFees: dFees, defendantCosts: dCosts, intangibleCosts: intang });
 
   const hasAny =
     damages !== "" ||
@@ -189,6 +191,24 @@ export default function DefendantsExpectedCostClient() {
                   />
                 </tbody>
               </table>
+            </ToolCard>
+
+          <ToolCard title="At Other Probabilities">
+              <table className="w-full text-sm">
+                <tbody>
+                  {sensitivity.map((row) => (
+                    <Row
+                      key={row.pct}
+                      label={`${row.pct}%`}
+                      value={hydrated && hasAny ? row.value : "—"}
+                      bold={row.pct === damagesProbability}
+                    />
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-3 text-xs text-brand-muted">
+                The total expected cost at other chances that the plaintiff prevails, with every other input unchanged.
+              </p>
             </ToolCard>
         </ResultsShell>
       </div>

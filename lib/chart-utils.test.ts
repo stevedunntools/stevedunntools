@@ -27,6 +27,20 @@ describe("generateYTicks", () => {
     }
   });
 
+  it("steps by 1, 2, 2.5 or 5 times a power of ten", () => {
+    expect(generateYTicks(0, 3000)).toEqual([0, 1000, 2000, 3000]);
+    expect(generateYTicks(0, 345000)).toEqual([0, 100000, 200000, 300000]);
+    expect(generateYTicks(0, 575000)).toEqual([0, 200000, 400000]);
+    expect(generateYTicks(0, 1100)).toEqual([0, 250, 500, 750, 1000]);
+  });
+
+  it("never labels two ticks the same", () => {
+    for (const max of [1100, 3000, 7400, 12000, 48000, 345000, 575000, 2300000]) {
+      const labels = generateYTicks(0, max).map(formatTickLabel);
+      expect(new Set(labels).size).toBe(labels.length);
+    }
+  });
+
   it("handles a degenerate range", () => {
     expect(generateYTicks(100, 100)).toEqual([100]);
   });

@@ -1,14 +1,15 @@
 "use client";
 
 import { solveBracket, type Field } from "./logic";
-import { useState, useRef, useLayoutEffect } from "react";
+import { useState } from "react";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
 import ClearAllButton from "@/components/clear-all-button";
+import DollarInput, { computedFieldClass } from "@/components/dollar-input";
 import {
   Card,
   CardContent,
 } from "@/components/ui/card";
-import { fmt, commaFmtNum, commaFmtWithCursor, parseNumOrNull } from "@/lib/format";
+import { fmt, commaFmtNum, parseNumOrNull } from "@/lib/format";
 
 
 export default function BracketGeneratorClient() {
@@ -17,17 +18,6 @@ export default function BracketGeneratorClient() {
   const [lowerStr, setLowerStr] = useSessionState("tool:bracket:lower", "");
   const [midStr, setMidStr] = useSessionState("tool:bracket:mid", "");
   const [autoField, setAutoField] = useState<Field | null>(null);
-  const upperRef = useRef<HTMLInputElement>(null);
-  const midRef = useRef<HTMLInputElement>(null);
-  const lowerRef = useRef<HTMLInputElement>(null);
-  const cursorRef = useRef<{ ref: React.RefObject<HTMLInputElement | null>; pos: number } | null>(null);
-
-  useLayoutEffect(() => {
-    if (cursorRef.current) {
-      cursorRef.current.ref.current?.setSelectionRange(cursorRef.current.pos, cursorRef.current.pos);
-      cursorRef.current = null;
-    }
-  });
 
   function recalc(field: Field) {
     const parsed = { upper: parseNumOrNull(upperStr), lower: parseNumOrNull(lowerStr), mid: parseNumOrNull(midStr) };
@@ -40,17 +30,6 @@ export default function BracketGeneratorClient() {
       if (f !== field && v !== null && v !== parsed[f]) setters[f](commaFmtNum(v));
     }
     setAutoField(r.autoField);
-  }
-
-  function handleChange(field: Field, e: React.ChangeEvent<HTMLInputElement>) {
-    const formatted = commaFmtWithCursor(e.target.value, e.target.selectionStart ?? 0);
-
-    const ref = field === "upper" ? upperRef : field === "mid" ? midRef : lowerRef;
-    cursorRef.current = { ref, pos: formatted.cursor };
-
-    if (field === "upper") setUpperStr(formatted.value);
-    else if (field === "lower") setLowerStr(formatted.value);
-    else setMidStr(formatted.value);
   }
 
   function handleCommit(field: Field) {
@@ -91,23 +70,15 @@ export default function BracketGeneratorClient() {
           >
             Our number
           </label>
-          <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted text-sm">$</span>
-            <input
-              ref={upperRef}
-              id="bracket-upper"
-              type="text"
-              inputMode="decimal"
-              value={upperStr}
-              onChange={(e) => handleChange("upper", e)}
-              onBlur={() => handleCommit("upper")}
-              onKeyDown={(e) => handleKeyDown("upper", e)}
-              placeholder="e.g. 500,000"
-              className={`w-full pl-7 pr-3 py-2.5 sm:py-2 text-base sm:text-sm border rounded-md bg-white text-brand-primary placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent ${
-                autoField === "upper" ? "border-brand-accent/40 bg-brand-bg" : "border-brand-border"
-              }`}
-            />
-          </div>
+          <DollarInput
+            id="bracket-upper"
+            value={upperStr}
+            onChange={setUpperStr}
+            onBlur={() => handleCommit("upper")}
+            onKeyDown={(e) => handleKeyDown("upper", e)}
+            placeholder="e.g. 500,000"
+            className={autoField === "upper" ? computedFieldClass : undefined}
+          />
         </div>
 
         {/* Midpoint */}
@@ -118,23 +89,15 @@ export default function BracketGeneratorClient() {
           >
             Midpoint
           </label>
-          <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted text-sm">$</span>
-            <input
-              ref={midRef}
-              id="bracket-mid"
-              type="text"
-              inputMode="decimal"
-              value={midStr}
-              onChange={(e) => handleChange("mid", e)}
-              onBlur={() => handleCommit("mid")}
-              onKeyDown={(e) => handleKeyDown("mid", e)}
-              placeholder="e.g. 350,000"
-              className={`w-full pl-7 pr-3 py-2.5 sm:py-2 text-base sm:text-sm border rounded-md bg-white text-brand-primary placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent ${
-                autoField === "mid" ? "border-brand-accent/40 bg-brand-bg" : "border-brand-border"
-              }`}
-            />
-          </div>
+          <DollarInput
+            id="bracket-mid"
+            value={midStr}
+            onChange={setMidStr}
+            onBlur={() => handleCommit("mid")}
+            onKeyDown={(e) => handleKeyDown("mid", e)}
+            placeholder="e.g. 350,000"
+            className={autoField === "mid" ? computedFieldClass : undefined}
+          />
         </div>
 
         {/* Their number */}
@@ -145,23 +108,15 @@ export default function BracketGeneratorClient() {
           >
             Their number
           </label>
-          <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted text-sm">$</span>
-            <input
-              ref={lowerRef}
-              id="bracket-lower"
-              type="text"
-              inputMode="decimal"
-              value={lowerStr}
-              onChange={(e) => handleChange("lower", e)}
-              onBlur={() => handleCommit("lower")}
-              onKeyDown={(e) => handleKeyDown("lower", e)}
-              placeholder="e.g. 200,000"
-              className={`w-full pl-7 pr-3 py-2.5 sm:py-2 text-base sm:text-sm border rounded-md bg-white text-brand-primary placeholder:text-brand-muted/50 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent ${
-                autoField === "lower" ? "border-brand-accent/40 bg-brand-bg" : "border-brand-border"
-              }`}
-            />
-          </div>
+          <DollarInput
+            id="bracket-lower"
+            value={lowerStr}
+            onChange={setLowerStr}
+            onBlur={() => handleCommit("lower")}
+            onKeyDown={(e) => handleKeyDown("lower", e)}
+            placeholder="e.g. 200,000"
+            className={autoField === "lower" ? computedFieldClass : undefined}
+          />
         </div>
 
         {/* Summary */}

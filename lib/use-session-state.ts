@@ -17,6 +17,12 @@ export function useSessionState<T>(
   options?: {
     serialize?: (v: T) => string;
     deserialize?: (s: string) => T;
+    /**
+     * Checks a restored value before it is used. Stored data can come from an
+     * older build with a different shape; return a safe value (dropping what
+     * is invalid) so a stale session can never crash the page.
+     */
+    sanitize?: (v: unknown) => T;
   },
 ): [T, React.Dispatch<React.SetStateAction<T>>] {
   const serialize = options?.serialize ?? JSON.stringify;
@@ -29,11 +35,14 @@ export function useSessionState<T>(
   useEffect(() => {
     try {
       const stored = sessionStorage.getItem(key);
-      // Deliberate: sessionStorage is an external store that can only be read
-      // after mount (see the note above), so this one-time load is a setState
-      // in an effect by design.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (stored !== null) setValue(deserialize(stored));
+      if (stored !== null) {
+        const parsed = deserialize(stored);
+        // Deliberate: sessionStorage is an external store that can only be read
+        // after mount (see the note above), so this one-time load is a setState
+        // in an effect by design.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setValue(options?.sanitize ? options.sanitize(parsed) : parsed);
+      }
     } catch {
       // Storage unavailable — keep initialValue
     }

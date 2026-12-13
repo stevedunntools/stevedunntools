@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildSchedule, ScheduleInput } from "./schedule";
+import { buildSchedule, scheduleToDelimited, ScheduleInput } from "./schedule";
 
 function input(overrides: Partial<ScheduleInput>): ScheduleInput {
   return {
@@ -489,5 +489,32 @@ describe("buildSchedule — quarterly and custom frequencies", () => {
     expect(result.calculatedPayment).toBeCloseTo(annuityPayment(100000, r, 4), 2);
     expect(result.schedule[0].label).toBe("Payment 1");
     expect(result.periodDays).toBe(73);
+  });
+});
+
+describe("scheduleToDelimited", () => {
+  const plain = buildSchedule(input({ totalSettlement: 30000, numPayments: 3 }));
+
+  it("writes a CSV with plain numbers and a totals row", () => {
+    const csv = scheduleToDelimited(plain.schedule, plain.summary, false, ",");
+    const lines = csv.trimEnd().split("\n");
+    expect(lines[0]).toBe("Payment,Amount,Balance");
+    expect(lines).toHaveLength(plain.schedule.length + 2);
+    expect(lines[1].split(",").slice(1)).toEqual(["10000.00", "20000.00"]);
+    expect(lines[lines.length - 1]).toBe("Total,30000.00,");
+  });
+
+  it("adds principal and interest columns when the schedule carries interest", () => {
+    const withInterest = buildSchedule(input({ totalSettlement: 30000, numPayments: 3, interestScope: "installments", annualRate: 6 }));
+    const tsv = scheduleToDelimited(withInterest.schedule, withInterest.summary, true, "\t");
+    const lines = tsv.trimEnd().split("\n");
+    expect(lines[0]).toBe("Payment\tAmount\tPrincipal\tInterest\tBalance");
+    expect(lines[1].split("\t")).toHaveLength(5);
+    expect(lines[lines.length - 1].split("\t")[3]).toBe(withInterest.summary.totalInterest.toFixed(2));
+  });
+
+  it("quotes a label that contains a comma", () => {
+    const csv = scheduleToDelimited([{ label: "Up-front, day 10", payment: 5, principal: 5, interest: 0, balance: 0 }], plain.summary, false, ",");
+    expect(csv.split("\n")[1]).toBe('"Up-front, day 10",5.00,0.00');
   });
 });

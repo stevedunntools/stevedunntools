@@ -126,3 +126,111 @@ export function nextRoundFor(offers: Offer[]): number {
   }
   return lastRound + 1;
 }
+
+// ---------------------------------------------------------------------------
+// Restoring offers: from a saved session, this device, or an exported file
+// ---------------------------------------------------------------------------
+
+function isFiniteNumber(v: unknown): v is number {
+  return typeof v === "number" && Number.isFinite(v);
+}
+
+/**
+ * Keep only well-formed offers from stored data. Anything else (a shape from
+ * an older build, a hand-edited file) is dropped rather than crashing the
+ * chart. Never throws.
+ */
+export function sanitizeOffers(data: unknown): Offer[] {
+  if (!Array.isArray(data)) return [];
+  const offers: Offer[] = [];
+  for (const item of data) {
+    if (typeof item !== "object" || item === null) continue;
+    const o = item as Record<string, unknown>;
+    if (typeof o.id !== "string" || o.id === "") continue;
+    if (!isFiniteNumber(o.round) || !Number.isInteger(o.round) || o.round < 1) continue;
+    if (o.party !== "plaintiff" && o.party !== "defendant") continue;
+    if (o.type === "number" && isFiniteNumber(o.value)) {
+      offers.push({ id: o.id, round: o.round, party: o.party, type: "number", value: o.value, low: 0, high: 0 });
+    } else if (o.type === "bracket" && isFiniteNumber(o.low) && isFiniteNumber(o.high) && o.low < o.high) {
+      offers.push({ id: o.id, round: o.round, party: o.party, type: "bracket", value: 0, low: o.low, high: o.high });
+    }
+  }
+  return offers;
+}
+
+export interface ImportedNegotiation {
+  offers: Offer[];
+  settlement: number | null;
+}
+
+/**
+ * Read a file produced by "Export as JSON" back into offers. Returns null
+ * when the text is not one of this tool's exports or holds no usable offers.
+ * A party can have only one offer per round; later duplicates are ignored.
+ */
+export function parseImport(text: string, makeId: () => string): ImportedNegotiation | null {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (typeof data !== "object" || data === null) return null;
+  const file = data as Record<string, unknown>;
+  if (!Array.isArray(file.offers)) return null;
+
+  const offers: Offer[] = [];
+  const seen = new Set<string>();
+  for (const item of file.offers) {
+    if (typeof item !== "object" || item === null) continue;
+    const e = item as Record<string, unknown>;
+    const [clean] = sanitizeOffers([
+      e.type === "number"
+        ? { id: "x", round: e.round, party: e.party, type: "number", value: e.amount }
+        : { id: "x", round: e.round, party: e.party, type: "bracket", low: e.low, high: e.high },
+    ]);
+    if (!clean) continue;
+    const slot = `${clean.round}:${clean.party}`;
+    if (seen.has(slot)) continue;
+    seen.add(slot);
+    offers.push({ ...clean, id: makeId() });
+  }
+  if (offers.length === 0) return null;
+  return { offers, settlement: isFiniteNumber(file.settlementAmount) ? file.settlementAmount : null };
+}
+
+// ---------------------------------------------------------------------------
+// Offer history: movement and remaining gap
+// ---------------------------------------------------------------------------
+
+export interface HistoryRow {
+  offer: Offer;
+  /**
+   * Change from this party's previous offer, signed so that a positive number
+   * is movement toward the other side (a plaintiff coming down, a defendant
+   * coming up). Null for a party's first offer. Brackets use their midpoint.
+   */
+  move: number | null;
+  /** Distance to the other side's latest position once this offer is made; null until both have offered. */
+  gap: number | null;
+}
+
+/** Offers in the order they were made (by round, plaintiff first), with each one's movement and the gap it leaves. */
+export function historyRows(offers: Offer[]): HistoryRow[] {
+  const sorted = [...offers].sort(
+    (a, b) => a.round - b.round || (a.party === b.party ? 0 : a.party === "plaintiff" ? -1 : 1),
+  );
+  const latest: Record<Party, number | null> = { plaintiff: null, defendant: null };
+  return sorted.map((offer) => {
+    const position = offerValues(offer).mid;
+    const previous = latest[offer.party];
+    const other = latest[offer.party === "plaintiff" ? "defendant" : "plaintiff"];
+    const toward = offer.party === "plaintiff" ? -1 : 1;
+    latest[offer.party] = position;
+    return {
+      offer,
+      move: previous === null ? null : (position - previous) * toward,
+      gap: other === null ? null : latest.plaintiff! - latest.defendant!,
+    };
+  });
+}

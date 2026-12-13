@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { toolCategory } from "@/lib/navigation";
-import { categorySlug } from "@/lib/tools";
+import { TOOLS, categorySlug, toolHref } from "@/lib/tools";
+import { categoryStyles } from "@/lib/category-styles";
 
 interface ToolPageHeaderProps {
   /** Tool route, e.g. "/tools/bracket-generator" — used to look up the category label. */
@@ -18,6 +19,9 @@ export default function ToolPageHeader({
 }: ToolPageHeaderProps) {
   const category = toolCategory(href);
   const slug = categorySlug(category);
+  const tool = TOOLS.find((t) => toolHref(t.slug) === href);
+  const styles = tool ? categoryStyles[tool.category] : null;
+  const Icon = tool?.icon;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -67,7 +71,7 @@ export default function ToolPageHeader({
             <li>
               <Link
                 href={`/tools#${slug}`}
-                className="text-brand-accent-text hover:underline"
+                className={`${styles ? styles.iconColor : "text-brand-accent-text"} font-medium hover:underline`}
               >
                 {category}
               </Link>
@@ -76,7 +80,14 @@ export default function ToolPageHeader({
             <li aria-current="page">{title}</li>
           </ol>
         </nav>
-        <h1 className="text-3xl font-bold text-brand-primary">{title}</h1>
+        <div className="flex items-center gap-3">
+          {Icon && styles && (
+            <span className={`shrink-0 w-11 h-11 rounded-lg ${styles.iconBgStatic} flex items-center justify-center print:hidden`}>
+              <Icon className={`h-6 w-6 ${styles.iconColor}`} aria-hidden="true" />
+            </span>
+          )}
+          <h1 className="text-3xl font-bold text-brand-primary">{title}</h1>
+        </div>
         <p className="mt-2 text-brand-muted max-w-2xl">{description}</p>
       </div>
     </div>

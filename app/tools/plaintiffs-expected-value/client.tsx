@@ -2,7 +2,7 @@
 
 import ClearAllButton from "@/components/clear-all-button";
 import ToolCard from "@/components/tool-card";
-import { calculateExpectedValue } from "./calculate";
+import { calculateExpectedValue, expectedValueSensitivity } from "./calculate";
 import PrintInputs from "@/components/print-inputs";
 import Link from "next/link";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
@@ -42,6 +42,8 @@ export default function PlaintiffsExpectedValueClient() {
   const years = parseNumNonNeg(yearsToPayment);
 
   const { probabilityAdjusted, discountedValue, expectedValue } = calculateExpectedValue({ damages: dmg, probabilityPct: probability, yearsToPayment: years, discountRatePct: discountRate, fees: f, litigationCosts: lit, intangibleCosts: intang });
+
+  const sensitivity = expectedValueSensitivity({ damages: dmg, probabilityPct: probability, yearsToPayment: years, discountRatePct: discountRate, fees: f, litigationCosts: lit, intangibleCosts: intang });
 
   const hasAny =
     damages !== "" ||
@@ -209,6 +211,24 @@ export default function PlaintiffsExpectedValueClient() {
                   />
                 </tbody>
               </table>
+            </ToolCard>
+
+          <ToolCard title="At Other Probabilities">
+              <table className="w-full text-sm">
+                <tbody>
+                  {sensitivity.map((row) => (
+                    <Row
+                      key={row.pct}
+                      label={`${row.pct}%`}
+                      value={hydrated && hasAny ? row.value : "—"}
+                      bold={row.pct === probability}
+                    />
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-3 text-xs text-brand-muted">
+                The expected value at other chances of success, with every other input unchanged.
+              </p>
             </ToolCard>
         </ResultsShell>
       </div>

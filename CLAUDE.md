@@ -23,6 +23,9 @@ stevedunntools.com is a Next.js site of settlement calculators, deployed by Verc
 - Dates: `lib/date-utils.ts` (federal holidays, business days, `parseTextDate`, `formatLongDate`).
 - Charts: constants and helpers in `lib/chart-utils.ts`. Round counts are capped (`MAX_PROJECTED_ROUND`, `MAX_CHART_ROUNDS`) and payment schedules stop at `MAX_INSTALLMENTS`, so a typo cannot hang the page.
 - Row ids come from `makeId()` in `lib/id.ts`, not `crypto.randomUUID()` directly.
+- Lists restored from sessionStorage (offers, up-front payments, mitigation jobs) pass a `sanitize` function to `useSessionState`, so data saved by an older build is cleaned up instead of crashing the page. Do the same for any new list-shaped state.
+- `useDeviceBackup` (`lib/use-device-backup.ts`) is the only use of localStorage: the Visualizer's opt-in "Remember this negotiation on this device". It is off by default and the privacy page describes it; keep the two in step.
+- Category tints live in `lib/category-styles.ts`, shared by the home cards, the `/tools` directory (`ToolDirectory`) and the tool page header.
 
 ## Color
 
