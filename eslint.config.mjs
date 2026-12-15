@@ -21,6 +21,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The phone app is a separate project with its own lint setup.
+    "mobile/**",
   ]),
 ]);
 

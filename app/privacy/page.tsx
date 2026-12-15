@@ -82,6 +82,32 @@ export default function PrivacyPage() {
             process your data.
           </p>
 
+          <h2 id="app" className="text-lg font-semibold text-brand-primary pt-2">
+            The Phone App
+          </h2>
+          <p>
+            This policy also covers the Steve Dunn Mediation Tools app for
+            iPhone and Android. The app does not collect, store, or transmit
+            any personal information. It has no account, no sign-in, no
+            advertising, and no analytics or tracking of any kind; the
+            analytics described above apply to this website only.
+          </p>
+          <p>
+            All calculations run entirely on your device. What you enter is
+            kept only while the app is open and is gone when you close it. The
+            one exception is the same choice as on this site: the Negotiation
+            Visualizer&apos;s &ldquo;Remember this negotiation on this
+            device&rdquo; switch, off by default, keeps your offers on your
+            own device until you turn it off or clear them. Nothing is sent to
+            us.
+          </p>
+          <p>
+            If you share a PDF report from the app, it is handed to your
+            device&apos;s share sheet and goes only where you choose to send
+            it. Links in the app open in your web browser, and the websites
+            they lead to have their own privacy policies.
+          </p>
+
           <h2 className="text-lg font-semibold text-brand-primary pt-2">
             Changes to This Policy
           </h2>

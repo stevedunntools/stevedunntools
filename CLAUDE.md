@@ -45,3 +45,11 @@ Every "Book a mediation" link goes through `BookingLink` with a `placement`, whi
 - **Employment damages:** liquidated damages compute on net (post-mitigation) back pay.
 - **Payment Over Time:** interest accrues on the unpaid balance from the chosen start. There is no "interest on all payments" option, because an at-signing payment cannot accrue interest; do not bring it back.
 - **The tax estimator is a rough guess by design**, on 2026 data with each state's source cited in `tax-data.ts`.
+
+## The phone app (`mobile/`)
+
+`mobile/` is a separate Expo (React Native) project for the iPhone and Android app; see `mobile/README.md` and `mobile/STORE_PREP.md`. It is excluded from the website's TypeScript, ESLint, Vitest and Vercel deploy.
+
+- **The app imports this site's math, registry and explanation text directly** (`lib/`, each tool's `calculate.ts` / `logic.ts` / `schedule.ts`, `lib/tools.ts`, `lib/tool-content.ts`). Changing those changes the app at its next build, so keep them free of React and browser APIs.
+- Text that exists in both places and must be changed by hand in each: the privacy policy (`app/privacy/page.tsx`, section "The Phone App", and `mobile/src/content/legal.ts`), the about and disclaimer text, and the tax estimator's disclaimer and sources.
+- The app has no analytics, no JSON import or export, and no CSV or clipboard export; its only way of sharing is the PDF report. These are Steve's decisions.

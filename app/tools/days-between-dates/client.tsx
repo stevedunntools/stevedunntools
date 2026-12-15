@@ -7,7 +7,8 @@ import { useMemo } from "react";
 import { useSessionState, clearSessionKeys, dateSerializer, useHydrated } from "@/lib/use-session-state";
 import { Card, CardContent } from "@/components/ui/card";
 import DateInput from "@/components/date-input";
-import { addMonthsClamped, formatLongDate } from "@/lib/date-utils";
+import { formatLongDate } from "@/lib/date-utils";
+import { daysBetween, formatDuration } from "./calculate";
 import MobileResultBar from "@/components/mobile-result-bar";
 
 export default function DaysBetweenDatesClient() {
@@ -16,66 +17,10 @@ export default function DaysBetweenDatesClient() {
   const [endDate, setEndDate] = useSessionState<Date | null>("tool:days-between:end", null, dateSerializer);
   const [includeEndDay, setIncludeEndDay] = useSessionState("tool:days-between:includeEndDay", false);
 
-  const result = useMemo(() => {
-    if (!startDate || !endDate) return null;
-
-    // Ensure start <= end
-    const [earlier, later] =
-      startDate <= endDate ? [startDate, endDate] : [endDate, startDate];
-
-    // Normalize to noon to avoid DST edge cases
-    const earlierNoon = new Date(earlier.getFullYear(), earlier.getMonth(), earlier.getDate(), 12);
-    const laterNoon = new Date(later.getFullYear(), later.getMonth(), later.getDate(), 12);
-
-    // Total days
-    const msPerDay = 1000 * 60 * 60 * 24;
-    let totalDays = Math.round(
-      (laterNoon.getTime() - earlierNoon.getTime()) / msPerDay
-    );
-    if (includeEndDay) totalDays += 1;
-
-    // Years + months + days. Counting the end day inclusively is the same as
-    // measuring the exclusive span to the day after the end date — computing
-    // it that way keeps month-length borrowing consistent instead of bolting
-    // +1 day onto an exclusive breakdown after the fact.
-    const breakdownEnd = includeEndDay
-      ? new Date(later.getFullYear(), later.getMonth(), later.getDate() + 1)
-      : later;
-
-    // Whole months = the most that can be added to the start (day-of-month
-    // clamped, as calendars do) without passing the end; days = what's left.
-    // Borrowing a month's length instead can go negative (Jan 31 → Mar 1).
-    let wholeMonths =
-      (breakdownEnd.getFullYear() - earlier.getFullYear()) * 12 +
-      (breakdownEnd.getMonth() - earlier.getMonth());
-    while (wholeMonths > 0 && addMonthsClamped(earlier, 0, wholeMonths) > breakdownEnd) wholeMonths -= 1;
-    const anchor = addMonthsClamped(earlier, 0, wholeMonths);
-    const dys = Math.round(
-      (new Date(breakdownEnd.getFullYear(), breakdownEnd.getMonth(), breakdownEnd.getDate(), 12).getTime() -
-        new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate(), 12).getTime()) /
-        msPerDay
-    );
-    const yrs = Math.floor(wholeMonths / 12);
-    const mos = wholeMonths % 12;
-
-    // Total months + remaining days
-    const totalMonths = yrs * 12 + mos;
-
-    // Weeks + remaining days
-    const weeks = Math.floor(totalDays / 7);
-    const remainingDays = totalDays % 7;
-
-    return {
-      totalDays,
-      years: yrs,
-      months: mos,
-      days: dys,
-      totalMonths,
-      monthsDays: dys,
-      weeks,
-      weeksDays: remainingDays,
-    };
-  }, [startDate, endDate, includeEndDay]);
+  const result = useMemo(
+    () => (startDate && endDate ? daysBetween(startDate, endDate, includeEndDay) : null),
+    [startDate, endDate, includeEndDay],
+  );
 
   function clearAll() {
     setStartDate(null);
@@ -89,14 +34,6 @@ export default function DaysBetweenDatesClient() {
   // Gate the results column until mounted so session-restored values don't
   // flash stale headline numbers on first paint.
   const displayResult = hydrated ? result : null;
-
-  function formatDuration(parts: { value: number; label: string }[]): string {
-    const nonZero = parts.filter((p) => p.value > 0);
-    if (nonZero.length === 0) return "0 days";
-    return nonZero
-      .map((p) => `${p.value} ${p.value === 1 ? p.label.replace(/s$/, "") : p.label}`)
-      .join(", ");
-  }
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">

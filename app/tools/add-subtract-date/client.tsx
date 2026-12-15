@@ -7,12 +7,11 @@ import { useMemo } from "react";
 import { useSessionState, clearSessionKeys, dateSerializer, useHydrated } from "@/lib/use-session-state";
 import { Card, CardContent } from "@/components/ui/card";
 import DateInput from "@/components/date-input";
-import { addBusinessDays, addMonthsClamped, countBusinessDays, formatLongDate } from "@/lib/date-utils";
+import { formatLongDate } from "@/lib/date-utils";
+import { addSubtractDate, parseCount, type Direction, type HolidayMode } from "./calculate";
 import { textFieldClass as inputClass, selectFieldClass as selectClass } from "@/lib/field-styles";
 import MobileResultBar from "@/components/mobile-result-bar";
 
-type Direction = "add" | "subtract";
-type HolidayMode = "federal" | "weekends-only";
 
 export default function AddSubtractDateClient() {
   const hydrated = useHydrated();
@@ -25,65 +24,22 @@ export default function AddSubtractDateClient() {
   const [businessDays, setBusinessDays] = useSessionState("tool:add-subtract:businessDays", false);
   const [holidayMode, setHolidayMode] = useSessionState<HolidayMode>("tool:add-subtract:holidayMode", "federal");
 
-  const result = useMemo(() => {
-    if (!startDate) return null;
-
-    // Durations are magnitudes — the Add/Subtract toggle supplies the sign.
-    // A typed "-5" would otherwise double-negate under Subtract.
-    const yrs = Math.max(0, parseInt(years) || 0);
-    const mos = Math.max(0, parseInt(months) || 0);
-    const wks = Math.max(0, parseInt(weeks) || 0);
-    const dys = Math.max(0, parseInt(days) || 0);
-
-    if (yrs === 0 && mos === 0 && wks === 0 && dys === 0) return null;
-
-    // The business-day walk and summary count iterate day by day; an absurd
-    // span (millions of days) would hang the page mid-render.
-    const approxDays = yrs * 366 + mos * 31 + wks * 7 + dys;
-    if (approxDays > 36600) return { tooLarge: true as const };
-
-    const sign = direction === "add" ? 1 : -1;
-
-    // Start by adding/subtracting years and months (calendar-based,
-    // clamped so Jan 31 + 1 month lands on Feb 28/29, not Mar 2/3)
-    let resultDate = addMonthsClamped(startDate, sign * yrs, sign * mos);
-
-    // Add/subtract weeks as calendar days
-    resultDate.setDate(resultDate.getDate() + sign * wks * 7);
-
-    // Add/subtract days
-    if (businessDays && dys > 0) {
-      const excludeHolidays = holidayMode === "federal";
-      resultDate = addBusinessDays(resultDate, sign * dys, excludeHolidays);
-    } else {
-      resultDate.setDate(resultDate.getDate() + sign * dys);
-    }
-
-    // Normalize to noon to avoid DST edge cases
-    const startNoon = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate(), 12);
-    const resultNoon = new Date(resultDate.getFullYear(), resultDate.getMonth(), resultDate.getDate(), 12);
-
-    // Count calendar days between start and result
-    const msPerDay = 1000 * 60 * 60 * 24;
-    const totalCalendarDays = Math.abs(
-      Math.round((resultNoon.getTime() - startNoon.getTime()) / msPerDay)
-    );
-
-    // Count business days between start and result
-    const excludeHolidays = holidayMode === "federal";
-    const totalBizDays = countBusinessDays(
-      startDate <= resultDate ? startDate : resultDate,
-      startDate <= resultDate ? resultDate : startDate,
-      excludeHolidays
-    );
-
-    return {
-      tooLarge: false as const,
-      date: resultDate,
-      totalCalendarDays,
-      totalBusinessDays: totalBizDays,
-    };
-  }, [startDate, direction, years, months, weeks, days, businessDays, holidayMode]);
+  const result = useMemo(
+    () =>
+      startDate
+        ? addSubtractDate({
+            startDate,
+            direction,
+            years: parseCount(years),
+            months: parseCount(months),
+            weeks: parseCount(weeks),
+            days: parseCount(days),
+            businessDays,
+            holidayMode,
+          })
+        : null,
+    [startDate, direction, years, months, weeks, days, businessDays, holidayMode],
+  );
 
   function clearAll() {
     setStartDate(null);
