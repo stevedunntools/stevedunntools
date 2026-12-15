@@ -26,7 +26,9 @@ Source: https://support.google.com/googleplay/android-developer/answer/14151465
 ## 2. Decisions already made
 
 - **Store name:** Steve Dunn Mediation Tools (26 characters; both stores allow 30)
-- **Name under the icon:** Dunn Tools
+- **Name under the icon:** Mediation Tools (15 characters; an iPhone may cut it
+  short, so check it on the first TestFlight build and shorten it to
+  "Mediation" if it shows as "Mediation To…")
 - **Apple subtitle:** Negotiation & settlement math
 - **App ID (permanent):** `com.stevedunntools.app` on both stores
 - **Price:** free, no ads, no in-app purchases
@@ -216,6 +218,6 @@ https://docs.expo.dev/submit/ios/ , https://docs.expo.dev/submit/android/
 
 ## Not yet verified on a real device
 
-Listed so nothing is forgotten before submitting: the PDF reports;
-everything on Android (no Android device has run the
-app yet); iPad layout.
+Listed so nothing is forgotten before submitting: everything on Android (no
+Android device has run the app yet), and the iPad layout. The PDF reports were
+checked on Steve's iPhone on December 15, 2026.
