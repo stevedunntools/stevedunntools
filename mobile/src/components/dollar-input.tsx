@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { StyleSheet, Text, TextInput, View } from "react-native";
 import { commaFmt } from "@web/lib/format";
 import { useReport } from "@/lib/report";
 import { useTheme } from "@/theme";
@@ -13,18 +13,13 @@ interface DollarInputProps {
   label: string;
   /** Tinted to show the app filled this field in, not the user. */
   computed?: boolean;
-  /**
-   * Adds a "+/−" button. The phone number pad has no minus key, and a few
-   * tools (offers in a negotiation) legitimately take negative amounts.
-   */
-  allowNegative?: boolean;
 }
 
 /**
  * A dollar amount field: number pad, "$" prefix, and commas added as you
  * type using the website's own formatter, so both accept the same input.
  */
-export function DollarInput({ value, onChange, placeholder, label, computed, allowNegative }: DollarInputProps) {
+export function DollarInput({ value, onChange, placeholder, label, computed }: DollarInputProps) {
   const { colors } = useTheme();
   const doneBarId = useDoneBarId();
   const [focused, setFocused] = useState(false);
@@ -58,17 +53,6 @@ export function DollarInput({ value, onChange, placeholder, label, computed, all
         accessibilityLabel={label}
         style={[styles.input, { color: colors.text }]}
       />
-      {allowNegative ? (
-        <Pressable
-          onPress={() => onChange(value.startsWith("-") ? value.slice(1) : `-${value}`)}
-          accessibilityRole="button"
-          accessibilityLabel={`${label}: make ${value.startsWith("-") ? "positive" : "negative"}`}
-          hitSlop={8}
-          style={[styles.sign, { borderColor: colors.border }]}
-        >
-          <Text style={[styles.signText, { color: colors.muted }]}>+/−</Text>
-        </Pressable>
-      ) : null}
     </View>
   );
 }
@@ -83,7 +67,5 @@ const styles = StyleSheet.create({
     minHeight: 48,
   },
   prefix: { fontSize: 17, marginRight: 6 },
-  sign: { borderWidth: 1, borderRadius: 8, paddingHorizontal: 8, minHeight: 32, justifyContent: "center" },
-  signText: { fontSize: 14, fontWeight: "500" },
   input: { flex: 1, fontSize: 17, paddingVertical: 10, fontVariant: ["tabular-nums"] },
 });

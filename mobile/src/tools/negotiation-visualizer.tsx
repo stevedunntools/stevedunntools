@@ -201,7 +201,6 @@ export default function NegotiationVisualizer() {
                 setInputError(null);
               }}
               placeholder="e.g. 500,000"
-              allowNegative
             />
           </Field>
         ) : (
@@ -215,7 +214,6 @@ export default function NegotiationVisualizer() {
                   setInputError(null);
                 }}
                 placeholder="e.g. 200,000"
-                allowNegative
               />
             </Field>
             <Field label="Bracket high end">
@@ -227,7 +225,6 @@ export default function NegotiationVisualizer() {
                   setInputError(null);
                 }}
                 placeholder="e.g. 400,000"
-                allowNegative
               />
             </Field>
           </>

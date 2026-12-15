@@ -281,10 +281,10 @@ export default function ConvergenceCalculator() {
           <Text accessibilityRole="header" style={[styles.partyName, { color: colors.text }]}>Plaintiff</Text>
         </View>
         <Field label="Offer 1">
-          <DollarInput label="Plaintiff offer 1" value={p1Str} onChange={setP1Str} placeholder="e.g. 500,000" allowNegative />
+          <DollarInput label="Plaintiff offer 1" value={p1Str} onChange={setP1Str} placeholder="e.g. 500,000" />
         </Field>
         <Field label="Offer 2">
-          <DollarInput label="Plaintiff offer 2" value={p2Str} onChange={setP2Str} placeholder="e.g. 400,000" allowNegative />
+          <DollarInput label="Plaintiff offer 2" value={p2Str} onChange={setP2Str} placeholder="e.g. 400,000" />
         </Field>
       </Card>
 
@@ -294,17 +294,17 @@ export default function ConvergenceCalculator() {
           <Text accessibilityRole="header" style={[styles.partyName, { color: colors.text }]}>Defendant</Text>
         </View>
         <Field label="Offer 1">
-          <DollarInput label="Defendant offer 1" value={d1Str} onChange={setD1Str} placeholder="e.g. 50,000" allowNegative />
+          <DollarInput label="Defendant offer 1" value={d1Str} onChange={setD1Str} placeholder="e.g. 50,000" />
         </Field>
         <Field label="Offer 2">
-          <DollarInput label="Defendant offer 2" value={d2Str} onChange={setD2Str} placeholder="e.g. 150,000" allowNegative />
+          <DollarInput label="Defendant offer 2" value={d2Str} onChange={setD2Str} placeholder="e.g. 150,000" />
         </Field>
       </Card>
 
       {data ? (
         <Card>
           <Field label="Desired settlement number (optional)">
-            <DollarInput label="Desired settlement number" value={desiredStr} onChange={setDesiredStr} placeholder="e.g. 250,000" allowNegative />
+            <DollarInput label="Desired settlement number" value={desiredStr} onChange={setDesiredStr} placeholder="e.g. 250,000" />
             <Note>
               See what the moves would have to look like to land somewhere other than the projected intersection, in
               the same number of moves.
