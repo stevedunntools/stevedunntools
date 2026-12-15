@@ -28,6 +28,8 @@ calculation code, tool list and explanation text directly (see
   Visualizer's opt-in "Remember" switch (`src/lib/use-device-backup.ts`).
 - `assets/images/` placeholder icon and splash, drawn from the website's
   bar-chart logo. `eas.json` holds the store build settings.
+- `STORE_PREP_IPHONE.md` and `STORE_PREP_ANDROID.md` Steve's checklists for
+  getting the app into each store, with the listing text.
 
 ## Checks
 

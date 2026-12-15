@@ -48,7 +48,7 @@ Every "Book a mediation" link goes through `BookingLink` with a `placement`, whi
 
 ## The phone app (`mobile/`)
 
-`mobile/` is a separate Expo (React Native) project for the iPhone and Android app; see `mobile/README.md` and `mobile/STORE_PREP.md`. It is excluded from the website's TypeScript, ESLint, Vitest and Vercel deploy.
+`mobile/` is a separate Expo (React Native) project for the iPhone and Android app; see `mobile/README.md`, and `mobile/STORE_PREP_IPHONE.md` and `mobile/STORE_PREP_ANDROID.md` for the store checklists. It is excluded from the website's TypeScript, ESLint, Vitest and Vercel deploy.
 
 - **The app imports this site's math, registry and explanation text directly** (`lib/`, each tool's `calculate.ts` / `logic.ts` / `schedule.ts`, `lib/tools.ts`, `lib/tool-content.ts`). Changing those changes the app at its next build, so keep them free of React and browser APIs.
 - Text that exists in both places and must be changed by hand in each: the privacy policy (`app/privacy/page.tsx`, section "The Phone App", and `mobile/src/content/legal.ts`), the about and disclaimer text, and the tax estimator's disclaimer and sources.
