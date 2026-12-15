@@ -325,10 +325,10 @@ export default function PaymentOverTime() {
               <View key={i} style={[styles.tableRowWrap, { borderBottomColor: colors.border }]}>
                 <View style={styles.tableRowInner}>
                   <Text style={[styles.cellLabel, { color: colors.text }]}>{row.label}</Text>
-                  <Text style={[styles.cell, styles.amount, { color: colors.text }]}>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, styles.amount, { color: colors.text }]}>
                     {row.payment > 0 ? fmt(row.payment) : "—"}
                   </Text>
-                  <Text style={[styles.cell, { color: colors.muted }]}>{fmt(row.balance)}</Text>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, { color: colors.muted }]}>{fmt(row.balance)}</Text>
                 </View>
                 {showInterest ? (
                   <Text style={[styles.split, { color: colors.muted }]}>
@@ -381,8 +381,9 @@ const styles = StyleSheet.create({
   tableRowWrap: { paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth },
   tableRowInner: { flexDirection: "row", gap: 8 },
   head: { fontWeight: "500" },
-  cellLabel: { flex: 1.1, fontSize: 14 },
-  cell: { flex: 1, fontSize: 14, textAlign: "right", fontVariant: ["tabular-nums"] },
+  cellLabel: { flex: 0.8, fontSize: 14 },
+  // Amounts get the room; a figure that still does not fit shrinks slightly instead of wrapping.
+  cell: { flex: 1.15, fontSize: 14, textAlign: "right", fontVariant: ["tabular-nums"] },
   amount: { fontWeight: "600" },
   split: { fontSize: 12, marginTop: 2 },
   showAll: { minHeight: 44, alignItems: "center", justifyContent: "center" },

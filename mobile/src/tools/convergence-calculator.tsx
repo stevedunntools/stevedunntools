@@ -424,18 +424,18 @@ export default function ConvergenceCalculator() {
                     {row.round}
                     {row.round > 2 ? <Text style={{ color: colors.muted }}> proj.</Text> : null}
                   </Text>
-                  <Text style={[styles.cell, { color: colors.text }]}>{fmt(Math.round(row.plaintiff))}</Text>
-                  <Text style={[styles.cell, { color: colors.text }]}>{fmt(Math.round(row.defendant))}</Text>
-                  <Text style={[styles.cell, { color: colors.muted }]}>{fmt(Math.round(row.gap))}</Text>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, { color: colors.text }]}>{fmt(Math.round(row.plaintiff))}</Text>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, { color: colors.text }]}>{fmt(Math.round(row.defendant))}</Text>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, { color: colors.muted }]}>{fmt(Math.round(row.gap))}</Text>
                 </View>
               ))}
               {data.intersectRound % 1 !== 0 ? (
                 <View style={[styles.row, { borderBottomColor: colors.border }]}>
                   <Text style={[styles.roundCell, styles.meet, { color: colors.success }]}>{data.intersectRound.toFixed(1)} meet</Text>
-                  <Text style={[styles.cell, styles.meet, styles.meetValue, { color: colors.success }]}>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, styles.meet, styles.meetValue, { color: colors.success }]}>
                     {fmt(Math.round(data.intersectValue))}
                   </Text>
-                  <Text style={[styles.cell, { color: colors.muted }]}>{fmt(0)}</Text>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, { color: colors.muted }]}>{fmt(0)}</Text>
                 </View>
               ) : null}
               <Note>Rounds after 2 are projected from each side’s first move.</Note>
