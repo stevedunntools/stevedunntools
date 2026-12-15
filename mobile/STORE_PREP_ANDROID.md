@@ -37,7 +37,7 @@ Source: https://support.google.com/googleplay/android-developer/answer/14151465
 ## 3. Decisions already made
 
 - **Store name:** Steve Dunn Mediation Tools (26 characters; Google allows 30)
-- **Name under the icon:** Mediation Tools
+- **Name under the icon:** Mediation
 - **Package name (permanent):** `com.stevedunntools.app`
 - **Price:** free, no ads, no in-app purchases
 - **Devices:** Android phones and tablets; light and dark mode

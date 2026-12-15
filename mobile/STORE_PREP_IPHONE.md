@@ -21,9 +21,8 @@ Expo account and the one-time set-up) only need doing once.
 
 - **Store name:** Steve Dunn Mediation Tools (26 characters; Apple allows 30)
 - **Subtitle:** Negotiation & settlement math
-- **Name under the icon:** Mediation Tools. At 15 characters an iPhone may cut
-  it short. Check it on the first TestFlight build (step 6); if it shows as
-  "Mediation To…", ask Claude to shorten it to "Mediation".
+- **Name under the icon:** Mediation ("Mediation Tools" was cut short on the
+  iPhone home screen in the first TestFlight build)
 - **Bundle ID (permanent):** `com.stevedunntools.app`
 - **Price:** free, no ads, no in-app purchases
 - **Devices:** iPhone and iPad; light and dark mode
@@ -70,7 +69,7 @@ roughly 15 to 30 minutes. `eas submit` uploads it to Apple.
 The build appears in **TestFlight** 10 to 15 minutes after uploading. Install
 the TestFlight app on your iPhone, open the build, and check:
 
-- the name under the icon (see section 2);
+- the name under the icon;
 - the icon and the opening screen;
 - a few tools, and Share as PDF.
 
@@ -201,8 +200,9 @@ If Apple rejects it, the message says why; bring it to Claude.
 
 ## Not yet verified on a real device
 
-The iPad layout. The PDF reports were checked on Steve's iPhone on
-December 15, 2026.
+The iPad layout. On Steve's iPhone, the PDF reports were checked in Expo Go
+on December 15, 2026, and the first TestFlight build (1.0.0, build 1) was
+checked for PDF sharing and the Visualizer's "Remember" switch.
 
 Sources for the build steps: https://docs.expo.dev/build/setup/ and
 https://docs.expo.dev/submit/ios/
