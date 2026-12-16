@@ -51,7 +51,7 @@ export default function ToolPageHeader({
   };
 
   return (
-    <div className="mb-8">
+    <div className="report-head mb-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

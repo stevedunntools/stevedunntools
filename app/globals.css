@@ -208,9 +208,187 @@
     width: 100% !important;
   }
 
-  /* Add branding to print */
   @page {
-    margin: 1.5cm;
+    size: letter;
+    margin: 0.75in;
+  }
+
+  /*
+   * Tool pages print as a report, in the same layout as the phone app's PDF
+   * (mobile/src/lib/report-html.ts): a ruled header, the inputs as a
+   * label/value list, the headline result in a box, each card as a titled
+   * section, tables that repeat their headings across pages, and a footer.
+   */
+  .tool-report {
+    max-width: none !important;
+    padding: 0 !important;
+    font-size: 11pt;
+    line-height: 1.4;
+    color: #2d3047;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .tool-report .report-brand {
+    margin-bottom: 10pt !important;
+    white-space: nowrap;
+  }
+
+  .tool-report .report-brand p {
+    font-size: 8.5pt;
+  }
+
+  .tool-report .report-head {
+    border-bottom: 2px solid #2d3047;
+    padding-bottom: 8pt;
+    margin-bottom: 14pt !important;
+  }
+
+  .tool-report .report-head h1 {
+    font-size: 18pt;
+    line-height: 1.25;
+  }
+
+  .tool-report .report-head p {
+    font-size: 9.5pt;
+    max-width: none;
+    margin-top: 4pt;
+  }
+
+  /* The page's column layout is for screens; the report is one column with its own spacing. */
+  .tool-report .gap-6 {
+    gap: 0 !important;
+  }
+
+  /* Each card becomes a section: a ruled heading, no box. */
+  .tool-report [data-slot="card"] {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    margin: 0 0 12pt !important;
+    /* A tall section may run on to the next page (rows and headings still stay whole). */
+    break-inside: auto !important;
+  }
+
+  .tool-report [data-slot="card-header"],
+  .tool-report [data-slot="card-content"] {
+    padding: 0 !important;
+  }
+
+  .tool-report [data-slot="card-title"],
+  .tool-report .report-inputs h2 {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #2d3047;
+    border-bottom: 0.75pt solid #d1d5db;
+    padding-bottom: 2pt;
+    margin-bottom: 4pt;
+    break-after: avoid;
+  }
+
+  .tool-report .report-inputs {
+    margin-bottom: 12pt;
+    break-inside: avoid;
+  }
+
+  /* The headline result: a bordered box with the label on the left and the figure on the right. */
+  .tool-report [data-slot="card"].border-brand-accent {
+    border: 1.5pt solid #4a90d9 !important;
+    border-radius: 6pt !important;
+    padding: 9pt 12pt !important;
+    margin-bottom: 14pt !important;
+    break-inside: avoid !important;
+  }
+
+  .tool-report [data-slot="card"].border-brand-accent [data-slot="card-content"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2pt 12pt;
+  }
+
+  .tool-report [data-slot="card"].border-brand-accent [data-slot="card-content"] > p:first-child {
+    font-size: 11pt;
+    margin: 0;
+  }
+
+  .tool-report [data-slot="card"].border-brand-accent [data-slot="card-content"] > p:nth-child(2) {
+    font-size: 18pt;
+    line-height: 1.2;
+    color: #2f6db3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tool-report [data-slot="card"].border-brand-accent [data-slot="card-content"] > :nth-child(n + 3) {
+    flex-basis: 100%;
+  }
+
+  /* Label/value tables. */
+  .tool-report table {
+    border-collapse: collapse;
+    font-size: 11pt;
+  }
+
+  .tool-report .report-inputs th {
+    text-align: left;
+    font-weight: normal;
+    color: #4b5563;
+    padding: 2.5pt 8pt 2.5pt 0;
+    vertical-align: top;
+  }
+
+  .tool-report .report-inputs td {
+    text-align: right;
+    padding: 2.5pt 0;
+    font-variant-numeric: tabular-nums;
+    vertical-align: top;
+  }
+
+  .tool-report tr {
+    break-inside: avoid;
+  }
+
+  /* Tables with column headings (schedules, projections): the headings repeat on every page. */
+  .tool-report thead {
+    display: table-header-group;
+  }
+
+  .tool-report table:has(thead) {
+    font-size: 10pt;
+  }
+
+  .tool-report thead th {
+    border-bottom: 0.75pt solid #2d3047 !important;
+  }
+
+  .tool-report table:has(thead) tbody td,
+  .tool-report table:has(thead) tbody th {
+    border-bottom: 0.5pt solid #e5e7eb;
+  }
+
+  /* A chosen option that is part of the result (hidden with the other labels by default). */
+  .tool-report label.report-keep {
+    display: flex !important;
+  }
+
+  /* A row of totals under a table stays a row. */
+  .tool-report .report-summary {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .tool-report svg {
+    max-width: 100%;
+  }
+
+  .tool-report .report-foot {
+    margin-top: 10pt;
+    padding-top: 6pt;
+    border-top: 0.75pt solid #d1d5db;
+    font-size: 8.5pt;
+    color: #6b7280;
   }
 }
 

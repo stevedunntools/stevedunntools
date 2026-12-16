@@ -508,6 +508,16 @@ export default function PaymentOverTimeClient() {
         </Card>
       )}
 
+      {/* Print-only headline, so the report opens with the total like the other tools */}
+      {hydrated && schedule.length > 0 && (
+        <Card className="hidden print:block bg-white border-brand-accent">
+          <CardContent>
+            <p className="text-sm text-brand-muted">Total paid</p>
+            <p className="font-bold">{fmt(summary.totalPaid)}</p>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Schedule */}
       {hydrated && schedule.length > 0 && (
         <Card id="tool-headline-result" className="bg-white border-brand-border">
@@ -559,7 +569,7 @@ export default function PaymentOverTimeClient() {
             </div>
 
             {/* Summary */}
-            <div className="mt-4 pt-4 border-t border-brand-border grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
+            <div className="report-summary mt-4 pt-4 border-t border-brand-border grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
               <div>
                 <p className="text-brand-muted">Total paid</p>
                 <p className="font-semibold text-brand-primary">{fmt(summary.totalPaid)}</p>

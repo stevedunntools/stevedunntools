@@ -3,6 +3,7 @@
 import ClearAllButton from "@/components/clear-all-button";
 import { useMemo } from "react";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
+import PrintInputs from "@/components/print-inputs";
 import {
   Card,
   CardContent,
@@ -389,8 +390,15 @@ export default function ConvergenceCalculatorClient() {
 
   return (
     <div className="space-y-6">
+      <PrintInputs items={[
+        { label: "Plaintiff offer 1", value: p1Str ? "$" + p1Str : "" },
+        { label: "Plaintiff offer 2", value: p2Str ? "$" + p2Str : "" },
+        { label: "Defendant offer 1", value: d1Str ? "$" + d1Str : "" },
+        { label: "Defendant offer 2", value: d2Str ? "$" + d2Str : "" },
+        { label: "Desired settlement number", value: desiredStr ? "$" + desiredStr : "" },
+      ]} />
       {/* Inputs */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 print:hidden">
         {/* Plaintiff */}
         <Card className="bg-white border-brand-border">
           <CardContent className="pt-6 space-y-4">
@@ -474,7 +482,7 @@ export default function ConvergenceCalculatorClient() {
       {analysis.ready && analysis.converges && (
         <Card className="bg-white border-brand-border">
           <CardContent className="pt-6 space-y-3">
-            <div className="max-w-xs">
+            <div className="max-w-xs print:hidden">
               <label
                 htmlFor="convergence-desired"
                 className="block text-sm font-medium text-brand-primary mb-1.5"
@@ -496,7 +504,7 @@ export default function ConvergenceCalculatorClient() {
 
             {desiredOk && (
               <div className="px-3 py-2 bg-violet-50 border border-violet-200 rounded-md text-sm text-violet-900 space-y-2.5">
-                <label className="flex items-start gap-2.5 cursor-pointer">
+                <label className={`flex items-start gap-2.5 cursor-pointer${effectiveScenario === "same" ? " report-keep" : ""}`}>
                   <input
                     type="radio"
                     name="desired-scenario"
@@ -526,7 +534,7 @@ export default function ConvergenceCalculatorClient() {
                       entry[1] !== null,
                   )
                   .map(([key, s]) => (
-                    <label key={key} className="flex items-start gap-2.5 cursor-pointer">
+                    <label key={key} className={`flex items-start gap-2.5 cursor-pointer${effectiveScenario === key ? " report-keep" : ""}`}>
                       <input
                         type="radio"
                         name="desired-scenario"

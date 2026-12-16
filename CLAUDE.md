@@ -17,6 +17,7 @@ stevedunntools.com is a Next.js site of settlement calculators, deployed by Verc
 
 ## Shared pieces
 
+- **Printing is a report.** "Print / Save as PDF" prints the page through the `@media print` rules in `app/globals.css`, scoped to `.tool-report`: ruled header, `PrintInputs` as the "Inputs" list, the headline card (any card with `border-brand-accent`) as a boxed result, each other card as a titled section, and a footer. It mirrors the phone app's PDF (`mobile/src/lib/report-html.ts`); keep the two alike. A new tool needs `PrintInputs`, `print:hidden` on its input column, and a headline card. Check a change by printing the page, not by reading the CSS.
 - Scaffolding: `ToolPage` (header, booking panel, explanation, related tools), `ToolCard`, `ResultsShell`, `MobileResultBar`, `ClearAllButton`, `PrintInputs` (the print-only summary of what was entered).
 - Inputs: `DollarInput`, `PercentSlider`, `DateInput`; class strings for plain fields are in `lib/field-styles.ts`.
 - Numbers: `fmt`, `commaFmt`, `parseNumNonNeg` in `lib/format.ts`. Use `parseNumNonNeg` wherever a negative is meaningless. The Negotiation Visualizer and Point of Intersection legitimately accept negative offers; do not clamp those.

@@ -10,6 +10,9 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { fmt, commaFmtNum, parseNumOrNull } from "@/lib/format";
+import PrintInputs from "@/components/print-inputs";
+import ToolCard from "@/components/tool-card";
+import { Row } from "@/components/breakdown-table";
 
 
 export default function BracketGeneratorClient() {
@@ -59,8 +62,32 @@ export default function BracketGeneratorClient() {
   }
 
   return (
-    <div className="max-w-md space-y-6">
-    <Card className="bg-white border-brand-border">
+    <div className="max-w-md print:max-w-none space-y-6">
+    {/* Print-only report: what was entered, the midpoint as the headline, then the bracket */}
+    <PrintInputs items={[
+      { label: "Our number", value: upperStr ? "$" + upperStr : "" },
+      { label: "Midpoint", value: midStr ? "$" + midStr : "" },
+      { label: "Their number", value: lowerStr ? "$" + lowerStr : "" },
+    ]} />
+    {hydrated && allFilled && bracketLow !== null && bracketHigh !== null && (
+      <>
+        <Card className="hidden print:block bg-white border-brand-accent">
+          <CardContent>
+            <p className="text-sm text-brand-muted">Midpoint</p>
+            <p className="font-bold">{fmt(mid)}</p>
+          </CardContent>
+        </Card>
+        <ToolCard title="Bracket" className="hidden print:block">
+          <table className="w-full text-sm">
+            <tbody>
+              <Row label="Bracket" value={`${fmt(bracketLow)} – ${fmt(bracketHigh)}`} bold />
+              <Row label="Midpoint" value={fmt(mid)} bold />
+            </tbody>
+          </table>
+        </ToolCard>
+      </>
+    )}
+    <Card className="bg-white border-brand-border print:hidden">
       <CardContent className="pt-6 space-y-5">
         {/* Our number */}
         <div>

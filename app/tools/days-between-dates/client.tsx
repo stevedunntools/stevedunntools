@@ -38,7 +38,7 @@ export default function DaysBetweenDatesClient() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
       {/* Inputs */}
-      <div className="lg:col-span-3 space-y-6">
+      <div className="lg:col-span-3 space-y-6 print:hidden">
         <ToolCard title="Dates" contentClassName="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <DateInput
