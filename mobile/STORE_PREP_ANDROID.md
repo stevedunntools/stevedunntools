@@ -106,7 +106,7 @@ schedule, the Contingency Calculator, and one in dark mode.
   as they are.
 - **App icon:** 512 × 512. Upload `store-assets/google-play-icon-512.png`.
 - **Feature graphic:** a 1024 × 500 banner shown at the top of the listing.
-  Claude can draw this from the app's icon.
+  Upload `store-assets/google-play-feature-1024x500.png`.
 
 Exact rules: https://support.google.com/googleplay/android-developer/answer/9866151
 (not re-checked on December 15, 2026).

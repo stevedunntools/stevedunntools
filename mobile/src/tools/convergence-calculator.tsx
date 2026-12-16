@@ -413,10 +413,10 @@ export default function ConvergenceCalculator() {
             <View>
               <Text accessibilityRole="header" style={[styles.tableTitle, { color: colors.text }]}>Projected rounds</Text>
               <View style={[styles.row, { borderBottomColor: colors.border }]}>
-                <Text style={[styles.roundCell, styles.head, { color: colors.muted }]}>Round</Text>
-                <Text style={[styles.cell, styles.head, { color: colors.muted }]}>Plaintiff</Text>
-                <Text style={[styles.cell, styles.head, { color: colors.muted }]}>Defendant</Text>
-                <Text style={[styles.cell, styles.head, { color: colors.muted }]}>Gap</Text>
+                <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.roundCell, styles.head, { color: colors.muted }]}>Round</Text>
+                <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, styles.head, { color: colors.muted }]}>Plaintiff</Text>
+                <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, styles.head, { color: colors.muted }]}>Defendant</Text>
+                <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, styles.head, { color: colors.muted }]}>Gap</Text>
               </View>
               {projection.map((row) => (
                 <View key={row.round} style={[styles.row, { borderBottomColor: colors.border }]}>

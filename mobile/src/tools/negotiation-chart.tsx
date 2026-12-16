@@ -9,7 +9,8 @@ import type { ChartColors } from "@/lib/chart-colors";
 import { useTheme } from "@/theme";
 
 const CHART_H = 300;
-const PAD = { top: 20, right: 18, bottom: 44, left: 52 };
+// The right margin holds the "Plaintiff" and "Defendant" names beside the last dot of each line.
+const PAD = { top: 20, right: 70, bottom: 44, left: 52 };
 
 /** What a tapped point shows under the chart (the website's hover tooltip). */
 type Selected =
@@ -78,14 +79,19 @@ export function NegotiationChart({ offers, showMidpoint, settlement, width, c }:
   const yTicks = generateYTicks(yMin, yMax);
   const xTicks = generateRoundTicks(rounds, Math.max(4, Math.floor(innerW / 28)));
 
-  // A name at the end of each line: the higher line is labelled above its dot, the other below.
+  // A name beside the last dot of each line, in the right margin and level with the dot, so it never
+  // sits on its own line. If the two lines end close together, the names are nudged apart.
   const pEnd = pMid[pMid.length - 1];
   const dEnd = dMid[dMid.length - 1];
   const pOnTop = !pEnd || !dEnd || pEnd.y <= dEnd.y;
-  const endLabel = (pt: { x: number; y: number }, text: string, color: string, above: boolean) => {
-    const flip = pt.x > width - 74;
-    return { text, color, x: flip ? pt.x - 9 : pt.x + 9, y: above ? pt.y - 9 : pt.y + 17, anchor: flip ? ("end" as const) : ("start" as const) };
-  };
+  const close = !!pEnd && !!dEnd && Math.abs(pEnd.y - dEnd.y) < 14;
+  const endLabel = (pt: { x: number; y: number }, text: string, color: string, above: boolean) => ({
+    text,
+    color,
+    x: pt.x + 9,
+    y: close ? (above ? pt.y - 4 : pt.y + 12) : pt.y + 4,
+    anchor: "start" as const,
+  });
   const endLabels = [
     ...(pEnd ? [endLabel(pEnd, "Plaintiff", c.plaintiff, pOnTop)] : []),
     ...(dEnd ? [endLabel(dEnd, "Defendant", c.defendant, !pOnTop)] : []),

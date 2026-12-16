@@ -317,9 +317,9 @@ export default function PaymentOverTime() {
 
           <Card title="Payment Schedule" compact>
             <View style={[styles.tableRow, { borderBottomColor: colors.border }]}>
-              <Text style={[styles.cellLabel, styles.head, { color: colors.muted }]}>Payment</Text>
-              <Text style={[styles.cell, styles.head, { color: colors.muted }]}>Amount</Text>
-              <Text style={[styles.cell, styles.head, { color: colors.muted }]}>Balance</Text>
+              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cellLabel, styles.head, { color: colors.muted }]}>Payment</Text>
+              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, styles.head, { color: colors.muted }]}>Amount</Text>
+              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, styles.head, { color: colors.muted }]}>Balance</Text>
             </View>
             {rows.map((row, i) => (
               <View key={i} style={[styles.tableRowWrap, { borderBottomColor: colors.border }]}>

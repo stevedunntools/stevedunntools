@@ -98,6 +98,15 @@ they are.
 
 Source: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
 
+**Header and search-results artwork (optional):** App Store Connect offers two
+"creative asset" slots, shown on iOS 27 and later. Without them the store uses
+your screenshots. Ready-made files, drawn by `scripts/make-store-art.py`:
+
+- Product page header: `store-assets/apple-header-3840x1646.png`
+- Search results: `store-assets/apple-search-3840x2560.png`
+
+Use App Store Connect's preview after uploading to see how they are cropped.
+
 **Icon:** three bars narrowing to a green dot: the gap between the sides
 closing on a deal. Steve chose it on December 15, 2026. It is drawn by
 `scripts/make-icons.py`, which writes every icon file; to change the icon,
