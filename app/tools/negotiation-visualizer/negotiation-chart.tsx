@@ -6,7 +6,6 @@ import {
   CHART_W,
   CHART_H,
   PAD,
-  INNER_W,
   INNER_H,
   BLUE,
   RED,
@@ -16,6 +15,11 @@ import {
   generateRoundTicks,
   formatTickLabel,
 } from "@/lib/chart-utils";
+
+// This chart keeps a wider right margin than the shared one, to hold the
+// "Plaintiff" and "Defendant" names beside the last dot of each line.
+const NAME_MARGIN = 84;
+const INNER_W = CHART_W - PAD.left - NAME_MARGIN;
 import {
   Party,
   OfferType,
@@ -179,19 +183,20 @@ export function NegotiationChart({
 
   const yTicks = useMemo(() => generateYTicks(yMin, yMax), [yMin, yMax]);
 
-  // A name at the end of each party's line. The party whose latest offer sits
-  // higher on the chart is labeled above its dot and the other below, so the
-  // two labels move apart rather than collide as the lines converge.
+  // A name beside the last dot of each party's line, in the right margin and
+  // level with the dot, so it never sits on its own line. If the two lines end
+  // close together, the names are nudged apart.
   const endLabels = useMemo(() => {
     const pEnd = pMidpoints[pMidpoints.length - 1];
     const dEnd = dMidpoints[dMidpoints.length - 1];
     const pOnTop = !pEnd || !dEnd || pEnd.y <= dEnd.y;
+    const close = !!pEnd && !!dEnd && Math.abs(pEnd.y - dEnd.y) < 14;
     const label = (pt: { x: number; y: number }, text: string, color: string, above: boolean) => ({
       text,
       color,
-      x: pt.x > CHART_W - 90 ? pt.x - 9 : pt.x + 9,
-      y: above ? pt.y - 9 : pt.y + 17,
-      anchor: pt.x > CHART_W - 90 ? ("end" as const) : ("start" as const),
+      x: pt.x + 9,
+      y: close ? (above ? pt.y - 4 : pt.y + 12) : pt.y + 4,
+      anchor: "start" as const,
     });
     return [
       ...(pEnd ? [label(pEnd, "Plaintiff", BLUE, pOnTop)] : []),
