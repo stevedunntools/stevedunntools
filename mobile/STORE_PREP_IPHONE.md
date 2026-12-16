@@ -25,7 +25,10 @@ Expo account and the one-time set-up) only need doing once.
   iPhone home screen in the first TestFlight build)
 - **Bundle ID (permanent):** `com.stevedunntools.app`
 - **Price:** free, no ads, no in-app purchases
-- **Devices:** iPhone and iPad; light and dark mode
+- **Devices:** iPhone only for the first release; light and dark mode. iPad
+  support is switched off (`supportsTablet` in `app.json`) until the layout has
+  been checked on a real iPad; see "Adding iPad later" below. Meanwhile the app
+  still installs on iPads, in an iPhone-sized window.
 
 ## 3. One-time set-up on this Mac
 
@@ -87,18 +90,18 @@ PNG or JPEG, no transparency, 1 to 10 per size:
 | --- | --- | --- |
 | iPhone 6.9" (the "Pro Max" models) | Yes, or supply 6.5" instead | 1320 × 2868, 1290 × 2796 or 1260 × 2736 |
 | iPhone 6.5" | Only if you don't supply 6.9" | 1284 × 2778 or 1242 × 2688 |
-| iPad 13" | Yes, because the app runs on iPad | 2064 × 2752 or 2048 × 2732 |
+| iPad 13" | Not for the first release; needed once iPad support is switched on | 2064 × 2752 or 2048 × 2732 |
 
-Apple scales these down for smaller devices, so one iPhone set and one iPad
-set are enough. A screenshot from your own iPhone only works as-is if it is
-one of the sizes above. No iPad to hand? Either borrow one, or ask Claude to
-turn off iPad support for the first release and add it later.
+Apple scales these down for smaller iPhones, so one set is enough. Steve's
+iPhone 15 Pro Max takes screenshots at 1290 × 2796, which Apple accepts as
+they are.
 
 Source: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
 
-**Icon:** the current one is a placeholder drawn from the website's bar-chart
-logo. It is acceptable to ship; to use a designed one, replace
-`assets/images/icon.png` (1024 × 1024, no transparency) before building.
+**Icon:** three bars narrowing to a green dot: the gap between the sides
+closing on a deal. Steve chose it on December 15, 2026. It is drawn by
+`scripts/make-icons.py`, which writes every icon file; to change the icon,
+change that script and run it, then build again.
 
 ## 8. Store listing (paste these in)
 
@@ -198,11 +201,25 @@ If Apple rejects it, the message says why; bring it to Claude.
 - **The Apple membership renews at $99 a year.** If it lapses, the app leaves
   the store.
 
+## Adding iPad later
+
+1. Ask Claude to switch iPad support back on, and to raise the version.
+2. Build, upload, and install the build on an iPad through TestFlight.
+3. Check the layout in portrait and landscape, and have Claude fix anything
+   that looks wrong.
+4. Take iPad screenshots at 2064 × 2752 or 2048 × 2732 (a 13-inch iPad takes
+   them at that size; Claude can resize ones from other iPads).
+5. Submit the new version for review.
+
+Once a released version supports iPad, Apple does not allow a later version to
+drop it, so only switch it on when the layout is right.
+
 ## Not yet verified on a real device
 
-The iPad layout. On Steve's iPhone, the PDF reports were checked in Expo Go
-on December 15, 2026, and the first TestFlight build (1.0.0, build 1) was
-checked for PDF sharing and the Visualizer's "Remember" switch.
+The iPad layout, which is why iPad support is off. On Steve's iPhone, the PDF
+reports were checked in Expo Go on December 15, 2026, and the TestFlight
+builds were checked for the name under the icon, PDF sharing and the
+Visualizer's "Remember" switch.
 
 Sources for the build steps: https://docs.expo.dev/build/setup/ and
 https://docs.expo.dev/submit/ios/

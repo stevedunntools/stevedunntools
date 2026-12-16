@@ -26,8 +26,10 @@ calculation code, tool list and explanation text directly (see
 - `src/lib/tool-state.ts` inputs are kept in memory while the app is open and
   never written to the device. The one exception is the Negotiation
   Visualizer's opt-in "Remember" switch (`src/lib/use-device-backup.ts`).
-- `assets/images/` placeholder icon and splash, drawn from the website's
-  bar-chart logo. `eas.json` holds the store build settings.
+- `assets/images/` the icon and opening-screen images. `eas.json` holds the
+  store build settings.
+- `scripts/make-icons.py` draws the app icon and writes every image made from
+  it (`assets/images/` and `store-assets/`). Change the icon there, not in the PNGs.
 - `STORE_PREP_IPHONE.md` and `STORE_PREP_ANDROID.md` Steve's checklists for
   getting the app into each store, with the listing text.
 

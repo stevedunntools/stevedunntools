@@ -104,7 +104,7 @@ schedule, the Contingency Calculator, and one in dark mode.
 
 - **Phone screenshots:** 2 to 8. Screenshots taken on the Android phone work
   as they are.
-- **App icon:** 512 × 512. Claude can export this from the app's icon.
+- **App icon:** 512 × 512. Upload `store-assets/google-play-icon-512.png`.
 - **Feature graphic:** a 1024 × 500 banner shown at the top of the listing.
   Claude can draw this from the app's icon.
 
