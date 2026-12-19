@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   fmt,
+  fmtCents,
   commaFmt,
   commaFmtNum,
   commaFmtWithCursor,
@@ -8,6 +9,25 @@ import {
   parseNumNonNeg,
   parseNumOrNull,
 } from "./format";
+
+describe("fmtCents", () => {
+  it("always shows cents, including on whole-dollar amounts", () => {
+    expect(fmtCents(22375)).toBe("$22,375.00");
+    expect(fmtCents(0)).toBe("$0.00");
+    expect(fmtCents(1234.5)).toBe("$1,234.50");
+    expect(fmtCents(1234.567)).toBe("$1,234.57");
+  });
+
+  it("keeps the leading minus and never shows a negative zero", () => {
+    expect(fmtCents(-50000)).toBe("-$50,000.00");
+    expect(fmtCents(-0.001)).toBe("$0.00");
+  });
+
+  it("handles values that are not finite", () => {
+    expect(fmtCents(Infinity)).toBe("$0.00");
+    expect(fmtCents(NaN)).toBe("$0.00");
+  });
+});
 
 describe("fmt", () => {
   it("formats whole dollar amounts with commas", () => {

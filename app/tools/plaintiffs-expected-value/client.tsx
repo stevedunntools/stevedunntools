@@ -6,7 +6,7 @@ import { calculateExpectedValue, expectedValueSensitivity } from "./calculate";
 import PrintInputs from "@/components/print-inputs";
 import Link from "next/link";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
-import { fmt, parseNumNonNeg } from "@/lib/format";
+import { parseNumNonNeg, fmtCents } from "@/lib/format";
 import { Row, Separator, TotalRow } from "@/components/breakdown-table";
 import DollarInput from "@/components/dollar-input";
 import PercentSlider from "@/components/percent-slider";
@@ -175,7 +175,7 @@ export default function PlaintiffsExpectedValueClient() {
       <div className="lg:col-span-2">
         <ResultsShell
           label="Plaintiff&apos;s Expected Value"
-          value={hydrated && hasAny ? fmt(expectedValue) : "—"}
+          value={hydrated && hasAny ? fmtCents(expectedValue) : "—"}
           headlineExtra={
             <p className="mt-2 text-xs text-brand-muted">
               On contingency? Carry this number into the{" "}
@@ -207,7 +207,7 @@ export default function PlaintiffsExpectedValueClient() {
                   <Separator />
                   <TotalRow
                     label="Expected value"
-                    value={hydrated && hasAny ? fmt(expectedValue) : "—"}
+                    value={hydrated && hasAny ? fmtCents(expectedValue) : "—"}
                   />
                 </tbody>
               </table>
@@ -232,7 +232,7 @@ export default function PlaintiffsExpectedValueClient() {
             </ToolCard>
         </ResultsShell>
       </div>
-      <MobileResultBar label="Expected value" value={hydrated && hasAny ? fmt(expectedValue) : "—"} />
+      <MobileResultBar label="Expected value" value={hydrated && hasAny ? fmtCents(expectedValue) : "—"} />
     </div>
   );
 }

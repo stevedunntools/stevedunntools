@@ -8,7 +8,7 @@ import {
   type InterestScope,
   type InterestStart,
 } from "@web/app/tools/payment-over-time/schedule";
-import { commaFmtNum, fmt, parseNumNonNeg } from "@web/lib/format";
+import { commaFmtNum, parseNumNonNeg, fmtCents } from "@web/lib/format";
 import { makeId } from "@web/lib/id";
 import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
@@ -150,7 +150,7 @@ export default function PaymentOverTime() {
     <ToolScreen
       slug="payment-over-time"
       resultLabel="Total paid"
-      resultValue={hasSchedule ? fmt(summary.totalPaid) : "—"}
+      resultValue={hasSchedule ? fmtCents(summary.totalPaid) : "—"}
       disclaimer={false}
       onClearAll={hasAny ? clearAll : undefined}
     >
@@ -274,20 +274,20 @@ export default function PaymentOverTime() {
           <ReportRows
             title="Summary"
             rows={[
-              ["Installment", installmentShown > 0 ? fmt(installmentShown) : "\u2014"],
-              ["Settlement amount", fmt(summary.totalSettlement)],
-              ["Total interest", fmt(summary.totalInterest)],
-              ["Total paid", fmt(summary.totalPaid)],
+              ["Installment", installmentShown > 0 ? fmtCents(installmentShown) : "\u2014"],
+              ["Settlement amount", fmtCents(summary.totalSettlement)],
+              ["Total interest", fmtCents(summary.totalInterest)],
+              ["Total paid", fmtCents(summary.totalPaid)],
             ]}
           />
           <ReportTable
             title="Payment Schedule"
             head={showInterest ? ["Payment", "Amount", "Principal", "Interest", "Balance"] : ["Payment", "Amount", "Balance"]}
             rows={schedule.map((row) => {
-              const money = (n: number) => (n > 0 ? fmt(n) : "\u2014");
+              const money = (n: number) => (n > 0 ? fmtCents(n) : "\u2014");
               return showInterest
-                ? [row.label, money(row.payment), money(row.principal), money(row.interest), fmt(row.balance)]
-                : [row.label, money(row.payment), fmt(row.balance)];
+                ? [row.label, money(row.payment), money(row.principal), money(row.interest), fmtCents(row.balance)]
+                : [row.label, money(row.payment), fmtCents(row.balance)];
             })}
           />
           <ReportNote text={conventionNote} />
@@ -297,19 +297,19 @@ export default function PaymentOverTime() {
               <View style={styles.summaryItem}>
                 <Text style={[styles.summaryLabel, { color: colors.muted }]}>Installment</Text>
                 <Text style={[styles.summaryValue, { color: colors.accent }]} numberOfLines={1} adjustsFontSizeToFit>
-                  {installmentShown > 0 ? fmt(installmentShown) : "—"}
+                  {installmentShown > 0 ? fmtCents(installmentShown) : "—"}
                 </Text>
               </View>
               <View style={styles.summaryItem}>
                 <Text style={[styles.summaryLabel, { color: colors.muted }]}>Total interest</Text>
                 <Text style={[styles.summaryValue, { color: colors.text }]} numberOfLines={1} adjustsFontSizeToFit>
-                  {fmt(summary.totalInterest)}
+                  {fmtCents(summary.totalInterest)}
                 </Text>
               </View>
               <View style={styles.summaryItem}>
                 <Text style={[styles.summaryLabel, { color: colors.muted }]}>Settlement</Text>
                 <Text style={[styles.summaryValue, { color: colors.text }]} numberOfLines={1} adjustsFontSizeToFit>
-                  {fmt(summary.totalSettlement)}
+                  {fmtCents(summary.totalSettlement)}
                 </Text>
               </View>
             </View>
@@ -326,14 +326,14 @@ export default function PaymentOverTime() {
                 <View style={styles.tableRowInner}>
                   <Text style={[styles.cellLabel, { color: colors.text }]}>{row.label}</Text>
                   <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, styles.amount, { color: colors.text }]}>
-                    {row.payment > 0 ? fmt(row.payment) : "—"}
+                    {row.payment > 0 ? fmtCents(row.payment) : "—"}
                   </Text>
-                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, { color: colors.muted }]}>{fmt(row.balance)}</Text>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.cell, { color: colors.muted }]}>{fmtCents(row.balance)}</Text>
                 </View>
                 {showInterest ? (
                   <Text style={[styles.split, { color: colors.muted }]}>
-                    Principal {row.principal > 0 ? fmt(row.principal) : "—"} · Interest{" "}
-                    {row.interest > 0 ? fmt(row.interest) : "—"}
+                    Principal {row.principal > 0 ? fmtCents(row.principal) : "—"} · Interest{" "}
+                    {row.interest > 0 ? fmtCents(row.interest) : "—"}
                   </Text>
                 ) : null}
               </View>

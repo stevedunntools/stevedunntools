@@ -5,7 +5,7 @@ import ToolCard from "@/components/tool-card";
 import { calculateContingency } from "./calculate";
 import PrintInputs from "@/components/print-inputs";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
-import { fmt, parseNumNonNeg } from "@/lib/format";
+import { parseNumNonNeg, fmtCents, fmt } from "@/lib/format";
 import { Row, Separator, TotalRow } from "@/components/breakdown-table";
 import DollarInput from "@/components/dollar-input";
 import PercentSlider from "@/components/percent-slider";
@@ -125,7 +125,7 @@ export default function ContingencyCalculatorClient() {
       <div className="lg:col-span-2">
         <ResultsShell
           label="Net to Plaintiff"
-          value={hydrated && hasAny ? fmt(netToPlaintiff) : "—"}
+          value={hydrated && hasAny ? fmtCents(netToPlaintiff) : "—"}
         >
           <ToolCard title="Breakdown">
               <table className="w-full text-sm">
@@ -146,14 +146,14 @@ export default function ContingencyCalculatorClient() {
                   <Separator />
                   <TotalRow
                     label="Net to plaintiff"
-                    value={hydrated && hasAny ? fmt(netToPlaintiff) : "—"}
+                    value={hydrated && hasAny ? fmtCents(netToPlaintiff) : "—"}
                   />
                 </tbody>
               </table>
             </ToolCard>
         </ResultsShell>
       </div>
-      <MobileResultBar label="Net to plaintiff" value={hydrated && hasAny ? fmt(netToPlaintiff) : "—"} />
+      <MobileResultBar label="Net to plaintiff" value={hydrated && hasAny ? fmtCents(netToPlaintiff) : "—"} />
     </div>
   );
 }

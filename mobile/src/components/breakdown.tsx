@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
-import { fmt } from "@web/lib/format";
+import { fmtCents } from "@web/lib/format";
 import { useReport } from "@/lib/report";
 import { useTheme } from "@/theme";
 
@@ -17,7 +17,7 @@ interface RowProps {
 export function Row({ label, value, negative, bold }: RowProps) {
   const { colors } = useTheme();
   const isDeduction = negative && typeof value === "number" && value !== 0;
-  const text = typeof value === "number" ? (isDeduction ? `(${fmt(Math.abs(value))})` : fmt(value)) : value;
+  const text = typeof value === "number" ? (isDeduction ? `(${fmtCents(Math.abs(value))})` : fmtCents(value)) : value;
   const report = useReport();
   if (report) {
     report.add({ kind: "row", label, value: text, emphasis: bold ? "bold" : undefined });

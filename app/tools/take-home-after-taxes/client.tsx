@@ -6,7 +6,7 @@ import PrintInputs from "@/components/print-inputs";
 import { useMemo } from "react";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
 import { Card, CardContent } from "@/components/ui/card";
-import { fmt, parseNumNonNeg } from "@/lib/format";
+import { parseNumNonNeg, fmtCents } from "@/lib/format";
 import { Row, Separator } from "@/components/breakdown-table";
 import DollarInput from "@/components/dollar-input";
 import ExportPdfButton from "@/components/export-pdf-button";
@@ -197,11 +197,11 @@ export default function TakeHomeAfterTaxesClient() {
             <CardContent className="pt-6">
               <p className="text-sm text-brand-muted mb-1">Estimated Take-Home</p>
               <p className="text-3xl font-bold text-brand-accent" aria-live="polite" aria-atomic="true">
-                {hydrated && hasAny ? fmt(result.totals.net) : "—"}
+                {hydrated && hasAny ? fmtCents(result.totals.net) : "—"}
               </p>
               {hasResults && (
                 <p className="text-xs text-brand-muted mt-2">
-                  {fmt(result.totals.gross)} gross · {fmt(result.totals.totalTax)} in
+                  {fmtCents(result.totals.gross)} gross · {fmtCents(result.totals.totalTax)} in
                   taxes · {(result.notes.effectiveRate * 100).toFixed(1)}% effective rate
                 </p>
               )}
@@ -226,7 +226,7 @@ export default function TakeHomeAfterTaxesClient() {
                       <tr>
                         <td className="py-2 font-semibold text-brand-primary">Total take-home</td>
                         <td className="py-2 text-right font-semibold text-brand-accent-text tabular-nums">
-                          {fmt(result.totals.net)}
+                          {fmtCents(result.totals.net)}
                         </td>
                       </tr>
                     </tbody>
@@ -360,7 +360,7 @@ export default function TakeHomeAfterTaxesClient() {
           </div>
         </div>
       </div>
-      <MobileResultBar label="Take-home" value={hydrated && hasAny ? fmt(result.totals.net) : "—"} />
+      <MobileResultBar label="Take-home" value={hydrated && hasAny ? fmtCents(result.totals.net) : "—"} />
     </div>
   );
 }
@@ -386,7 +386,7 @@ function CategoryBlock({ cat }: { cat: ReturnType<typeof calculate>["categories"
       <tr>
         <td className="py-1.5 text-sm font-medium text-brand-primary">Net</td>
         <td className="py-1.5 text-right text-sm font-medium text-brand-primary tabular-nums">
-          {fmt(cat.net)}
+          {fmtCents(cat.net)}
         </td>
       </tr>
     </>

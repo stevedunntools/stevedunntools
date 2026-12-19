@@ -4,7 +4,7 @@ import {
   calculateEmploymentDamages,
   type LiquidatedType,
 } from "@web/app/tools/employment-damages-estimator/calculate";
-import { fmt, parseNumNonNeg } from "@web/lib/format";
+import { parseNumNonNeg, fmtCents } from "@web/lib/format";
 import { makeId } from "@web/lib/id";
 import { Row, Separator, TotalRow } from "@/components/breakdown";
 import { Card, Field } from "@/components/card";
@@ -103,7 +103,7 @@ export default function EmploymentDamagesEstimator() {
     <ToolScreen
       slug="employment-damages-estimator"
       resultLabel="Total damages"
-      resultValue={hasAny ? fmt(r.grossTotal) : dash}
+      resultValue={hasAny ? fmtCents(r.grossTotal) : dash}
       onClearAll={hasAny ? clearAll : undefined}
     >
       <Card title="Back Pay">
@@ -200,7 +200,7 @@ export default function EmploymentDamagesEstimator() {
         <Row label="Punitive damages" value={hasAny ? pun : dash} />
         <Row label="Other damages" value={hasAny ? other : dash} />
         <Separator />
-        <TotalRow label="Estimated total damages" value={hasAny ? fmt(r.grossTotal) : dash} />
+        <TotalRow label="Estimated total damages" value={hasAny ? fmtCents(r.grossTotal) : dash} />
       </Card>
     </ToolScreen>
   );

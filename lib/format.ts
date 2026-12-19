@@ -19,6 +19,22 @@ export function fmt(n: number) {
 }
 
 /**
+ * Format a calculated dollar amount, always with cents ("$22,375.00").
+ * Use it where a tool shows a result it worked out (headline results,
+ * breakdown rows, payment schedules), so a column of figures lines up.
+ * `fmt` stays for the negotiation tools and for amounts echoed in a
+ * sentence or label, where cents are rare and ".00" is noise.
+ */
+export function fmtCents(n: number) {
+  if (!isFinite(n)) return "$0.00";
+  const absRaw = Math.abs(n);
+  // Same guard as fmt: past ~1e15 the cents are not real.
+  const abs = absRaw >= 1e15 ? Math.round(absRaw) : Math.round(absRaw * 100) / 100;
+  const formatted = "$" + abs.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return n < 0 && abs > 0 ? "-" + formatted : formatted;
+}
+
+/**
  * Format a number for display inside a text input: commas, cents kept when
  * present ("10,661.86"), dropped when the amount is whole ("10,000").
  */

@@ -94,7 +94,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free employment damages calculator. Estimate back pay, front pay, lost benefits, mitigation, liquidated damages, and emotional distress in one place.",
     pageDescription: "Estimate potential employment damages including back pay, mitigation, front pay, and additional damages.",
     tagline: "Back pay, front pay, benefits, and more.",
-    updated: "2026-12-04",
+    updated: "2026-12-19",
     related: ["employment-contingency-calculator", "take-home-after-taxes", "wage-salary-converter"],
   },
   {
@@ -107,7 +107,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free personal injury settlement calculator. Estimate medical expenses, lost earnings, property damage, and pain and suffering with a multiplier.",
     pageDescription: "Estimate personal injury damages. The non-economic damages multiplier applies to total medical expenses, or to past medical expenses only if you choose.",
     tagline: "Medical costs, lost earnings, and non-economic damages.",
-    updated: "2026-12-13",
+    updated: "2026-12-19",
     related: ["contingency-calculator"],
   },
   {
@@ -120,7 +120,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free lawsuit expected value calculator. Weigh a plaintiff's damages by the chance of winning, then adjust for the time value of money, fees, and costs.",
     pageDescription: "Calculate the expected value of a case adjusted for probability of success and time value of money, less fees and costs.",
     tagline: "Probability-weighted case value, adjusted for costs.",
-    updated: "2026-12-13",
+    updated: "2026-12-19",
     related: ["contingency-calculator", "take-home-after-taxes"],
   },
   {
@@ -133,7 +133,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free calculator for a defendant's expected cost of litigation: probability-weighted damages and fee-shifting exposure, plus defense fees and costs.",
     pageDescription: "Estimate the defendant's total expected cost of litigation, including probability-adjusted damages and fee exposure, plus defense costs.",
     tagline: "Liability risk, damages exposure, and defense costs.",
-    updated: "2026-12-13",
+    updated: "2026-12-19",
     related: ["payment-over-time"],
   },
   {
@@ -146,7 +146,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free contingency fee calculator. Enter the settlement, fee percentage, and costs to see the attorney's fee and the plaintiff's net recovery.",
     pageDescription: "Calculate attorney fees and the plaintiff's net recovery under a contingency fee arrangement.",
     tagline: "Attorney fees and net recovery under a contingency arrangement.",
-    updated: "2026-12-04",
+    updated: "2026-12-19",
     related: ["plaintiffs-expected-value", "personal-injury-damages-estimator"],
   },
   {
@@ -159,7 +159,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free employment settlement calculator. See the attorney's fee, the plaintiff's net recovery, and the split between W-2 wages and 1099 income.",
     pageDescription: "Calculate the plaintiff's net recovery under a contingency fee arrangement, with allocation between wages and non-wage income for tax purposes.",
     tagline: "Net recovery with wage vs. non-wage allocation.",
-    updated: "2026-12-13",
+    updated: "2026-12-19",
     related: ["employment-damages-estimator"],
   },
   {
@@ -172,7 +172,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free simple interest calculator for judgments and settlements. Enter principal, annual rate, and time to see the interest and the total owed instantly.",
     pageDescription: "Calculate simple interest on any principal amount over any time period.",
     tagline: "Simple interest on any amount, over any period, at any rate.",
-    updated: "2026-12-13",
+    updated: "2026-12-19",
     related: ["days-between-dates"],
   },
   {
@@ -185,7 +185,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free payment schedule calculator for settlements paid in installments. Add up-front payments and interest and get a printable schedule instantly.",
     pageDescription: "Build a complete payment schedule for a settlement paid with up-front payments and installments.",
     tagline: "Payment schedules for settlements paid in installments.",
-    updated: "2026-12-13",
+    updated: "2026-12-19",
     related: ["add-subtract-date"],
   },
   {
@@ -199,7 +199,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Estimate settlement take-home pay after federal and state taxes for W-2 wages, 1099 income, and tax-free personal injury proceeds. 2026 tax year.",
     pageDescription: "Enter wages, 1099 income, and any tax-free personal injury proceeds to see an estimate of after-tax take-home pay for tax year 2026. Useful for modeling settlement allocations.",
     tagline: "A rough guess at take-home pay after federal and state taxes.",
-    updated: "2026-12-04",
+    updated: "2026-12-19",
     related: ["employment-damages-estimator"],
   },
   {
@@ -212,7 +212,7 @@ export const TOOLS: ToolDef[] = [
     metaDescription: "Free wage and salary converter. Turn an hourly, daily, weekly, biweekly, monthly, or annual pay rate into every other period instantly.",
     pageDescription: "Enter pay for any one period and see the equivalent for every other period. Useful for turning a salary or hourly wage into the monthly figure the damages tools ask for.",
     tagline: "Hourly, weekly, monthly, and annual pay, converted.",
-    updated: "2026-12-04",
+    updated: "2026-12-19",
     related: ["employment-damages-estimator"],
   },
   {

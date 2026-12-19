@@ -1,6 +1,6 @@
 import { Text } from "react-native";
 import { calculateEmploymentContingency } from "@web/app/tools/employment-contingency-calculator/calculate";
-import { commaFmtNum, fmt, parseNumNonNeg } from "@web/lib/format";
+import { commaFmtNum, parseNumNonNeg, fmtCents, fmt } from "@web/lib/format";
 import { Row, Separator } from "@/components/breakdown";
 import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
@@ -55,7 +55,7 @@ export default function EmploymentContingencyCalculator() {
     <ToolScreen
       slug="employment-contingency-calculator"
       resultLabel="Net to plaintiff"
-      resultValue={hasAny ? fmt(netToPlaintiff) : dash}
+      resultValue={hasAny ? fmtCents(netToPlaintiff) : dash}
       onClearAll={hasAny ? clearAll : undefined}
     >
       <Card title="Settlement">
@@ -124,7 +124,7 @@ export default function EmploymentContingencyCalculator() {
               </ToolLink>
             </Text>
             <Note>
-              Opens the Rough Guess After Taxes Estimator with {fmt(wages)} as W-2 wages and {fmt(nonWage)} as 1099
+              Opens the Rough Guess After Taxes Estimator with {fmtCents(wages)} as W-2 wages and {fmtCents(nonWage)} as 1099
               income.
             </Note>
           </>

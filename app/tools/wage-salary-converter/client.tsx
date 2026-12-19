@@ -4,7 +4,7 @@ import ClearAllButton from "@/components/clear-all-button";
 import ToolCard from "@/components/tool-card";
 import PrintInputs from "@/components/print-inputs";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
-import { fmt, parseNumNonNeg } from "@/lib/format";
+import { parseNumNonNeg, fmtCents } from "@/lib/format";
 import { Row, Separator, TotalRow } from "@/components/breakdown-table";
 import DollarInput from "@/components/dollar-input";
 import ResultsShell from "@/components/results-shell";
@@ -122,7 +122,7 @@ export default function WageSalaryConverterClient() {
       <div className="lg:col-span-2">
         <ResultsShell
           label="Monthly Pay"
-          value={show ? fmt(pay.monthly) : "—"}
+          value={show ? fmtCents(pay.monthly) : "—"}
           headlineExtra={
             <p className="mt-2 text-xs text-brand-muted">
               The monthly figure is what the damages estimators ask for.
@@ -139,13 +139,13 @@ export default function WageSalaryConverterClient() {
                   <Row label="Twice a month" value={show ? pay.semimonthly : "—"} />
                   <Row label="Monthly" value={show ? pay.monthly : "—"} bold />
                   <Separator />
-                  <TotalRow label="Annual" value={show ? fmt(pay.annual) : "—"} />
+                  <TotalRow label="Annual" value={show ? fmtCents(pay.annual) : "—"} />
                 </tbody>
               </table>
             </ToolCard>
         </ResultsShell>
       </div>
-      <MobileResultBar label="Monthly pay" value={show ? fmt(pay.monthly) : "—"} />
+      <MobileResultBar label="Monthly pay" value={show ? fmtCents(pay.monthly) : "—"} />
     </div>
   );
 }

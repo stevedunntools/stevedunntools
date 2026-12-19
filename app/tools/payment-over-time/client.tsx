@@ -8,7 +8,7 @@ import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-sessio
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Copy, FileSpreadsheet, Trash2 } from "lucide-react";
-import { fmt, parseNumNonNeg, commaFmtNum } from "@/lib/format";
+import { parseNumNonNeg, commaFmtNum, fmtCents } from "@/lib/format";
 import DollarInput, { computedFieldClass } from "@/components/dollar-input";
 import PercentSlider from "@/components/percent-slider";
 import ExportPdfButton from "@/components/export-pdf-button";
@@ -234,16 +234,16 @@ export default function PaymentOverTimeClient() {
             <div>
               <dt className="text-xs text-brand-muted">Installment</dt>
               <dd className="text-lg font-bold text-brand-accent tabular-nums">
-                {installmentShown > 0 ? fmt(installmentShown) : "—"}
+                {installmentShown > 0 ? fmtCents(installmentShown) : "—"}
               </dd>
             </div>
             <div>
               <dt className="text-xs text-brand-muted">Total interest</dt>
-              <dd className="text-lg font-bold text-brand-primary tabular-nums">{fmt(summary.totalInterest)}</dd>
+              <dd className="text-lg font-bold text-brand-primary tabular-nums">{fmtCents(summary.totalInterest)}</dd>
             </div>
             <div>
               <dt className="text-xs text-brand-muted">Total paid</dt>
-              <dd className="text-lg font-bold text-brand-primary tabular-nums">{fmt(summary.totalPaid)}</dd>
+              <dd className="text-lg font-bold text-brand-primary tabular-nums">{fmtCents(summary.totalPaid)}</dd>
             </div>
           </dl>
         </div>
@@ -513,7 +513,7 @@ export default function PaymentOverTimeClient() {
         <Card className="hidden print:block bg-white border-brand-accent">
           <CardContent>
             <p className="text-sm text-brand-muted">Total paid</p>
-            <p className="font-bold">{fmt(summary.totalPaid)}</p>
+            <p className="font-bold">{fmtCents(summary.totalPaid)}</p>
           </CardContent>
         </Card>
       )}
@@ -547,20 +547,20 @@ export default function PaymentOverTimeClient() {
                     <tr key={i} className="border-b border-brand-border/50">
                       <td className="py-2 pr-3 text-brand-primary">{row.label}</td>
                       <td className="py-2 pr-3 text-right text-brand-primary font-medium tabular-nums">
-                        {row.payment > 0 ? fmt(row.payment) : "—"}
+                        {row.payment > 0 ? fmtCents(row.payment) : "—"}
                       </td>
                       {showInterest && (
                         <>
                           <td className="py-2 pr-3 text-right text-brand-muted tabular-nums hidden sm:table-cell">
-                            {row.principal > 0 ? fmt(row.principal) : "—"}
+                            {row.principal > 0 ? fmtCents(row.principal) : "—"}
                           </td>
                           <td className="py-2 pr-3 text-right text-brand-muted tabular-nums hidden sm:table-cell">
-                            {row.interest > 0 ? fmt(row.interest) : "—"}
+                            {row.interest > 0 ? fmtCents(row.interest) : "—"}
                           </td>
                         </>
                       )}
                       <td className="py-2 text-right text-brand-muted tabular-nums">
-                        {fmt(row.balance)}
+                        {fmtCents(row.balance)}
                       </td>
                     </tr>
                   ))}
@@ -572,17 +572,17 @@ export default function PaymentOverTimeClient() {
             <div className="report-summary mt-4 pt-4 border-t border-brand-border grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
               <div>
                 <p className="text-brand-muted">Total paid</p>
-                <p className="font-semibold text-brand-primary">{fmt(summary.totalPaid)}</p>
+                <p className="font-semibold text-brand-primary">{fmtCents(summary.totalPaid)}</p>
               </div>
               {showInterest && (
                 <div>
                   <p className="text-brand-muted">Total interest</p>
-                  <p className="font-semibold text-brand-primary">{fmt(summary.totalInterest)}</p>
+                  <p className="font-semibold text-brand-primary">{fmtCents(summary.totalInterest)}</p>
                 </div>
               )}
               <div>
                 <p className="text-brand-muted">Settlement amount</p>
-                <p className="font-semibold text-brand-primary">{fmt(summary.totalSettlement)}</p>
+                <p className="font-semibold text-brand-primary">{fmtCents(summary.totalSettlement)}</p>
               </div>
             </div>
 
@@ -606,7 +606,7 @@ export default function PaymentOverTimeClient() {
         </div>
       )}
       {hydrated && schedule.length > 0 && (
-        <MobileResultBar label="Total paid" value={fmt(summary.totalPaid)} />
+        <MobileResultBar label="Total paid" value={fmtCents(summary.totalPaid)} />
       )}
     </div>
   );

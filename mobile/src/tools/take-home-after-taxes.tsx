@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { Linking, StyleSheet, Text, View } from "react-native";
 import { calculate, type Income1099Type } from "@web/app/tools/take-home-after-taxes/calculate";
 import { STATES, type FilingStatus } from "@web/app/tools/take-home-after-taxes/tax-data";
-import { fmt, parseNumNonNeg } from "@web/lib/format";
+import { parseNumNonNeg, fmtCents } from "@web/lib/format";
 import { Row, Separator, TotalRow } from "@/components/breakdown";
 import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
@@ -119,7 +119,7 @@ export default function TakeHomeAfterTaxes() {
     <ToolScreen
       slug="take-home-after-taxes"
       resultLabel="Take-home"
-      resultValue={hasAny ? fmt(result.totals.net) : dash}
+      resultValue={hasAny ? fmtCents(result.totals.net) : dash}
       disclaimer={false}
       onClearAll={hasAny ? clearAll : undefined}
     >
@@ -151,13 +151,13 @@ export default function TakeHomeAfterTaxes() {
       </Card>
 
       <Card title="Estimated Take-Home" compact>
-        <Text style={[styles.headline, { color: colors.accent }]}>{hasAny ? fmt(result.totals.net) : dash}</Text>
+        <Text style={[styles.headline, { color: colors.accent }]}>{hasAny ? fmtCents(result.totals.net) : dash}</Text>
         {hasResults ? (
           <ReportRows
             rows={[
-              ["Estimated take-home", fmt(result.totals.net)],
-              ["Gross", fmt(result.totals.gross)],
-              ["Total taxes", fmt(result.totals.totalTax)],
+              ["Estimated take-home", fmtCents(result.totals.net)],
+              ["Gross", fmtCents(result.totals.gross)],
+              ["Total taxes", fmtCents(result.totals.totalTax)],
               ["Effective rate", `${(result.notes.effectiveRate * 100).toFixed(1)}%`],
               ["Marginal federal income tax rate", fmtRate(result.notes.federalMarginalRate)],
               ["Marginal state income tax rate", fmtRate(result.notes.stateMarginalRate)],
@@ -167,7 +167,7 @@ export default function TakeHomeAfterTaxes() {
         {hasResults ? (
           <>
             <Note>
-              {fmt(result.totals.gross)} gross · {fmt(result.totals.totalTax)} in taxes ·{" "}
+              {fmtCents(result.totals.gross)} gross · {fmtCents(result.totals.totalTax)} in taxes ·{" "}
               {(result.notes.effectiveRate * 100).toFixed(1)}% effective rate
             </Note>
             <Note>
@@ -196,7 +196,7 @@ export default function TakeHomeAfterTaxes() {
             ))}
             <ReportRows title="All income" rows={[]} />
             <Separator />
-            <TotalRow label="Total take-home" value={fmt(result.totals.net)} />
+            <TotalRow label="Total take-home" value={fmtCents(result.totals.net)} />
           </Card>
 
           <Card title="By tax type" compact>

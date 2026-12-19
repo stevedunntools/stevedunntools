@@ -5,7 +5,7 @@ import ToolCard from "@/components/tool-card";
 import { calculatePersonalInjury } from "./calculate";
 import PrintInputs from "@/components/print-inputs";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
-import { fmt, parseNumNonNeg } from "@/lib/format";
+import { parseNumNonNeg, fmtCents } from "@/lib/format";
 import { Row, Separator, TotalRow } from "@/components/breakdown-table";
 import DollarInput from "@/components/dollar-input";
 import PercentSlider from "@/components/percent-slider";
@@ -297,12 +297,12 @@ export default function PersonalInjuryClient() {
       <div className="lg:col-span-2">
         <ResultsShell
           label="Estimated Total Damages"
-          value={hydrated && hasAny ? fmt(total) : "—"}
+          value={hydrated && hasAny ? fmtCents(total) : "—"}
           headlineExtra={
             hydrated && showRange ? (
               <p className="mt-2 text-sm text-brand-muted">
-                Range at &plusmn;1&times;: {fmt(rangeLow)} (
-                {rangeLowMult}&times;) &ndash; {fmt(rangeHigh)} (
+                Range at &plusmn;1&times;: {fmtCents(rangeLow)} (
+                {rangeLowMult}&times;) &ndash; {fmtCents(rangeHigh)} (
                 {rangeHighMult}&times;)
               </p>
             ) : undefined
@@ -348,13 +348,13 @@ export default function PersonalInjuryClient() {
                     </>
                   )}
                   <Separator />
-                  <TotalRow label="Total" value={hydrated && hasAny ? fmt(total) : "—"} />
+                  <TotalRow label="Total" value={hydrated && hasAny ? fmtCents(total) : "—"} />
                 </tbody>
               </table>
             </ToolCard>
         </ResultsShell>
       </div>
-      <MobileResultBar label="Total damages" value={hydrated && hasAny ? fmt(total) : "—"} />
+      <MobileResultBar label="Total damages" value={hydrated && hasAny ? fmtCents(total) : "—"} />
     </div>
   );
 }

@@ -6,7 +6,7 @@ import { calculateEmploymentContingency } from "./calculate";
 import PrintInputs from "@/components/print-inputs";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
 import Link from "next/link";
-import { commaFmtNum, fmt, parseNumNonNeg } from "@/lib/format";
+import { commaFmtNum, parseNumNonNeg, fmtCents, fmt } from "@/lib/format";
 import { Row, Separator } from "@/components/breakdown-table";
 import DollarInput from "@/components/dollar-input";
 import PercentSlider from "@/components/percent-slider";
@@ -154,7 +154,7 @@ export default function EmploymentContingencyClient() {
       <div className="lg:col-span-2">
         <ResultsShell
           label="Net to Plaintiff"
-          value={hydrated && hasAny ? fmt(netToPlaintiff) : "—"}
+          value={hydrated && hasAny ? fmtCents(netToPlaintiff) : "—"}
         >
           <ToolCard title="Breakdown">
               <table className="w-full text-sm">
@@ -198,15 +198,15 @@ export default function EmploymentContingencyClient() {
                     Estimate the take-home after taxes on this split
                   </Link>
                   <span className="block text-xs text-brand-muted mt-1">
-                    Opens the Rough Guess After Taxes Estimator with {fmt(wages)} as
-                    W-2 wages and {fmt(nonWage)} as 1099 income.
+                    Opens the Rough Guess After Taxes Estimator with {fmtCents(wages)} as
+                    W-2 wages and {fmtCents(nonWage)} as 1099 income.
                   </span>
                 </p>
               )}
             </ToolCard>
         </ResultsShell>
       </div>
-      <MobileResultBar label="Net to plaintiff" value={hydrated && hasAny ? fmt(netToPlaintiff) : "—"} />
+      <MobileResultBar label="Net to plaintiff" value={hydrated && hasAny ? fmtCents(netToPlaintiff) : "—"} />
     </div>
   );
 }

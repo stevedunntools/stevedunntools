@@ -5,7 +5,7 @@ import ToolCard from "@/components/tool-card";
 import { calculateExpectedCost, expectedCostSensitivity } from "./calculate";
 import PrintInputs from "@/components/print-inputs";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
-import { fmt, parseNumNonNeg } from "@/lib/format";
+import { parseNumNonNeg, fmtCents } from "@/lib/format";
 import { Row, Separator, TotalRow } from "@/components/breakdown-table";
 import DollarInput from "@/components/dollar-input";
 import PercentSlider from "@/components/percent-slider";
@@ -168,7 +168,7 @@ export default function DefendantsExpectedCostClient() {
       <div className="lg:col-span-2">
         <ResultsShell
           label="Defendant&apos;s Total Expected Cost"
-          value={hydrated && hasAny ? fmt(totalExpectedCost) : "—"}
+          value={hydrated && hasAny ? fmtCents(totalExpectedCost) : "—"}
         >
           <ToolCard title="Breakdown">
               <table className="w-full text-sm">
@@ -187,7 +187,7 @@ export default function DefendantsExpectedCostClient() {
                   <Separator />
                   <TotalRow
                     label="Total expected cost"
-                    value={hydrated && hasAny ? fmt(totalExpectedCost) : "—"}
+                    value={hydrated && hasAny ? fmtCents(totalExpectedCost) : "—"}
                   />
                 </tbody>
               </table>
@@ -212,7 +212,7 @@ export default function DefendantsExpectedCostClient() {
             </ToolCard>
         </ResultsShell>
       </div>
-      <MobileResultBar label="Expected cost" value={hydrated && hasAny ? fmt(totalExpectedCost) : "—"} />
+      <MobileResultBar label="Expected cost" value={hydrated && hasAny ? fmtCents(totalExpectedCost) : "—"} />
     </div>
   );
 }

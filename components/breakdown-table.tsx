@@ -1,4 +1,4 @@
-import { fmt } from "@/lib/format";
+import { fmtCents } from "@/lib/format";
 
 interface RowProps {
   label: string;
@@ -11,8 +11,8 @@ export function Row({ label, value, bold, negative }: RowProps) {
   const formatted =
     typeof value === "number"
       ? negative && value !== 0
-        ? `(${fmt(Math.abs(value))})`
-        : fmt(value)
+        ? `(${fmtCents(Math.abs(value))})`
+        : fmtCents(value)
       : value;
 
   return (

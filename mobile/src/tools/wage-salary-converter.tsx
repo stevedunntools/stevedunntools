@@ -1,5 +1,5 @@
 import { convertWage, PAY_PERIODS, type PayPeriod } from "@web/app/tools/wage-salary-converter/calculate";
-import { fmt, parseNumNonNeg } from "@web/lib/format";
+import { parseNumNonNeg, fmtCents } from "@web/lib/format";
 import { Row, Separator, TotalRow } from "@/components/breakdown";
 import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
@@ -38,7 +38,7 @@ export default function WageSalaryConverter() {
     <ToolScreen
       slug="wage-salary-converter"
       resultLabel="Monthly pay"
-      resultValue={show ? fmt(pay.monthly) : dash}
+      resultValue={show ? fmtCents(pay.monthly) : dash}
       onClearAll={hasAny ? clearAll : undefined}
     >
       <Card title="Pay">
@@ -71,7 +71,7 @@ export default function WageSalaryConverter() {
         <Row label="Twice a month" value={show ? pay.semimonthly : dash} />
         <Row label="Monthly" value={show ? pay.monthly : dash} bold />
         <Separator />
-        <TotalRow label="Annual" value={show ? fmt(pay.annual) : dash} />
+        <TotalRow label="Annual" value={show ? fmtCents(pay.annual) : dash} />
         <Note>The monthly figure is what the damages estimators ask for.</Note>
       </Card>
     </ToolScreen>

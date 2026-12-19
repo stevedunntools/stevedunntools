@@ -5,7 +5,7 @@ import {
   MULTIPLIER_MAX,
   MULTIPLIER_MIN,
 } from "@web/app/tools/personal-injury-damages-estimator/calculate";
-import { fmt, parseNumNonNeg } from "@web/lib/format";
+import { parseNumNonNeg, fmtCents } from "@web/lib/format";
 import { Row, Separator, TotalRow } from "@/components/breakdown";
 import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
@@ -87,7 +87,7 @@ export default function PersonalInjuryDamagesEstimator() {
     <ToolScreen
       slug="personal-injury-damages-estimator"
       resultLabel="Total damages"
-      resultValue={hasAny ? fmt(r.total) : dash}
+      resultValue={hasAny ? fmtCents(r.total) : dash}
       onClearAll={hasAny ? clearAll : undefined}
     >
       <Card title="Medical Expenses">
@@ -213,10 +213,10 @@ export default function PersonalInjuryDamagesEstimator() {
           </>
         ) : null}
         <Separator />
-        <TotalRow label="Estimated total damages" value={hasAny ? fmt(r.total) : dash} />
+        <TotalRow label="Estimated total damages" value={hasAny ? fmtCents(r.total) : dash} />
         {r.showRange ? (
           <Note>
-            Range at ±1×: {fmt(r.rangeLow)} ({r.rangeLowMult}×) – {fmt(r.rangeHigh)} ({r.rangeHighMult}×)
+            Range at ±1×: {fmtCents(r.rangeLow)} ({r.rangeLowMult}×) – {fmtCents(r.rangeHigh)} ({r.rangeHighMult}×)
           </Note>
         ) : null}
       </Card>

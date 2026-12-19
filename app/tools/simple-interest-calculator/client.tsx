@@ -5,7 +5,7 @@ import ToolCard from "@/components/tool-card";
 import { calculateSimpleInterest } from "./calculate";
 import PrintInputs from "@/components/print-inputs";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
-import { fmt, parseNumNonNeg } from "@/lib/format";
+import { parseNumNonNeg, fmtCents } from "@/lib/format";
 import { Row, Separator, TotalRow } from "@/components/breakdown-table";
 import DollarInput from "@/components/dollar-input";
 import PercentSlider from "@/components/percent-slider";
@@ -145,7 +145,7 @@ export default function SimpleInterestClient() {
       <div className="lg:col-span-2">
         <ResultsShell
           label="Total (Principal + Interest)"
-          value={hydrated && hasAny ? fmt(total) : "—"}
+          value={hydrated && hasAny ? fmtCents(total) : "—"}
         >
           <ToolCard title="Breakdown">
               <table className="w-full text-sm">
@@ -156,13 +156,13 @@ export default function SimpleInterestClient() {
                   <Separator />
                   <Row label={hydrated && compound ? "Interest earned (compounded annually)" : "Interest earned"} value={hydrated && hasAny ? interest : "—"} />
                   <Separator />
-                  <TotalRow label="Total" value={hydrated && hasAny ? fmt(total) : "—"} />
+                  <TotalRow label="Total" value={hydrated && hasAny ? fmtCents(total) : "—"} />
                 </tbody>
               </table>
             </ToolCard>
         </ResultsShell>
       </div>
-      <MobileResultBar label="Total" value={hydrated && hasAny ? fmt(total) : "—"} />
+      <MobileResultBar label="Total" value={hydrated && hasAny ? fmtCents(total) : "—"} />
     </div>
   );
 }

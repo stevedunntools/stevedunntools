@@ -1,5 +1,5 @@
 import { calculateExpectedCost, expectedCostSensitivity } from "@web/app/tools/defendants-expected-cost/calculate";
-import { fmt, parseNumNonNeg } from "@web/lib/format";
+import { parseNumNonNeg, fmtCents } from "@web/lib/format";
 import { Row, Separator, TotalRow } from "@/components/breakdown";
 import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
@@ -54,7 +54,7 @@ export default function DefendantsExpectedCost() {
     <ToolScreen
       slug="defendants-expected-cost"
       resultLabel="Expected cost"
-      resultValue={hasAny ? fmt(totalExpectedCost) : dash}
+      resultValue={hasAny ? fmtCents(totalExpectedCost) : dash}
       onClearAll={hasAny ? clearAll : undefined}
     >
       <Card title="Plaintiff's Damages">
@@ -106,7 +106,7 @@ export default function DefendantsExpectedCost() {
         <Row label="Defendant's litigation costs" value={hasAny ? dCosts : dash} />
         <Row label="Intangible costs" value={hasAny ? intang : dash} />
         <Separator />
-        <TotalRow label="Total expected cost" value={hasAny ? fmt(totalExpectedCost) : dash} />
+        <TotalRow label="Total expected cost" value={hasAny ? fmtCents(totalExpectedCost) : dash} />
       </Card>
 
       <Card title="At Other Probabilities" compact>

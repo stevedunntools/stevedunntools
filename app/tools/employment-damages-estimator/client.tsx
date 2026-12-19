@@ -7,7 +7,7 @@ import PrintInputs from "@/components/print-inputs";
 import { useSessionState, clearSessionKeys, useHydrated } from "@/lib/use-session-state";
 import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
-import { fmt, parseNumNonNeg } from "@/lib/format";
+import { parseNumNonNeg, fmtCents } from "@/lib/format";
 import { Row, Separator, TotalRow } from "@/components/breakdown-table";
 import DollarInput from "@/components/dollar-input";
 import ResultsShell from "@/components/results-shell";
@@ -368,7 +368,7 @@ export default function EmploymentDamagesClient() {
       <div className="lg:col-span-2">
         <ResultsShell
           label="Estimated Total Damages"
-          value={hydrated && hasAny ? fmt(grossTotal) : "—"}
+          value={hydrated && hasAny ? fmtCents(grossTotal) : "—"}
         >
           {/* Breakdown */}
           <ToolCard title="Breakdown">
@@ -396,13 +396,13 @@ export default function EmploymentDamagesClient() {
                   <Row label="Punitive damages" value={hydrated && hasAny ? pun : "—"} />
                   <Row label="Other damages" value={hydrated && hasAny ? other : "—"} />
                   <Separator />
-                  <TotalRow label="Total" value={hydrated && hasAny ? fmt(grossTotal) : "—"} />
+                  <TotalRow label="Total" value={hydrated && hasAny ? fmtCents(grossTotal) : "—"} />
                 </tbody>
               </table>
             </ToolCard>
         </ResultsShell>
       </div>
-      <MobileResultBar label="Total damages" value={hydrated && hasAny ? fmt(grossTotal) : "—"} />
+      <MobileResultBar label="Total damages" value={hydrated && hasAny ? fmtCents(grossTotal) : "—"} />
     </div>
   );
 }

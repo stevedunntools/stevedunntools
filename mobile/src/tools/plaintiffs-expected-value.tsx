@@ -2,7 +2,7 @@ import {
   calculateExpectedValue,
   expectedValueSensitivity,
 } from "@web/app/tools/plaintiffs-expected-value/calculate";
-import { fmt, parseNumNonNeg } from "@web/lib/format";
+import { parseNumNonNeg, fmtCents } from "@web/lib/format";
 import { Row, Separator, TotalRow } from "@/components/breakdown";
 import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
@@ -58,7 +58,7 @@ export default function PlaintiffsExpectedValue() {
     <ToolScreen
       slug="plaintiffs-expected-value"
       resultLabel="Expected value"
-      resultValue={hasAny ? fmt(expectedValue) : dash}
+      resultValue={hasAny ? fmtCents(expectedValue) : dash}
       onClearAll={hasAny ? clearAll : undefined}
     >
       <Card title="Damages">
@@ -110,7 +110,7 @@ export default function PlaintiffsExpectedValue() {
         <Row label="Litigation costs" value={hasAny ? lit : dash} negative />
         <Row label="Intangible costs" value={hasAny ? intang : dash} negative />
         <Separator />
-        <TotalRow label="Expected value" value={hasAny ? fmt(expectedValue) : dash} />
+        <TotalRow label="Expected value" value={hasAny ? fmtCents(expectedValue) : dash} />
         <Note>
           On contingency? Carry this number into the{" "}
           <ToolLink slug="contingency-calculator">Contingency Fee Calculator</ToolLink> to see what the plaintiff nets
