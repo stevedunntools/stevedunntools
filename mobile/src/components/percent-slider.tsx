@@ -3,7 +3,7 @@ import { StyleSheet, Text, TextInput, View } from "react-native";
 import Slider from "@react-native-community/slider";
 import { useReport } from "@/lib/report";
 import { useTheme } from "@/theme";
-import { useDoneBarId } from "./done-bar";
+import { useDoneBar } from "./done-bar";
 
 interface PercentSliderProps {
   value: number;
@@ -29,7 +29,7 @@ function formatPct(n: number) {
  */
 export function PercentSlider({ value, onChange, min = 0, max = 100, step = 1, hint, label, allowOverflow = false }: PercentSliderProps) {
   const { colors } = useTheme();
-  const doneBarId = useDoneBarId();
+  const doneBar = useDoneBar();
   const [text, setText] = useState(formatPct(value));
   const [error, setError] = useState<string | null>(null);
 
@@ -83,12 +83,15 @@ export function PercentSlider({ value, onChange, min = 0, max = 100, step = 1, h
           <TextInput
             value={text}
             onChangeText={changeText}
-            onBlur={commitText}
+            onFocus={doneBar.onFocus}
+            onBlur={() => {
+              commitText();
+              doneBar.onBlur();
+            }}
             onSubmitEditing={commitText}
             keyboardType="decimal-pad"
             inputMode="decimal"
             returnKeyType="done"
-            inputAccessoryViewID={doneBarId}
             selectTextOnFocus
             accessibilityLabel={`${label}, exact value`}
             style={[

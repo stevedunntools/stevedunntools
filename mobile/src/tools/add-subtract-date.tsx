@@ -10,7 +10,7 @@ import { Row } from "@/components/breakdown";
 import { Card, Field } from "@/components/card";
 import { DateField } from "@/components/date-field";
 import { ChoiceGroup, Note, NumberInput, SwitchRow } from "@/components/fields";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { ReportRows } from "@/lib/report";
 import { clearToolKeys, useToolState } from "@/lib/tool-state";
 import { useTheme } from "@/theme";
@@ -108,6 +108,7 @@ export default function AddSubtractDate() {
         ) : null}
       </Card>
 
+      <Results>
       <Card title="Resulting Date">
         {result?.tooLarge ? (
           <Note>That span is too large to calculate — this tool supports spans up to about 100 years.</Note>
@@ -135,6 +136,7 @@ export default function AddSubtractDate() {
           <Row label="Business days" value={landed.totalBusinessDays.toLocaleString("en-US")} bold />
         </Card>
       ) : null}
+      </Results>
     </ToolScreen>
   );
 }

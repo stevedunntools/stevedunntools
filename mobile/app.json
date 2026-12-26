@@ -2,14 +2,14 @@
   "expo": {
     "name": "Mediation",
     "slug": "steve-dunn-tools",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "stevedunntools",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.stevedunntools.app",
-      "supportsTablet": false,
+      "supportsTablet": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }

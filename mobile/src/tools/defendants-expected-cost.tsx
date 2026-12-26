@@ -5,7 +5,7 @@ import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
 import { Note } from "@/components/fields";
 import { PercentSlider } from "@/components/percent-slider";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { clearToolKeys, useToolState } from "@/lib/tool-state";
 
 /** Same inputs, math and breakdown as the website's Defendant's Expected Cost. */
@@ -93,6 +93,7 @@ export default function DefendantsExpectedCost() {
         </Field>
       </Card>
 
+      <Results>
       <Card title="Breakdown" compact>
         <Row label="Plaintiff's damages" value={hasAny ? dmg : dash} />
         <Row label="Probability" value={hasAny ? `${damagesProbability}%` : dash} />
@@ -117,6 +118,7 @@ export default function DefendantsExpectedCost() {
           The total expected cost at other chances that the plaintiff prevails, with every other input unchanged.
         </Note>
       </Card>
+      </Results>
     </ToolScreen>
   );
 }

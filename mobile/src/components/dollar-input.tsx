@@ -3,7 +3,7 @@ import { StyleSheet, Text, TextInput, View } from "react-native";
 import { commaFmt } from "@web/lib/format";
 import { useReport } from "@/lib/report";
 import { useTheme } from "@/theme";
-import { useDoneBarId } from "./done-bar";
+import { useDoneBar } from "./done-bar";
 
 interface DollarInputProps {
   value: string;
@@ -21,7 +21,7 @@ interface DollarInputProps {
  */
 export function DollarInput({ value, onChange, placeholder, label, computed }: DollarInputProps) {
   const { colors } = useTheme();
-  const doneBarId = useDoneBarId();
+  const doneBar = useDoneBar();
   const [focused, setFocused] = useState(false);
   const report = useReport();
   if (report) {
@@ -42,15 +42,20 @@ export function DollarInput({ value, onChange, placeholder, label, computed }: D
       <TextInput
         value={value}
         onChangeText={(text) => onChange(commaFmt(text))}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
+        onFocus={() => {
+          setFocused(true);
+          doneBar.onFocus();
+        }}
+        onBlur={() => {
+          setFocused(false);
+          doneBar.onBlur();
+        }}
         placeholder={placeholder}
         placeholderTextColor={colors.muted}
         keyboardType="decimal-pad"
         inputMode="decimal"
         returnKeyType="done"
-        inputAccessoryViewID={doneBarId}
-        accessibilityLabel={label}
+          accessibilityLabel={label}
         style={[styles.input, { color: colors.text }]}
       />
     </View>

@@ -38,7 +38,7 @@ export function NegotiationChart({ offers, showMidpoint, settlement, width, c }:
   if (offers.length === 0) {
     return (
       <View style={styles.empty}>
-        <Text style={[styles.emptyText, { color: colors.muted }]}>Add offers above to see the chart</Text>
+        <Text style={[styles.emptyText, { color: colors.muted }]}>Add offers to see the chart</Text>
       </View>
     );
   }

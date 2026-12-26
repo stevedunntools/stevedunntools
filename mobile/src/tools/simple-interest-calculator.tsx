@@ -5,7 +5,7 @@ import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
 import { ChoiceGroup, Note, NumberInput, SwitchRow } from "@/components/fields";
 import { PercentSlider } from "@/components/percent-slider";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { clearToolKeys, useToolState } from "@/lib/tool-state";
 
 const TIME_UNITS: { value: TimeUnit; label: string }[] = [
@@ -78,6 +78,7 @@ export default function SimpleInterestCalculator() {
         />
       </Card>
 
+      <Results>
       <Card title="Breakdown" compact>
         <Row label="Principal" value={hasAny ? p : dash} />
         <Row label="Interest rate" value={hasAny ? `${rate}%` : dash} />
@@ -90,6 +91,7 @@ export default function SimpleInterestCalculator() {
         <Separator />
         <TotalRow label="Total (principal + interest)" value={hasAny ? fmtCents(total) : dash} />
       </Card>
+      </Results>
     </ToolScreen>
   );
 }

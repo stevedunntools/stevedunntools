@@ -14,7 +14,7 @@ import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
 import { ChoiceGroup, Note, NumberInput } from "@/components/fields";
 import { PercentSlider } from "@/components/percent-slider";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { ReportNote, ReportRows, ReportTable, ScreenOnly } from "@/lib/report";
 import { clearToolKeys, useToolState } from "@/lib/tool-state";
 import { useTheme } from "@/theme";
@@ -263,6 +263,7 @@ export default function PaymentOverTime() {
         </Note>
       </Card>
 
+      <Results>
       {warnings.map((w) => (
         <View key={w} accessibilityRole="alert" style={[styles.warning, { borderColor: colors.error }]}>
           <Text style={[styles.warningText, { color: colors.text }]}>{w}</Text>
@@ -351,6 +352,7 @@ export default function PaymentOverTime() {
       ) : (
         <Note>Enter a settlement amount and either a number of payments or a payment amount.</Note>
       )}
+      </Results>
     </ToolScreen>
   );
 }

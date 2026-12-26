@@ -9,7 +9,7 @@ import { DollarInput } from "@/components/dollar-input";
 import { Note, NumberInput } from "@/components/fields";
 import { PercentSlider } from "@/components/percent-slider";
 import { ToolLink } from "@/components/tool-link";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { clearToolKeys, useToolState } from "@/lib/tool-state";
 
 /** Same inputs, math and breakdown as the website's Plaintiff's Expected Value. */
@@ -97,6 +97,7 @@ export default function PlaintiffsExpectedValue() {
         </Field>
       </Card>
 
+      <Results>
       <Card title="Breakdown" compact>
         <Row label="Total damages" value={hasAny ? dmg : dash} />
         <Row label="Probability of success" value={hasAny ? `${probability}%` : dash} />
@@ -124,6 +125,7 @@ export default function PlaintiffsExpectedValue() {
         ))}
         <Note>The expected value at other chances of success, with every other input unchanged.</Note>
       </Card>
+      </Results>
     </ToolScreen>
   );
 }

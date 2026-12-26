@@ -10,7 +10,7 @@ import { Row, Separator, TotalRow } from "@/components/breakdown";
 import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
 import { ChoiceGroup, Note, NumberInput, SwitchRow } from "@/components/fields";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { clearToolKeys, useToolState } from "@/lib/tool-state";
 import { useTheme } from "@/theme";
 
@@ -180,6 +180,7 @@ export default function EmploymentDamagesEstimator() {
         </Field>
       </Card>
 
+      <Results>
       <Card title="Breakdown" compact>
         <Row label="Back pay (compensation)" value={hasAny ? r.backPayComp : dash} />
         <Row label="Back pay (benefits)" value={hasAny ? r.backPayBenefits : dash} />
@@ -202,6 +203,7 @@ export default function EmploymentDamagesEstimator() {
         <Separator />
         <TotalRow label="Estimated total damages" value={hasAny ? fmtCents(r.grossTotal) : dash} />
       </Card>
+      </Results>
     </ToolScreen>
   );
 }

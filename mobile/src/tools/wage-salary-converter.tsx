@@ -4,7 +4,7 @@ import { Row, Separator, TotalRow } from "@/components/breakdown";
 import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
 import { ChoiceGroup, Note, NumberInput } from "@/components/fields";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { clearToolKeys, useToolState } from "@/lib/tool-state";
 
 const DEFAULT_HOURS = "40";
@@ -63,6 +63,7 @@ export default function WageSalaryConverter() {
         </Note>
       </Card>
 
+      <Results>
       <Card title="Every Pay Period" compact>
         <Row label={`Hourly (${hours || 0} hours a week)`} value={show ? pay.hourly : dash} />
         <Row label={`Daily (${days || 0} days a week)`} value={show ? pay.daily : dash} />
@@ -74,6 +75,7 @@ export default function WageSalaryConverter() {
         <TotalRow label="Annual" value={show ? fmtCents(pay.annual) : dash} />
         <Note>The monthly figure is what the damages estimators ask for.</Note>
       </Card>
+      </Results>
     </ToolScreen>
   );
 }

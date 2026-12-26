@@ -5,7 +5,7 @@ import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
 import { SwitchRow } from "@/components/fields";
 import { PercentSlider } from "@/components/percent-slider";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { clearToolKeys, useToolState } from "@/lib/tool-state";
 
 /** Same inputs, math and breakdown as the website's Contingency Calculator. */
@@ -86,6 +86,7 @@ export default function ContingencyCalculator() {
         </Field>
       </Card>
 
+      <Results>
       <Card title="Breakdown" compact>
           <Row label="Settlement amount" value={hasAny ? s : dash} />
           <Row
@@ -101,6 +102,7 @@ export default function ContingencyCalculator() {
           <Separator />
           <TotalRow label="Net to plaintiff" value={hasAny ? fmtCents(netToPlaintiff) : dash} />
       </Card>
+      </Results>
     </ToolScreen>
   );
 }

@@ -11,7 +11,7 @@ import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
 import { Note, NumberInput, SwitchRow } from "@/components/fields";
 import { PercentSlider } from "@/components/percent-slider";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { ReportRows } from "@/lib/report";
 import { clearToolKeys, useToolState } from "@/lib/tool-state";
 import { useTheme } from "@/theme";
@@ -184,6 +184,7 @@ export default function PersonalInjuryDamagesEstimator() {
         />
       </Card>
 
+      <Results>
       <Card title="Breakdown" compact>
         <Row label="Medical expenses to date" value={hasAny ? medTo : dash} />
         <Row label="Future medical expenses" value={hasAny ? medFuture : dash} />
@@ -220,6 +221,7 @@ export default function PersonalInjuryDamagesEstimator() {
           </Note>
         ) : null}
       </Card>
+      </Results>
     </ToolScreen>
   );
 }

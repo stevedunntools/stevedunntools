@@ -4,12 +4,14 @@ import { useRouter } from "expo-router";
 import { ChevronRight, Search } from "lucide-react-native";
 import { CATEGORIES, TOOLS, toolIcon, type ToolDef } from "@/lib/tools";
 import { TOOL_SCREENS } from "@/tools";
+import { useSidePadding } from "@/lib/insets";
 import { MAX_CONTENT_WIDTH, useTheme } from "@/theme";
 
 /** Every tool, grouped by the website's four categories, with a search box. */
 export default function ToolsScreen() {
   const { colors, category } = useTheme();
   const router = useRouter();
+  const side = useSidePadding();
   const [query, setQuery] = useState("");
 
   const q = query.trim().toLowerCase();
@@ -24,7 +26,7 @@ export default function ToolsScreen() {
   return (
     <SectionList
       style={{ backgroundColor: colors.bg }}
-      contentContainerStyle={styles.list}
+      contentContainerStyle={[styles.list, side]}
       sections={sections}
       keyExtractor={(t) => t.slug}
       stickySectionHeadersEnabled={false}

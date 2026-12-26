@@ -7,7 +7,7 @@ import { DollarInput } from "@/components/dollar-input";
 import { Note, SwitchRow } from "@/components/fields";
 import { PercentSlider } from "@/components/percent-slider";
 import { ToolLink } from "@/components/tool-link";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { clearToolKeys, setToolValue, useToolState } from "@/lib/tool-state";
 import { useTheme } from "@/theme";
 
@@ -103,6 +103,7 @@ export default function EmploymentContingencyCalculator() {
         />
       </Card>
 
+      <Results>
       <Card title="Breakdown" compact>
         <Row label="Settlement amount" value={hasAny ? s : dash} />
         <Row
@@ -130,6 +131,7 @@ export default function EmploymentContingencyCalculator() {
           </>
         ) : null}
       </Card>
+      </Results>
     </ToolScreen>
   );
 }

@@ -7,11 +7,13 @@ import { BOOKING_BODY, BOOKING_HEADLINE, BOOKING_URL } from "@web/lib/booking";
 import { Card } from "@/components/card";
 import { Sections } from "@/components/sections";
 import { ABOUT_TOOLS, BIO, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_URL, WEBSITE_URL } from "@/content/legal";
+import { useSidePadding } from "@/lib/insets";
 import { MAX_CONTENT_WIDTH, useTheme } from "@/theme";
 
 /** Who built the tools, how to book or reach Steve, and the disclaimer and privacy pages. */
 export default function AboutScreen() {
   const { colors } = useTheme();
+  const side = useSidePadding();
   const router = useRouter();
   const open = (url: string) => () => {
     Linking.openURL(url).catch(() => {});
@@ -24,7 +26,7 @@ export default function AboutScreen() {
   ];
 
   return (
-    <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={styles.scroll}>
+    <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={[styles.scroll, side]}>
       <View style={styles.column}>
         <Card>
           <View style={styles.header}>

@@ -25,10 +25,8 @@ Expo account and the one-time set-up) only need doing once.
   iPhone home screen in the first TestFlight build)
 - **Bundle ID (permanent):** `com.stevedunntools.app`
 - **Price:** free, no ads, no in-app purchases
-- **Devices:** iPhone only for the first release; light and dark mode. iPad
-  support is switched off (`supportsTablet` in `app.json`) until the layout has
-  been checked on a real iPad; see "Adding iPad later" below. Meanwhile the app
-  still installs on iPads, in an iPhone-sized window.
+- **Devices:** iPhone and, since version 1.0.2, iPad (`supportsTablet` in
+  `app.json`); light and dark mode. See "iPad" below.
 
 ## 3. One-time set-up on this Mac
 
@@ -90,7 +88,7 @@ PNG or JPEG, no transparency, 1 to 10 per size:
 | --- | --- | --- |
 | iPhone 6.9" (the "Pro Max" models) | Yes, or supply 6.5" instead | 1320 × 2868, 1290 × 2796 or 1260 × 2736 |
 | iPhone 6.5" | Only if you don't supply 6.9" | 1284 × 2778 or 1242 × 2688 |
-| iPad 13" | Not for the first release; needed once iPad support is switched on | 2064 × 2752 or 2048 × 2732 |
+| iPad 13" | Yes, since 1.0.2 supports iPad | 2064 × 2752 or 2048 × 2732 |
 
 Apple scales these down for smaller iPhones, so one set is enough. Steve's
 iPhone 15 Pro Max takes screenshots at 1290 × 2796, which Apple accepts as
@@ -210,25 +208,30 @@ If Apple rejects it, the message says why; bring it to Claude.
 - **The Apple membership renews at $99 a year.** If it lapses, the app leaves
   the store.
 
-## Adding iPad later
+## iPad
 
-1. Ask Claude to switch iPad support back on, and to raise the version.
-2. Build, upload, and install the build on an iPad through TestFlight.
-3. Check the layout in portrait and landscape, and have Claude fix anything
-   that looks wrong.
-4. Take iPad screenshots at 2064 × 2752 or 2048 × 2732 (a 13-inch iPad takes
-   them at that size; Claude can resize ones from other iPads).
-5. Submit the new version for review.
+iPad support was switched on in version 1.0.2 (December 26, 2026). Once a
+released version supports iPad, Apple does not allow a later version to drop
+it, so it stays on.
 
-Once a released version supports iPad, Apple does not allow a later version to
-drop it, so only switch it on when the layout is right.
+An iPad gets the two-pane layout (inputs left, results right) in portrait and
+landscape, the same one an unfolded iPhone Duo gets. It is chosen by window
+size (`useTwoPane` in `src/theme.ts`), so a narrow Split View window falls
+back to the phone layout.
+
+The five iPad screenshots for the store listing are in
+`App Store Screenshots iPad (2064x2752)/` at the top of the repository. They
+were taken in the 13-inch iPad simulator; the Expo developer button and the
+"Expo Go" label were painted out, nothing else was changed.
 
 ## Not yet verified on a real device
 
-The iPad layout, which is why iPad support is off. On Steve's iPhone, the PDF
-reports were checked in Expo Go on December 15, 2026, and the TestFlight
-builds were checked for the name under the icon, PDF sharing and the
-Visualizer's "Remember" switch.
+The iPad layout was checked only in the simulator (13-inch iPad, portrait and
+landscape, all 15 tools; PDF sharing opens its share sheet). It has not been
+run on a real iPad, and Split View and Slide Over were not tried. On Steve's
+iPhone, the PDF reports were checked in Expo Go on December 15, 2026, and the
+TestFlight builds were checked for the name under the icon, PDF sharing and
+the Visualizer's "Remember" switch.
 
 Sources for the build steps: https://docs.expo.dev/build/setup/ and
 https://docs.expo.dev/submit/ios/

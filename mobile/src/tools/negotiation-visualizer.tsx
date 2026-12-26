@@ -14,7 +14,7 @@ import { makeId } from "@web/lib/id";
 import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
 import { ChoiceGroup, Note, SwitchRow } from "@/components/fields";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { useChartColors } from "@/lib/chart-colors";
 import { negotiationChartSvg } from "@/lib/chart-svg";
 import { ReportNote, ReportRows, ReportSvg, ReportTable, ScreenOnly } from "@/lib/report";
@@ -138,6 +138,76 @@ export default function NegotiationVisualizer() {
     ...(settlement !== null ? [{ color: c.settlement, label: "Settlement", shape: "dash" }] : []),
   ];
 
+  const historyCard = (
+      <Card title="Offer History" compact>
+        {rows.length === 0 ? (
+          <Note>No offers yet. Add your first offer to get started.</Note>
+        ) : (
+          <>
+            {rows.map(({ offer: m, move, gap }) => (
+              <View key={m.id} style={[styles.historyRow, { borderBottomColor: colors.border }]}>
+                <Text style={[styles.round, { color: colors.muted }]}>{m.round}</Text>
+                <View style={[styles.pill, { backgroundColor: m.party === "plaintiff" ? colors.cta : "#DC2626" }]}>
+                  <Text style={styles.pillText}>{m.party === "plaintiff" ? "P" : "D"}</Text>
+                </View>
+                <View style={styles.historyBody}>
+                  <Text style={[styles.value, { color: colors.text }]}>
+                    {m.type === "number" ? fmt(m.value) : `${fmt(m.low)} – ${fmt(m.high)} (${fmt((m.low + m.high) / 2)})`}
+                  </Text>
+                  <Text style={[styles.moveGap, { color: colors.muted }]}>
+                    Move {formatMove(move)} · Gap {gap === null ? "—" : fmt(gap)}
+                  </Text>
+                </View>
+                <Pressable
+                  onPress={() => setOffers(offers.filter((o) => o.id !== m.id))}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Remove round ${m.round} ${m.party} offer`}
+                  hitSlop={12}
+                >
+                  <Trash2 size={18} color={colors.muted} />
+                </Pressable>
+              </View>
+            ))}
+            <Note>
+              The first column is the round. Move is how far a side came toward the other since its last offer. Gap is
+              the distance between the two sides after that offer. Brackets count at their midpoint.
+            </Note>
+          </>
+        )}
+      </Card>
+  );
+
+  // The chart leads the results, with the history under it.
+  const chartCard = (
+      <Card>
+        <SwitchRow label="Show midpoint between offers" value={showMidpoint} onChange={setShowMidpoint} />
+        <View onLayout={(e) => setChartWidth(Math.round(e.nativeEvent.layout.width))}>
+          {chartWidth > 0 ? (
+            <NegotiationChart offers={offers} showMidpoint={showMidpoint} settlement={settlement} width={chartWidth} c={c} />
+          ) : null}
+        </View>
+        <View style={styles.legend}>
+          {legend.map((l) => (
+            <View key={l.label} style={styles.legendItem}>
+              {l.shape === "dash" ? (
+                <View style={[styles.dash, { borderColor: l.color }]} />
+              ) : (
+                <View style={[styles.swatch, l.shape === "dot" ? styles.dot : styles.square, { backgroundColor: l.color, opacity: l.shape === "square" ? 0.45 : 1 }]} />
+              )}
+              <Text style={[styles.legendText, { color: colors.muted }]}>{l.label}</Text>
+            </View>
+          ))}
+        </View>
+        {overlap ? (
+          <View style={[styles.settled, { borderColor: colors.success }]}>
+            <Text style={[styles.overlapText, { color: colors.text }]}>
+              Current bracket overlap: {fmt(overlap.low)} – {fmt(overlap.high)}
+            </Text>
+          </View>
+        ) : null}
+      </Card>
+  );
+
   return (
     <ToolScreen
       slug="negotiation-visualizer"
@@ -146,12 +216,14 @@ export default function NegotiationVisualizer() {
       disclaimer={false}
       onClearAll={hasAny ? clearAll : undefined}
     >
+      <Results>
       {settlement !== null ? (
         <View style={[styles.settled, { borderColor: colors.success }]}>
           <CheckCircle2 size={20} color={colors.success} />
           <Text style={[styles.settledText, { color: colors.text }]}>Case settled for {fmt(settlement)}</Text>
         </View>
       ) : null}
+      </Results>
 
       <ScreenOnly>
       <Card title="Add Offer">
@@ -275,73 +347,14 @@ export default function NegotiationVisualizer() {
         </>
       ) : null}
       {overlap ? <ReportRows rows={[["Current bracket overlap", `${fmt(overlap.low)} – ${fmt(overlap.high)}`]]} /> : null}
+      <Results>
       <ScreenOnly>
-      <Card title="Offer History" compact>
-        {rows.length === 0 ? (
-          <Note>No offers yet. Add your first offer to get started.</Note>
-        ) : (
-          <>
-            {rows.map(({ offer: m, move, gap }) => (
-              <View key={m.id} style={[styles.historyRow, { borderBottomColor: colors.border }]}>
-                <Text style={[styles.round, { color: colors.muted }]}>{m.round}</Text>
-                <View style={[styles.pill, { backgroundColor: m.party === "plaintiff" ? colors.cta : "#DC2626" }]}>
-                  <Text style={styles.pillText}>{m.party === "plaintiff" ? "P" : "D"}</Text>
-                </View>
-                <View style={styles.historyBody}>
-                  <Text style={[styles.value, { color: colors.text }]}>
-                    {m.type === "number" ? fmt(m.value) : `${fmt(m.low)} – ${fmt(m.high)} (${fmt((m.low + m.high) / 2)})`}
-                  </Text>
-                  <Text style={[styles.moveGap, { color: colors.muted }]}>
-                    Move {formatMove(move)} · Gap {gap === null ? "—" : fmt(gap)}
-                  </Text>
-                </View>
-                <Pressable
-                  onPress={() => setOffers(offers.filter((o) => o.id !== m.id))}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Remove round ${m.round} ${m.party} offer`}
-                  hitSlop={12}
-                >
-                  <Trash2 size={18} color={colors.muted} />
-                </Pressable>
-              </View>
-            ))}
-            <Note>
-              The first column is the round. Move is how far a side came toward the other since its last offer. Gap is
-              the distance between the two sides after that offer. Brackets count at their midpoint.
-            </Note>
-          </>
-        )}
-      </Card>
+      {chartCard}
+      {historyCard}
+      </ScreenOnly>
+      </Results>
 
-      <Card>
-        <SwitchRow label="Show midpoint between offers" value={showMidpoint} onChange={setShowMidpoint} />
-        <View onLayout={(e) => setChartWidth(Math.round(e.nativeEvent.layout.width))}>
-          {chartWidth > 0 ? (
-            <NegotiationChart offers={offers} showMidpoint={showMidpoint} settlement={settlement} width={chartWidth} c={c} />
-          ) : null}
-        </View>
-        <View style={styles.legend}>
-          {legend.map((l) => (
-            <View key={l.label} style={styles.legendItem}>
-              {l.shape === "dash" ? (
-                <View style={[styles.dash, { borderColor: l.color }]} />
-              ) : (
-                <View style={[styles.swatch, l.shape === "dot" ? styles.dot : styles.square, { backgroundColor: l.color, opacity: l.shape === "square" ? 0.45 : 1 }]} />
-              )}
-              <Text style={[styles.legendText, { color: colors.muted }]}>{l.label}</Text>
-            </View>
-          ))}
-        </View>
-        {overlap ? (
-          <View style={[styles.settled, { borderColor: colors.success }]}>
-            <Text style={[styles.overlapText, { color: colors.text }]}>
-              Current bracket overlap: {fmt(overlap.low)} – {fmt(overlap.high)}
-            </Text>
-          </View>
-        ) : null}
-      </Card>
-
-
+      <ScreenOnly>
       <Card>
         <SwitchRow
           label="Remember this negotiation on this device"

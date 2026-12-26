@@ -7,7 +7,7 @@ import { fmt, parseNumOrNull } from "@web/lib/format";
 import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
 import { Note } from "@/components/fields";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { useChartColors, type ChartColors } from "@/lib/chart-colors";
 import { trendChartSvg } from "@/lib/chart-svg";
 import { ReportNote, ReportRows, ReportSvg, ReportTable, ScreenOnly } from "@/lib/report";
@@ -388,6 +388,7 @@ export default function ConvergenceCalculator() {
           />
         </>
       ) : null}
+      <Results>
       <ScreenOnly>
       <Card>
         {data ? (
@@ -455,6 +456,7 @@ export default function ConvergenceCalculator() {
         )}
       </Card>
       </ScreenOnly>
+      </Results>
     </ToolScreen>
   );
 }

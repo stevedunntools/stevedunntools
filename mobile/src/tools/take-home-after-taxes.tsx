@@ -8,7 +8,7 @@ import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
 import { ChoiceGroup, Note } from "@/components/fields";
 import { SelectField } from "@/components/select-field";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { ReportNote, ReportRows } from "@/lib/report";
 import { clearToolKeys, useToolState } from "@/lib/tool-state";
 import { useTheme } from "@/theme";
@@ -150,6 +150,7 @@ export default function TakeHomeAfterTaxes() {
         </Field>
       </Card>
 
+      <Results>
       <Card title="Estimated Take-Home" compact>
         <Text style={[styles.headline, { color: colors.accent }]}>{hasAny ? fmtCents(result.totals.net) : dash}</Text>
         {hasResults ? (
@@ -241,6 +242,7 @@ export default function TakeHomeAfterTaxes() {
           not maintain separate schedules.
         </Text>
       </View>
+      </Results>
 
       <Card title="Sources">
         {SOURCES.map((source) => (

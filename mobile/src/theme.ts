@@ -1,4 +1,4 @@
-import { useColorScheme } from "react-native";
+import { useColorScheme, useWindowDimensions } from "react-native";
 import type { ToolCategory } from "@web/lib/tools";
 
 /**
@@ -95,3 +95,18 @@ export function useTheme(): Theme {
 
 /** Content never grows wider than this, so tablets get a centred column. */
 export const MAX_CONTENT_WIDTH = 720;
+
+/** The two-pane tool layout never grows wider than this. */
+export const MAX_TWO_PANE_WIDTH = 1180;
+
+/**
+ * True when the window has room for inputs and results side by side: an
+ * unfolded iPhone Duo, a tablet, a large desktop window. Decided by the size
+ * of the window, never by device name, so a tablet in a narrow split view gets
+ * the phone layout. The height test keeps ordinary phones turned sideways
+ * (wide but short) on the single column.
+ */
+export function useTwoPane(): boolean {
+  const { width, height } = useWindowDimensions();
+  return width >= 600 && height >= 520;
+}

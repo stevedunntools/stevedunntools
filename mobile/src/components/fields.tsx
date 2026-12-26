@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Pressable, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { useReport } from "@/lib/report";
 import { useTheme } from "@/theme";
-import { useDoneBarId } from "./done-bar";
+import { useDoneBar } from "./done-bar";
 
 /** Small grey explanatory text. */
 export function Note({ children, error }: { children: ReactNode; error?: boolean }) {
@@ -26,7 +26,7 @@ interface NumberInputProps {
 /** A plain number field (years, hours, a count), with no "$" and no commas. */
 export function NumberInput({ value, onChange, placeholder, label, integer, computed }: NumberInputProps) {
   const { colors } = useTheme();
-  const doneBarId = useDoneBarId();
+  const doneBar = useDoneBar();
   const [focused, setFocused] = useState(false);
   const report = useReport();
   if (report) {
@@ -37,14 +37,19 @@ export function NumberInput({ value, onChange, placeholder, label, integer, comp
     <TextInput
       value={value}
       onChangeText={(t) => onChange(integer ? t.replace(/[^0-9]/g, "") : t)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
+      onFocus={() => {
+          setFocused(true);
+          doneBar.onFocus();
+        }}
+      onBlur={() => {
+          setFocused(false);
+          doneBar.onBlur();
+        }}
       placeholder={placeholder}
       placeholderTextColor={colors.muted}
       keyboardType={integer ? "number-pad" : "decimal-pad"}
       inputMode={integer ? "numeric" : "decimal"}
       returnKeyType="done"
-      inputAccessoryViewID={doneBarId}
       accessibilityLabel={label}
       style={[
         styles.input,

@@ -4,10 +4,12 @@ import { solveBracket, type Field as BracketField } from "@web/app/tools/bracket
 import { commaFmtNum, fmt, parseNumOrNull } from "@web/lib/format";
 import { Card, Field } from "@/components/card";
 import { DollarInput } from "@/components/dollar-input";
-import { ToolScreen } from "@/components/tool-screen";
-import { ReportRows } from "@/lib/report";
+import { Row, Separator, TotalRow } from "@/components/breakdown";
+import { Note } from "@/components/fields";
+import { Results, ToolScreen } from "@/components/tool-screen";
+import { ReportRows, ScreenOnly } from "@/lib/report";
 import { clearToolKeys, useToolState } from "@/lib/tool-state";
-import { useTheme } from "@/theme";
+import { useTheme, useTwoPane } from "@/theme";
 
 /**
  * The website's Bracket Generator. One difference: the website fills in the
@@ -16,6 +18,7 @@ import { useTheme } from "@/theme";
  */
 export default function BracketGenerator() {
   const { colors } = useTheme();
+  const twoPane = useTwoPane();
   const [upperStr, setUpperStr] = useToolState("tool:bracket:upper", "");
   const [lowerStr, setLowerStr] = useToolState("tool:bracket:lower", "");
   const [midStr, setMidStr] = useToolState("tool:bracket:mid", "");
@@ -87,9 +90,9 @@ export default function BracketGenerator() {
       onClearAll={hasAny ? clearAll : undefined}
     >
       <Card>
-        {field("upper", "Our number", "e.g. 500,000")}
+        {field("upper", "Range boundary #1", "e.g. 500,000")}
         {field("mid", "Midpoint", "e.g. 350,000")}
-        {field("lower", "Their number", "e.g. 200,000")}
+        {field("lower", "Range boundary #2", "e.g. 200,000")}
         {allFilled ? (
           <ReportRows
             title="Bracket"
@@ -99,7 +102,7 @@ export default function BracketGenerator() {
             ]}
           />
         ) : null}
-        {allFilled ? (
+        {allFilled && !twoPane ? (
           <View style={[styles.summary, { borderTopColor: colors.border }]}>
             <Text style={[styles.line, { color: colors.muted }]}>
               Bracket:{" "}
@@ -113,6 +116,24 @@ export default function BracketGenerator() {
           </View>
         ) : null}
       </Card>
+      {twoPane ? (
+        <Results>
+          {/* The report already gets these two lines from the ReportRows above. */}
+          <ScreenOnly>
+          <Card title="Bracket" compact>
+            {allFilled ? (
+              <>
+                <Row label="Bracket" value={`${fmt(Math.min(upper, lower))} – ${fmt(Math.max(upper, lower))}`} />
+                <Separator />
+                <TotalRow label="Midpoint" value={fmt(mid)} />
+              </>
+            ) : (
+              <Note>Enter any two of the three numbers to see the bracket.</Note>
+            )}
+          </Card>
+          </ScreenOnly>
+        </Results>
+      ) : null}
     </ToolScreen>
   );
 }

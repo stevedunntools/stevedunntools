@@ -21,6 +21,11 @@ calculation code, tool list and explanation text directly (see
 - `src/components/` shared pieces: `ToolScreen` (which also provides
   "Share as PDF"), `Card`, `DollarInput`, `PercentSlider`, breakdown rows,
   `ToolAbout`.
+- **Two-pane layout.** On a wide window (an unfolded iPhone Duo, a tablet)
+  `ToolScreen` shows inputs on the left and results on the right. Each tool
+  wraps its output cards in `<Results>` (from `tool-screen.tsx`); everything
+  else is an input. `useTwoPane()` in `src/theme.ts` decides, from the window
+  size only. Phones are unaffected. A new tool needs a `<Results>` block.
 - `src/content/legal.ts` the About, Disclaimer and Privacy text.
 - `src/theme.ts` light and dark colours; the app follows the device setting.
 - `src/lib/tool-state.ts` inputs are kept in memory while the app is open and

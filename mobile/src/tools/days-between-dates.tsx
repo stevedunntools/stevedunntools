@@ -3,7 +3,7 @@ import { daysBetween, formatDuration } from "@web/app/tools/days-between-dates/c
 import { Card, Field } from "@/components/card";
 import { DateField } from "@/components/date-field";
 import { SwitchRow } from "@/components/fields";
-import { ToolScreen } from "@/components/tool-screen";
+import { Results, ToolScreen } from "@/components/tool-screen";
 import { ReportRows } from "@/lib/report";
 import { clearToolKeys, useToolState } from "@/lib/tool-state";
 import { useTheme } from "@/theme";
@@ -45,6 +45,7 @@ export default function DaysBetweenDates() {
         <SwitchRow label="Include end day (add 1 day)" value={includeEndDay} onChange={setIncludeEndDay} />
       </Card>
 
+      <Results>
       <Card title="Duration">
         {result ? (
           <>
@@ -100,6 +101,7 @@ export default function DaysBetweenDates() {
           <Text style={[styles.line, { color: colors.muted }]}>{dash}</Text>
         )}
       </Card>
+      </Results>
     </ToolScreen>
   );
 }
