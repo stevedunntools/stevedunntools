@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ToolCardGrid from "@/components/tool-card-grid";
 import BookingPanel from "@/components/booking-panel";
 import { allToolLinks } from "@/lib/navigation";
+import { APP_STORE_URL } from "@/lib/app-store";
 
 export const metadata: Metadata = {
   description:
@@ -59,6 +60,17 @@ export default function Home() {
             Practical calculators and utilities for lawyers, mediators, and
             parties in dispute resolution. Free, fast, and private — nothing
             leaves your browser.
+          </p>
+          <p className="mt-4 text-sm text-brand-muted">
+            Also a free app:{" "}
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-brand-accent-text underline underline-offset-2 hover:text-brand-primary transition-colors"
+            >
+              Download on the App Store
+            </a>
           </p>
         </div>
       </section>

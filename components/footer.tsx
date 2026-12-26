@@ -2,6 +2,7 @@ import Link from "next/link";
 import { navGroups } from "@/lib/navigation";
 import CurrentYear from "@/components/current-year";
 import BookingLink from "@/components/booking-link";
+import { APP_STORE_URL } from "@/lib/app-store";
 
 const companyLinks = [
   { href: "/about", label: "About" },
@@ -28,6 +29,18 @@ export default function Footer() {
               <BookingLink placement="footer" className="text-white underline underline-offset-2 hover:text-brand-accent transition-colors">
                 Schedule through Miles
               </BookingLink>
+              .
+            </p>
+            <p className="mt-4 text-sm leading-relaxed">
+              The tools are also a free app.{" "}
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white underline underline-offset-2 hover:text-brand-accent transition-colors"
+              >
+                Download on the App Store
+              </a>
               .
             </p>
           </div>
