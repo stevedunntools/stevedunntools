@@ -65,9 +65,9 @@ export default function BracketGeneratorClient() {
     <div className="max-w-md print:max-w-none space-y-6">
     {/* Print-only report: what was entered, the midpoint as the headline, then the bracket */}
     <PrintInputs items={[
-      { label: "Our number", value: upperStr ? "$" + upperStr : "" },
+      { label: "Range boundary #1", value: upperStr ? "$" + upperStr : "" },
       { label: "Midpoint", value: midStr ? "$" + midStr : "" },
-      { label: "Their number", value: lowerStr ? "$" + lowerStr : "" },
+      { label: "Range boundary #2", value: lowerStr ? "$" + lowerStr : "" },
     ]} />
     {hydrated && allFilled && bracketLow !== null && bracketHigh !== null && (
       <>
@@ -89,13 +89,13 @@ export default function BracketGeneratorClient() {
     )}
     <Card className="bg-white border-brand-border print:hidden">
       <CardContent className="pt-6 space-y-5">
-        {/* Our number */}
+        {/* Range boundary #1 */}
         <div>
           <label
             htmlFor="bracket-upper"
             className="block text-sm font-medium text-brand-primary mb-1.5"
           >
-            Our number
+            Range boundary #1
           </label>
           <DollarInput
             id="bracket-upper"
@@ -127,13 +127,13 @@ export default function BracketGeneratorClient() {
           />
         </div>
 
-        {/* Their number */}
+        {/* Range boundary #2 */}
         <div>
           <label
             htmlFor="bracket-lower"
             className="block text-sm font-medium text-brand-primary mb-1.5"
           >
-            Their number
+            Range boundary #2
           </label>
           <DollarInput
             id="bracket-lower"

@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { solveBracket } from "./logic";
 
 describe("solveBracket", () => {
-  it("worked example: our number 500,000 and midpoint 350,000 fills in 200,000", () => {
+  it("worked example: range boundary #1 of 500,000 and midpoint 350,000 fills in 200,000", () => {
     const r = solveBracket("mid", { upper: 500000, lower: null, mid: 350000 });
     expect(r).toEqual({ values: { upper: 500000, lower: 200000, mid: 350000 }, autoField: "lower" });
   });

@@ -50,11 +50,11 @@ export const toolContent: Record<string, ToolContent> = {
   "/tools/bracket-generator": {
     howItWorks: [
       `Brackets are a staple of settlement negotiation: “we'll come down to X if you come up to Y.” The arithmetic is simple, but in the middle of a mediation it's easy to get wrong — and the midpoint of a bracket is often the number doing the real talking.`,
-      `The Bracket Generator takes any two of three values — our number, their number, and the midpoint — and calculates the third instantly. Enter both endpoints and it gives you the midpoint. Enter one endpoint and the midpoint you want to signal, and it tells you where the other endpoint has to be.`,
+      `The Bracket Generator takes any two of three values — range boundary #1, range boundary #2, and the midpoint — and calculates the third instantly. Enter both endpoints and it gives you the midpoint. Enter one endpoint and the midpoint you want to signal, and it tells you where the other endpoint has to be.`,
       `Changing the midpoint after all three values are filled shifts both endpoints by equal amounts, keeping the spread of the bracket the same. That makes it easy to slide a bracket up or down the range while preserving its width.`,
     ],
     example: [
-      `You're at $500,000 and want your next bracket to signal a midpoint of $350,000. Enter 500,000 as our number and 350,000 as the midpoint: the tool fills in $200,000 as the other endpoint. If $200,000 feels too low to say out loud, nudge the midpoint up and watch both ends move together.`,
+      `You're at $500,000 and want your next bracket to signal a midpoint of $350,000. Enter 500,000 as range boundary #1 and 350,000 as the midpoint: the tool fills in $200,000 as the other endpoint. If $200,000 feels too low to say out loud, nudge the midpoint up and watch both ends move together.`,
     ],
     whenToUse: [
       `Use it whenever you're constructing or decoding a bracket: before proposing one, to make sure the midpoint says what you intend, or when you receive one, to see instantly what midpoint the other side is signaling.`,

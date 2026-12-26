@@ -67,10 +67,10 @@ export const TOOLS: ToolDef[] = [
     category: "Negotiation Tools",
     icon: Brackets,
     cardDescription: "Automatically calculate bracketed offer ranges.",
-    metaDescription: "Free settlement bracket calculator. Enter any two of our number, their number, and the midpoint, and the third is calculated instantly.",
+    metaDescription: "Free settlement bracket calculator. Enter any two of range boundary #1, range boundary #2, and the midpoint, and the third is calculated instantly.",
     pageDescription: "Enter any two of the three values and the third will calculate automatically. Changing an endpoint recalculates the midpoint. Changing the midpoint shifts both endpoints by equal amounts, keeping the spread the same.",
     tagline: "Calculate bracketed offer ranges from any two values.",
-    updated: "2026-12-13",
+    updated: "2026-12-26",
   },
   {
     slug: "convergence-calculator",
